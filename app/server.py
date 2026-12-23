@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""战地5 离线连队 V2.0 (BFV Offline Company) 本地服务。
+"""战地5 离线连队 V2.7 (BFV Offline Company) 本地服务。
 仅监听 127.0.0.1:18555，无任何第三方依赖。
 直接与 plugins/Tonga-Loadout/data/ 下的 preset.txt、mastery.txt、company_catalog.json、status.txt 双向联动，
 并结合 official_db.json、weapon_parts.json 与本地官方 SVG/PNG 预览图提供完整官方中文连队体验。
@@ -1368,7 +1368,7 @@ def build_state_payload() -> dict:
         static = build_decorated_static()
         dyn = _build_dynamic_fields()
         return {
-            "version": "2.0",
+            "version": "2.7",
             "player": dyn["player"],
             "status": dyn["status"],
             "activeMods": dyn["activeMods"],
@@ -1501,7 +1501,7 @@ class OfflineCompanyHandler(BaseHTTPRequestHandler):
             return
 
         if parsed.path == "/api/ping":
-            self._send_json({"ok": True, "app": "BFV-Offline-Company", "version": "2.0", "buildId": BUILD_ID})
+            self._send_json({"ok": True, "app": "BFV-Offline-Company", "version": "2.7", "buildId": BUILD_ID})
             return
 
         self.send_error(HTTPStatus.NOT_FOUND)
@@ -1693,7 +1693,7 @@ def main() -> int:
         print(f"[BFV-Offline-Company] Port {PORT} busy: {exc}", file=sys.stderr)
         return 2
     _server_ref = server
-    print(f"[BFV-Offline-Company V2.0] Listening on http://{HOST}:{PORT}", flush=True)
+    print(f"[BFV-Offline-Company V2.7] Listening on http://{HOST}:{PORT}", flush=True)
     try:
         server.serve_forever(poll_interval=0.4)
     except KeyboardInterrupt:
