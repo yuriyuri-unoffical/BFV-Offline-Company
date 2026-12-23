@@ -439,7 +439,9 @@ def build_custom_fbmod_package(player: str, veh_shell_mult: float = 1.0, inf_bul
             "-GameDir", str(GAME_DIR),
             "-FrostyDir", str(FROSTY_DIR),
         ],
-        capture_output=True, text=True, timeout=120,
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        timeout=120,
     )
     res_line = next((ln for ln in reversed(proc.stdout.splitlines()) if ln.startswith("RESULT_JSON:")), None)
     if proc.returncode != 0 or not res_line:
