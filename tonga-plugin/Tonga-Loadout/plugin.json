@@ -1,0 +1,6 @@
+{
+    "Name": "Tonga-Loadout",
+    "Version": "0.5.0",
+    "ServerFiles": ["Server/init.lua"],
+    "ClientFiles": []
+}

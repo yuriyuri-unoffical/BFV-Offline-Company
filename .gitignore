@@ -1,0 +1,33 @@
+# Local machine config & browser profile (contains personal paths/cookies)
+config.json
+edge_profile/
+
+# Extracted EA/DICE game assets & generated databases (rebuilt locally via Setup-FirstRun.ps1)
+app/assets/
+app/official_db.json
+app/vehicle_structure.json
+app/vehicle_exact_map.json
+app/catalog_merged.json
+app/fbmod_spec.json
+app/fbmod_last_build.json
+app/backups/
+
+# Generated Frosty mods & third-party binaries
+*.fbmod
+*.dll
+*.exe
+
+# Player runtime presets, mastery & logs inside tonga-plugin
+tonga-plugin/**/data/*.txt
+tonga-plugin/**/data/*.json
+!tonga-plugin/**/data/.gitkeep
+
+# Python / OS / IDE noise
+__pycache__/
+*.py[cod]
+*.bak*
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

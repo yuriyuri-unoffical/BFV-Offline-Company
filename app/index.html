@@ -1,0 +1,3429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>战地5 离线连队 V2.0 · BFV Offline Company</title>
+<style>
+  :root {
+    --bg: #0a0e14;
+    --panel: #121822;
+    --panel-2: #18202d;
+    --panel-3: #1e2838;
+    --border: #273347;
+    --border-hi: #3f5270;
+    --text: #ebf0f8;
+    --muted: #8ea0ba;
+    --dim: #667894;
+    --accent: #e5ad3b;
+    --accent-soft: rgba(229, 173, 59, 0.16);
+    --blue: #52a4ff;
+    --blue-soft: rgba(82, 164, 255, 0.16);
+    --green: #3ddc97;
+    --green-soft: rgba(61, 220, 151, 0.15);
+    --red: #f26d6d;
+    --red-soft: rgba(242, 109, 109, 0.14);
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+    font-size: 13.5px;
+    user-select: none;
+  }
+  body { display: flex; flex-direction: column; overflow: hidden; }
+
+  /* Header */
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 9px 16px;
+    background: linear-gradient(90deg, #0f1520 0%, #172131 100%);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; }
+  .brand-badge {
+    background: linear-gradient(135deg, #f1be4f, #d39321); color: #111;
+    font-weight: 800; font-size: 11px; padding: 3px 8px;
+    border-radius: 5px; letter-spacing: 0.6px;
+  }
+  .brand h1 { margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: 0.4px; }
+  .status-strip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--panel-2); border: 1px solid var(--border);
+    font-size: 12px; color: var(--muted);
+  }
+  .pill.live { color: var(--green); border-color: rgba(61,220,151,0.45); background: var(--green-soft); }
+  .pill.clickable { cursor: pointer; color: var(--blue); border-color: rgba(82,164,255,0.4); }
+  .pill.clickable:hover { background: var(--blue-soft); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .pill.live .dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+  .header-actions { display: flex; align-items: center; gap: 8px; }
+  button {
+    font-family: inherit; font-size: 12.5px; cursor: pointer;
+    border: 1px solid var(--border); border-radius: 7px;
+    background: var(--panel-2); color: var(--text);
+    padding: 6px 11px; transition: all 0.14s ease;
+  }
+  button:hover { border-color: var(--border-hi); background: var(--panel-3); }
+  button.primary {
+    background: linear-gradient(180deg, #efba4a, #d89b24); color: #111;
+    border-color: var(--accent); font-weight: 700;
+  }
+  button.primary:hover { filter: brightness(1.07); }
+  button.active-pin { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  button.danger { color: var(--red); border-color: rgba(242,109,109,0.4); }
+  button.danger:hover { background: var(--red-soft); }
+  button.ghost-sm { padding: 3px 8px; font-size: 11.5px; color: var(--muted); }
+
+  /* Tabs */
+  nav.tabs {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 16px 0; background: #0d121b;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .tab-btn {
+    border: none; border-bottom: 2px solid transparent;
+    border-radius: 6px 6px 0 0; background: transparent;
+    color: var(--muted); padding: 8px 16px; font-weight: 600; font-size: 13.5px;
+  }
+  .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(229,173,59,0.08); }
+
+  main { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+  .view { display: none; flex: 1; overflow: hidden; flex-direction: column; }
+  .view.active { display: flex; }
+
+  /* Toolbar */
+  .subbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+    padding: 8px 16px; background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .seg-group { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .seg {
+    padding: 5px 11px; border-radius: 6px; font-size: 12.5px;
+    background: var(--panel-2); border: 1px solid var(--border); color: var(--muted);
+  }
+  .seg.active { background: var(--blue-soft); color: var(--blue); border-color: var(--blue); font-weight: 600; }
+  .seg.accent-active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 700; }
+  label.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text); cursor: pointer; }
+  input[type="checkbox"] { accent-color: var(--accent); width: 14px; height: 14px; cursor: pointer; }
+
+  /* Layout */
+  .split {
+    flex: 1; overflow: hidden;
+    display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 12px;
+    padding: 12px 14px;
+  }
+  .split.veh-split { grid-template-columns: 330px 1fr; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: var(--radius); display: flex; flex-direction: column;
+    overflow: hidden; min-height: 0;
+  }
+  .card-hd {
+    padding: 9px 14px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(255,255,255,0.018); flex-shrink: 0;
+  }
+  .card-hd h2 { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--accent); }
+  .card-bd { padding: 12px 14px; overflow-y: auto; flex: 1; }
+
+  .section-box {
+    margin-bottom: 14px; padding-bottom: 14px;
+    border-bottom: 1px solid rgba(39,51,71,0.65);
+  }
+  .section-box:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .field-label {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600;
+  }
+  input[type="text"], select {
+    width: 100%; padding: 7px 10px; border-radius: 7px;
+    border: 1px solid var(--border); background: #0d131c; color: var(--text);
+    font-family: inherit; font-size: 13px; outline: none;
+  }
+  input[type="text"]:focus, select:focus { border-color: var(--blue); }
+  .search-input { margin-bottom: 6px; }
+
+  /* Weapon / Vehicle Hero Preview Card */
+  .hero-preview {
+    margin-top: 8px; padding: 12px;
+    border-radius: 9px; border: 1px solid var(--border);
+    background: radial-gradient(ellipse at 30% 40%, #1d293b 0%, #0f151f 75%);
+  }
+  .hero-top { display: flex; gap: 14px; align-items: center; }
+  .hero-img-wrap {
+    width: 220px; height: 86px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 7px; padding: 6px; overflow: hidden;
+  }
+  .hero-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.65)); }
+  .hero-info { flex: 1; min-width: 0; }
+  .hero-title { font-size: 15px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .mod-badge {
+    font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px;
+    background: rgba(229,173,59,0.2); color: #ffd166; border: 1px solid rgba(229,173,59,0.55);
+  }
+  .hero-desc {
+    margin-top: 5px; font-size: 12px; color: var(--muted); line-height: 1.5;
+    max-height: 54px; overflow-y: auto;
+  }
+
+  /* Stat bars */
+  .stats-grid {
+    margin-top: 10px; padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 12px;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 3px; }
+  .stat-head { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+  .stat-val { color: var(--text); font-weight: 700; }
+  .stat-delta-pos { color: var(--green); font-weight: 700; margin-left: 4px; }
+  .stat-delta-neg { color: var(--red); font-weight: 700; margin-left: 4px; }
+  .stat-bar { height: 5px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; position: relative; }
+  .stat-fill { height: 100%; background: linear-gradient(90deg, #4b8fe2, #6bc2ff); border-radius: 99px; transition: width 0.2s; }
+  .stat-fill.gold { background: linear-gradient(90deg, #c98a22, #f5c85c); }
+
+  /* 4-Tier Spec Tree */
+  .spec-tree {
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .spec-tier-row {
+    display: grid; grid-template-columns: 44px 1fr 1fr; gap: 7px; align-items: stretch;
+  }
+  .spec-tier-tag {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--dim);
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .spec-node {
+    display: flex; gap: 8px; align-items: flex-start;
+    padding: 7px 9px; border-radius: 7px;
+    background: #101722; border: 1px solid var(--border);
+    cursor: pointer; transition: all 0.13s; text-align: left;
+  }
+  .spec-node:hover { border-color: var(--border-hi); background: #162030; }
+  .spec-node.selected {
+    background: var(--accent-soft); border-color: var(--accent);
+    box-shadow: inset 0 0 0 1px rgba(229,173,59,0.3);
+  }
+  .spec-node.locked { opacity: 0.42; }
+  .spec-icon {
+    width: 30px; height: 30px; flex-shrink: 0;
+    border-radius: 6px; background: rgba(0,0,0,0.35);
+    display: flex; align-items: center; justify-content: center; padding: 3px;
+  }
+  .spec-icon img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .spec-body { flex: 1; min-width: 0; }
+  .spec-name { font-size: 12.5px; font-weight: 700; color: var(--text); }
+  .spec-node.selected .spec-name { color: var(--accent); }
+  .spec-desc { font-size: 11px; color: var(--muted); line-height: 1.38; margin-top: 2px; }
+
+  /* Sight visual cards with Reticle SVG */
+  .sight-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+    gap: 7px; max-height: 200px; overflow-y: auto; padding-right: 3px;
+  }
+  .sight-card {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 8px; border-radius: 7px;
+    background: #101722; border: 1px solid var(--border);
+    cursor: pointer; transition: all 0.12s;
+  }
+  .sight-card:hover { border-color: var(--border-hi); }
+  .sight-card.selected { background: var(--accent-soft); border-color: var(--accent); }
+  .sight-card.miss { opacity: 0.45; }
+  .reticle-box {
+    width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+    background: radial-gradient(circle, #182334 0%, #090d13 85%);
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center; padding: 4px;
+  }
+  .reticle-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .sight-txt { min-width: 0; flex: 1; }
+  .sight-name { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sight-card.selected .sight-name { color: var(--accent); }
+  .sight-zoom { font-size: 11px; color: var(--muted); }
+
+  /* Skin visual cards with PNG thumbnail */
+  .skin-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 7px; max-height: 220px; overflow-y: auto; padding-right: 3px;
+  }
+  .skin-card {
+    border-radius: 7px; overflow: hidden;
+    background: #101722; border: 1px solid var(--border);
+    cursor: pointer; transition: all 0.12s;
+    display: flex; flex-direction: column;
+  }
+  .skin-card:hover { border-color: var(--border-hi); transform: translateY(-1px); }
+  .skin-card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .skin-thumb {
+    height: 46px; width: 100%; background: #182230;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .skin-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .skin-thumb-placeholder { font-size: 11px; color: var(--dim); }
+  .skin-name {
+    padding: 5px 6px; font-size: 11.5px; font-weight: 600; text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .skin-card.selected .skin-name { color: var(--accent); background: var(--accent-soft); }
+
+  /* Per-part mix-and-match drawer */
+  details.parts-drawer {
+    margin-top: 9px; border: 1px solid var(--border);
+    border-radius: 8px; background: #0f1520; overflow: hidden;
+  }
+  details.parts-drawer summary {
+    padding: 8px 11px; cursor: pointer; font-size: 12.5px; font-weight: 600;
+    color: var(--blue); display: flex; align-items: center; justify-content: space-between;
+    list-style: none;
+  }
+  details.parts-drawer summary::-webkit-details-marker { display: none; }
+  .parts-grid {
+    padding: 10px 11px; border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px;
+  }
+  .part-row label { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+
+  /* Secondary / Melee / Gadget slot cards */
+  .slot-cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 9px;
+  }
+  .slot-card {
+    padding: 9px 10px; border-radius: 8px;
+    background: #101621; border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .slot-card.full-span { grid-column: 1 / -1; }
+  .slot-card-top { display: flex; align-items: center; gap: 9px; }
+  .slot-icon {
+    width: 68px; height: 38px; flex-shrink: 0;
+    border-radius: 6px; background: rgba(0,0,0,0.32);
+    border: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center; padding: 3px;
+  }
+  .slot-icon img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .slot-meta { flex: 1; min-width: 0; }
+  .slot-tag { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .slot-desc { font-size: 11px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+
+  /* Characters & Elites */
+  .char-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 6px; max-height: 210px; overflow-y: auto; padding-right: 3px;
+  }
+  .char-card {
+    padding: 6px 8px; border-radius: 7px;
+    background: #101722; border: 1px solid var(--border);
+    cursor: pointer; display: flex; align-items: center; gap: 7px;
+    transition: all 0.12s;
+  }
+  .char-card:hover { border-color: var(--border-hi); }
+  .char-card.elite { border-color: rgba(229,173,59,0.45); }
+  .char-card.selected { background: var(--accent-soft); border-color: var(--accent); }
+  .char-avatar {
+    width: 28px; height: 28px; border-radius: 5px; flex-shrink: 0;
+    overflow: hidden; background: #1c2636;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: var(--muted);
+  }
+  .char-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .char-name { font-size: 11.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .char-card.selected .char-name { color: var(--accent); }
+
+  .elite-bio-card {
+    margin-top: 10px; padding: 12px; border-radius: 9px;
+    background: linear-gradient(135deg, rgba(229,173,59,0.11), rgba(16,23,34,0.95));
+    border: 1px solid rgba(229,173,59,0.45);
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .elite-portrait {
+    width: 96px; height: 150px; border-radius: 7px; flex-shrink: 0;
+    overflow: hidden; background: #0d121a; border: 1px solid rgba(229,173,59,0.35);
+  }
+  .elite-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .elite-bio-body { flex: 1; min-width: 0; }
+  .elite-bio-name { font-size: 15px; font-weight: 800; color: var(--accent); }
+  .elite-bio-desc { margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.55; white-space: pre-line; }
+
+  .outfit-slot-card {
+    margin-bottom: 11px; padding: 9px 10px; border-radius: 8px;
+    background: #101621; border: 1px solid var(--border);
+  }
+  .outfit-slot-head {
+    display: flex; align-items: center; gap: 9px; margin-bottom: 8px;
+  }
+  .outfit-preview-ico {
+    width: 48px; height: 48px; border-radius: 7px; flex-shrink: 0;
+    position: relative; overflow: hidden;
+    background: #151e2c; border: 1px solid rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .outfit-preview-ico .bg-tex {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.78;
+  }
+  .outfit-preview-ico .fg-ico {
+    position: relative; z-index: 1; max-width: 78%; max-height: 78%;
+    object-fit: contain; filter: drop-shadow(0 1px 4px rgba(0,0,0,0.9));
+  }
+  .outfit-cur-name {
+    font-size: 12px; color: var(--accent); font-weight: 700;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .outfit-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 6px; max-height: 218px; overflow-y: auto; padding-right: 3px;
+  }
+  .outfit-card {
+    border-radius: 7px; overflow: hidden;
+    background: #0d131d; border: 1px solid var(--border);
+    cursor: pointer; transition: all 0.12s;
+    display: flex; flex-direction: column; position: relative;
+  }
+  .outfit-card:hover { border-color: var(--border-hi); transform: translateY(-1px); }
+  .outfit-card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .outfit-card.rar-epic { border-top: 2px solid #c57bff; }
+  .outfit-card.rar-legendary { border-top: 2px solid #f5c85c; }
+  .outfit-card.rar-rare { border-top: 2px solid #52a4ff; }
+  .outfit-card.rar-uncommon { border-top: 2px solid #3ddc97; }
+  .outfit-tile {
+    height: 62px; width: 100%; position: relative; overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, #1d2839 0%, #0d131d 85%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .outfit-tile .bg-tex {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.72; transition: opacity 0.14s;
+  }
+  .outfit-card:hover .outfit-tile .bg-tex { opacity: 0.92; }
+  .outfit-tile .bg-scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(8,12,18,0.12) 0%, rgba(8,12,18,0.52) 100%);
+  }
+  .outfit-tile .fg-ico {
+    position: relative; z-index: 1; max-width: 72%; max-height: 76%;
+    object-fit: contain; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.9));
+  }
+  .outfit-name {
+    padding: 4px 5px; font-size: 11px; font-weight: 600; text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background: #101722;
+  }
+  .outfit-card.selected .outfit-name { color: var(--accent); background: var(--accent-soft); }
+
+  /* Vehicle List & Accessories */
+  .veh-item {
+    padding: 8px 10px; border-radius: 8px; margin-bottom: 6px;
+    background: #101620; border: 1px solid var(--border);
+    cursor: pointer; display: flex; align-items: center; gap: 9px;
+    transition: all 0.12s;
+  }
+  .veh-item:hover { border-color: var(--border-hi); }
+  .veh-item.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .veh-mini-ico {
+    width: 60px; height: 34px; flex-shrink: 0;
+    border-radius: 5px; background: rgba(0,0,0,0.3);
+    display: flex; align-items: center; justify-content: center; padding: 2px;
+  }
+  .veh-mini-ico img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .veh-item-info { flex: 1; min-width: 0; }
+  .veh-title { font-weight: 700; font-size: 13px; display: flex; justify-content: space-between; gap: 5px; }
+  .veh-meta { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; margin-top: 2px; }
+  .tag-onmap { color: var(--green); font-weight: 700; font-size: 11px; }
+  .tag-saved { color: var(--accent); font-weight: 700; font-size: 11px; }
+
+  .acc-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 7px;
+  }
+  .acc-card {
+    display: flex; gap: 9px; align-items: flex-start;
+    padding: 8px 9px; border-radius: 8px;
+    background: #101722; border: 1px solid var(--border);
+    cursor: pointer; transition: all 0.12s;
+  }
+  .acc-card:hover { border-color: var(--border-hi); }
+  .acc-card.selected { background: var(--accent-soft); border-color: var(--accent); }
+  .acc-ico {
+    width: 40px; height: 40px; border-radius: 6px; flex-shrink: 0;
+    background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 3px;
+  }
+  .acc-ico.cover { padding: 0; }
+  .acc-ico img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .acc-ico.cover img { width: 100%; height: 100%; object-fit: cover; }
+  .acc-body { flex: 1; min-width: 0; }
+  .acc-name { font-size: 12.5px; font-weight: 700; }
+  .acc-card.selected .acc-name { color: var(--accent); }
+  .acc-desc { font-size: 11px; color: var(--muted); line-height: 1.38; margin-top: 2px; }
+  .acc-bundled {
+    display: inline-block; margin-top: 4px; padding: 2px 6px; border-radius: 4px;
+    font-size: 10.5px; color: #9bc4f7; background: rgba(75,143,226,0.14);
+    border: 1px solid rgba(75,143,226,0.28); line-height: 1.35;
+  }
+  .veh-variant-bar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .veh-spec-row-3 {
+    display: grid; grid-template-columns: 44px repeat(3, 1fr); gap: 7px; align-items: stretch;
+  }
+  .veh-spec-empty {
+    border-radius: 7px; border: 1px dashed rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.01);
+  }
+  .veh-slot-pill {
+    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px;
+    background: rgba(229,173,59,0.12); color: var(--accent);
+    border: 1px solid rgba(229,173,59,0.25);
+  }
+  .veh-slot-pill.empty {
+    background: rgba(255,255,255,0.04); color: var(--dim);
+    border-color: var(--border);
+  }
+  .veh-visual-notice {
+    font-size: 11.5px; color: var(--muted); line-height: 1.5;
+    padding: 8px 11px; border-radius: 8px; margin-bottom: 10px;
+    background: rgba(75,143,226,0.08); border: 1px solid rgba(75,143,226,0.25);
+  }
+  .veh-visual-notice strong { color: #9bc4f7; }
+  .veh-tree-details {
+    background: #0e141f; border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 12px;
+  }
+  .veh-tree-details summary {
+    cursor: pointer; list-style: none; display: flex; justify-content: space-between;
+    align-items: center; font-size: 12.5px; font-weight: 700; color: var(--text);
+  }
+  .veh-tree-details summary::-webkit-details-marker { display: none; }
+  .veh-tree-wrap { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .veh-tree-slot-tag {
+    display: inline-block; font-size: 10px; padding: 1px 5px; border-radius: 3px;
+    background: rgba(255,255,255,0.06); color: var(--muted); margin-top: 3px;
+  }
+  .dress-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 7px;
+  }
+
+  /* Footer action bar */
+  .actionbar {
+    padding: 9px 16px; background: #0f1520;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    flex-shrink: 0;
+  }
+  .summary-text { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .action-btns { display: flex; gap: 8px; flex-shrink: 0; }
+
+  /* Mastery view */
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    padding: 12px 16px 6px; flex-shrink: 0;
+  }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 11px 14px;
+  }
+  .kpi .k { font-size: 12px; color: var(--muted); }
+  .kpi .v { font-size: 23px; font-weight: 800; margin-top: 3px; color: var(--text); }
+  .kpi .v.gold { color: var(--accent); }
+  .mastery-list {
+    flex: 1; overflow-y: auto; padding: 10px 16px 16px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px;
+    align-content: start;
+  }
+  .m-card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 11px 13px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .m-top { display: flex; align-items: center; gap: 10px; }
+  .m-ico {
+    width: 78px; height: 38px; border-radius: 6px; flex-shrink: 0;
+    background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center; padding: 3px;
+  }
+  .m-ico img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .m-name-wrap { flex: 1; min-width: 0; }
+  .m-name { font-weight: 700; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .m-sub { font-size: 11px; color: var(--dim); }
+  .m-lv {
+    padding: 2px 8px; border-radius: 5px; font-size: 11.5px; font-weight: 800; flex-shrink: 0;
+    background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(229,173,59,0.45);
+  }
+  .m-lv.max {
+    background: linear-gradient(135deg, rgba(241,190,79,0.28), rgba(211,147,33,0.18));
+    color: #ffd875; border-color: #f1be4f; box-shadow: 0 0 10px rgba(241,190,79,0.22);
+  }
+  .m-lv.dogtag-0 { background: rgba(255,255,255,0.05); color: var(--muted); border-color: var(--border); }
+  .m-lv.dogtag-1 { background: rgba(205,127,50,0.18); color: #e2a165; border-color: rgba(205,127,50,0.45); }
+  .m-lv.dogtag-2 { background: rgba(192,205,222,0.18); color: #d6e2f0; border-color: rgba(192,205,222,0.45); }
+  .m-lv.dogtag-3 { background: rgba(241,190,79,0.24); color: #ffd875; border-color: #f1be4f; }
+  .m-card.is-max { border-color: rgba(241,190,79,0.5); }
+  .m-stats { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+  .bar-bg { height: 6px; border-radius: 99px; background: #0c1118; border: 1px solid var(--border); overflow: hidden; }
+  .bar-fill { height: 100%; background: linear-gradient(90deg, #c98a22, #f5c85c); border-radius: 99px; }
+  .bar-fill.dogtag { background: linear-gradient(90deg, #4b8fe2, #6bc2ff); }
+
+  /* Damage Tuner View */
+  .dmg-split {
+    flex: 1; display: grid; grid-template-columns: 340px 1fr 310px; gap: 12px;
+    padding: 10px 16px 12px; overflow: hidden; min-height: 0;
+  }
+  @media (max-width: 1180px) {
+    .dmg-split { grid-template-columns: 300px 1fr; }
+  }
+  .dmg-global-bar {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 9px 16px; background: #0e141f; border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .dmg-slider-box {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 5px 10px;
+  }
+  .dmg-slider-box label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .dmg-slider-box input[type="range"] { width: 108px; accent-color: var(--accent); cursor: pointer; }
+  .dmg-num {
+    width: 64px; padding: 3px 6px; border-radius: 5px; font-size: 12.5px; font-weight: 700;
+    background: #0b1018; border: 1px solid var(--border); color: var(--accent); text-align: center;
+  }
+  .dmg-sel {
+    padding: 3px 6px; border-radius: 5px; font-size: 11.5px;
+    background: #0b1018; border: 1px solid var(--border); color: var(--text);
+  }
+  .dmg-row {
+    display: flex; align-items: center; gap: 8px; justify-content: space-between;
+    padding: 7px 9px; border-radius: 8px; margin-bottom: 6px;
+    background: var(--panel-2); border: 1px solid var(--border);
+  }
+  .dmg-row.active { border-color: rgba(229,173,59,0.55); background: rgba(229,173,59,0.08); }
+  .dmg-row-left { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+  .dmg-row-ico {
+    width: 56px; height: 28px; flex-shrink: 0; border-radius: 5px;
+    background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center; padding: 2px;
+  }
+  .dmg-row-ico img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .dmg-row-ctrl { display: flex; align-items: center; gap: 4px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+  .dmg-sweet-box { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; color: var(--muted); }
+  .dmg-num.sm { width: 46px; padding: 2px 4px; font-size: 11.5px; }
+  .dmg-hit-tag { display: inline-block; padding: 1px 5px; border-radius: 4px; font-size: 10.5px; font-weight: 700; }
+  .dmg-hit-tag.sweet { background: rgba(229,173,59,0.2); color: #ffd875; border: 1px solid rgba(229,173,59,0.45); }
+  .dmg-hit-tag.outside { background: rgba(82,164,255,0.12); color: #8ec1ff; border: 1px solid rgba(82,164,255,0.28); }
+  .dmg-preview { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .dmg-preview strong { color: var(--accent); }
+  .dmg-hit {
+    padding: 7px 9px; border-radius: 7px; margin-bottom: 6px;
+    background: var(--panel-2); border: 1px solid var(--border); font-size: 12px;
+  }
+  .dmg-hit.out { border-left: 3px solid var(--green); }
+  .dmg-hit.in { border-left: 3px solid var(--red); }
+  .dmg-hit-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .dmg-hit-val { font-weight: 800; color: var(--accent); }
+  .dmg-hit-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; font-size: 11px; color: var(--muted); }
+  .tab-dot {
+    display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green); box-shadow: 0 0 6px var(--green); margin-left: 4px; vertical-align: middle;
+  }
+  .warn-banner {
+    margin: 8px 16px 0; padding: 7px 11px; border-radius: 8px; font-size: 12px;
+    background: rgba(229,173,59,0.1); border: 1px solid rgba(229,173,59,0.38); color: #f5d37d;
+    flex-shrink: 0;
+  }
+  .fb-split {
+    flex: 1; display: grid; grid-template-columns: 1.15fr 1fr 340px; gap: 12px;
+    padding: 10px 16px 12px; overflow: hidden; min-height: 0;
+  }
+  @media (max-width: 1180px) {
+    .fb-split { grid-template-columns: 1fr 1fr; }
+  }
+  .fb-veh-row {
+    display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+    border-radius: 8px; margin-bottom: 7px;
+    background: var(--panel-2); border: 1px solid var(--border); cursor: pointer;
+  }
+  .fb-veh-row:hover { border-color: var(--border-hi); }
+  .fb-veh-row.ready { border-color: rgba(61,220,151,0.4); }
+  .fb-chip {
+    display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 11px;
+    margin-right: 4px; margin-top: 3px;
+    background: rgba(229,173,59,0.14); color: #f5d37d; border: 1px solid rgba(229,173,59,0.32);
+  }
+  .fb-chip.blue { background: rgba(82,164,255,0.14); color: #9bc4f7; border-color: rgba(82,164,255,0.32); }
+  .fb-mod-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 10px; border-radius: 8px; margin-bottom: 7px;
+    background: var(--panel-2); border: 1px solid var(--border);
+  }
+  .fb-mod-row.on { border-color: rgba(61,220,151,0.45); background: rgba(61,220,151,0.06); }
+  .fb-receipt {
+    background: #0d131d; border: 1px solid var(--border); border-radius: 9px;
+    padding: 10px 12px; font-size: 12px; line-height: 1.6; margin-top: 10px;
+  }
+
+  .hint-box {
+    font-size: 12px; color: var(--muted); background: rgba(82,164,255,0.07);
+    border: 1px solid rgba(82,164,255,0.24); border-radius: 7px; padding: 8px 10px;
+    margin-bottom: 10px; line-height: 1.5;
+  }
+
+  #toast {
+    position: fixed; right: 18px; bottom: 58px; z-index: 99;
+    background: #1b2535; color: var(--text); border: 1px solid var(--accent);
+    padding: 9px 14px; border-radius: 8px; font-size: 13px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    opacity: 0; pointer-events: none; transform: translateY(8px);
+    transition: all 0.2s ease;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-thumb { background: #2c394f; border-radius: 99px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="brand-badge">V2.0</span>
+    <h1>战地5 离线连队</h1>
+  </div>
+  <div class="status-strip">
+    <span id="pillGame" class="pill"><span class="dot"></span><span id="txtGame">加载官方图鉴中...</span></span>
+    <span id="pillMap" class="pill">地图：—</span>
+    <span id="pillKit" class="pill clickable" title="点击定位到当前局内兵种" onclick="jumpToLiveKit()">局内兵种：—</span>
+  </div>
+  <div class="header-actions">
+    <button id="btnPin" onclick="toggleTopmost()">📌 置顶悬浮</button>
+    <button onclick="doBackup()">💾 备份存档</button>
+    <button onclick="refreshState(true)">🔄 刷新</button>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="infantry" onclick="switchTab('infantry')">🪖 步兵连队（武器 · 专长 · 配件 · 近战 · 换装）</button>
+  <button class="tab-btn" data-tab="vehicles" onclick="switchTab('vehicles')">🚜 载具连队（坦克 · 飞机 · 配件 · 涂装）</button>
+  <button class="tab-btn" data-tab="damage" onclick="switchTab('damage')">⚡ 伤害热调<span id="dmgTabDot" class="tab-dot" style="display:none;"></span></button>
+  <button class="tab-btn" data-tab="fbmod" onclick="switchTab('fbmod')">📦 模组编译 (.fbmod)<span id="fbTabDot" class="tab-dot" style="display:none;"></span></button>
+  <button class="tab-btn" data-tab="mastery" onclick="switchTab('mastery')">🏆 原生精通度</button>
+</nav>
+
+<main>
+  <!-- TAB 1: INFANTRY -->
+  <section id="view-infantry" class="view active">
+    <div class="subbar">
+      <div class="seg-group" id="factionBar"></div>
+      <div class="seg-group" id="classBar"></div>
+      <div class="seg-group">
+        <div id="roleBar" class="seg-group"></div>
+        <label class="chk" title="勾选后，保存时自动写入同兵种的两个战斗角色（如狙击手与探路者），局内切分支不用重配">
+          <input type="checkbox" id="chkDualRole" checked />
+          同步双战斗角色
+        </label>
+      </div>
+    </div>
+
+    <div class="split">
+      <!-- Left: Primary Hero + Stats + SpecTree + Sights + Skins + Part Mix + Secondary/Melee/Gadgets -->
+      <div class="card">
+        <div class="card-hd">
+          <h2>主武器 · 专长树 · 瞄具 · 涂装 · 近战与配备</h2>
+          <span id="kitBadge" style="font-size:12px;color:var(--muted)">—</span>
+        </div>
+        <div class="card-bd">
+          <!-- Primary Weapon + Hero Preview + Stats -->
+          <div class="section-box">
+            <div class="field-label"><span>主武器（槽位 0）</span><span id="wepCount"></span></div>
+            <input type="text" id="wepSearch" class="search-input" placeholder="搜索主武器中文名或代号（如 李-恩菲尔德、Kar98k、StG 44、MG 42）..." oninput="renderWeaponsList()" />
+            <select id="selPrimary" onchange="onPrimaryChange()"></select>
+            <div id="primaryHero"></div>
+          </div>
+
+          <!-- 4-Tier Specialization Tree -->
+          <div class="section-box" id="specSection" style="display:none;">
+            <div class="field-label">
+              <span>4 层武器专长树（每层可选 1 项，上方数值条实时预览变化）</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span id="specCount" style="color:var(--accent)"></span>
+                <button class="ghost-sm" onclick="clearSpecs()">重置专长</button>
+              </div>
+            </div>
+            <div id="specTreeBox" class="spec-tree"></div>
+          </div>
+
+          <!-- Sights with Reticle SVGs -->
+          <div class="section-box">
+            <div class="field-label"><span>瞄具 / 倍镜（含官方分划预览 · 自动补齐枪身）</span><span id="sightHint"></span></div>
+            <div id="sightGrid" class="sight-grid"></div>
+          </div>
+
+          <!-- Skins with PNG Thumbnails + Per-part Mix-and-Match -->
+          <div class="section-box">
+            <div class="field-label"><span>整枪涂装（官方材质预览）</span><span id="skinCount"></span></div>
+            <input type="text" id="skinSearch" class="search-input" placeholder="搜索枪皮官方中文名（如 镀金、镀铬、阿拉斯、红魔、薄荷、夜战）..." oninput="renderSkinGrid()" />
+            <div id="skinGrid" class="skin-grid"></div>
+            <div id="partSkinsBox"></div>
+          </div>
+
+          <!-- Secondary, Melee (Slot 7!), Gadgets, Grenades -->
+          <div class="section-box">
+            <div class="field-label"><span>副武器 · 近战武器 · 配备 · 手雷</span></div>
+            <div class="slot-cards" id="secondarySlotCards"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Character / Elite & Outfits -->
+      <div class="card">
+        <div class="card-hd">
+          <h2>士兵角色 · 精英英雄 · 衣物换装</h2>
+          <span id="charBadge" style="font-size:12px;color:var(--muted)">—</span>
+        </div>
+        <div class="card-bd">
+          <div class="section-box">
+            <div class="field-label"><span>选择士兵或精英英雄（下次部署生效）</span><span id="charCount"></span></div>
+            <input type="text" id="charSearch" class="search-input" placeholder="搜索角色或精英（如 西莫斯、汉娜、恩斯特、伊尔瑟、晃、女、男）..." oninput="renderCharGrid()" />
+            <div id="charGrid" class="char-grid"></div>
+          </div>
+          <div id="outfitSlotsContainer"></div>
+          <div class="hint-box" style="margin-top:10px;margin-bottom:0;">
+            提示：角色和衣物在<strong>下次部署出生</strong>时生效；想看全身外观可进入载具按 <code>C</code> 切第三人称。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actionbar">
+      <div id="infSummary" class="summary-text">准备就绪</div>
+      <div class="action-btns">
+        <button class="danger" onclick="clearCurrentKit()">清空该兵种</button>
+        <button class="primary" onclick="saveCurrentKit()">✅ 保存并热同步到游戏</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: VEHICLES -->
+  <section id="view-vehicles" class="view">
+    <div class="subbar">
+      <div class="seg-group" id="vehFactionBar"></div>
+      <div class="seg-group" id="vehCatBar"></div>
+      <div class="seg-group">
+        <input type="text" id="vehSearch" style="width:200px;" placeholder="搜索坦克/飞机名（如 谢尔曼、虎、零式）..." oninput="renderVehicleList()" />
+        <label class="chk">
+          <input type="checkbox" id="chkVehOnMap" onchange="renderVehicleList()" />
+          仅看当前地图可用
+        </label>
+      </div>
+    </div>
+
+    <div class="split veh-split">
+      <div class="card">
+        <div class="card-hd">
+          <h2>载具列表</h2>
+          <span id="vehListCount" style="font-size:12px;color:var(--muted)">—</span>
+        </div>
+        <div class="card-bd" id="vehList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hd">
+          <h2 id="vehEditorTitle">请选择左侧载具</h2>
+          <span id="vehEditorBadge" style="font-size:12px;color:var(--muted)">—</span>
+        </div>
+        <div class="card-bd" id="vehEditorBody">
+          <div id="vehHero"></div>
+          <div class="hint-box" style="margin-top:10px;">
+            <strong>载具配件出击：</strong>勾选武器/弹种/专长/涂装后点保存；进局步兵出生 1 次后，在<strong>部署界面</strong>点击右下角<strong>「🚀 带此配装出击载具」</strong>（或聊天发 <code>!veh 关键词</code>），服务端会在 4 秒流式加载后自动把你连同配件与涂装送进驾驶舱。
+          </div>
+          <input type="text" id="vehAccSearch" class="search-input" placeholder="过滤该载具配件/弹种/涂装名称或效果说明..." oninput="renderVehicleGroups()" style="display:none;" />
+          <div id="vehGroups"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actionbar">
+      <div id="vehSummary" class="summary-text">未选择载具</div>
+      <div class="action-btns">
+        <button class="danger" onclick="clearCurrentVehicle()">清空该载具配置</button>
+        <button onclick="saveCurrentVehicle()">💾 仅保存配置</button>
+        <button class="primary" onclick="deployCurrentVehicle()">🚀 带此配装出击载具</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: REAL-TIME DAMAGE TUNER -->
+  <section id="view-damage" class="view">
+    <div class="subbar">
+      <div class="seg-group">
+        <label class="chk" style="font-weight:700;color:var(--accent);">
+          <input type="checkbox" id="chkDmgEnabled" onchange="onDmgToggleEnabled(this.checked)" />
+          启用局内伤害热调（免重启秒生效）
+        </label>
+        <span style="color:var(--border)">|</span>
+        <span style="font-size:12px;color:var(--muted)">生效对象：</span>
+        <div class="seg-group" id="dmgScopeBar"></div>
+      </div>
+      <div class="seg-group">
+        <span style="font-size:12px;color:var(--muted)">一键预设：</span>
+        <button class="seg" onclick="applyDmgPreset('vanilla')">原版默认</button>
+        <button class="seg accent-active" title="为 7 把侦察兵栓动步枪配置差异化的战地 1 经典致死距离区间（区外恢复战地 5 原伤，不超纲）" onclick="applyDmgPreset('bf1sweet')">🎯 战地1致死距离 (7把栓狙)</button>
+        <button class="seg" onclick="applyDmgPreset('bolt150')">全距栓狙 150</button>
+        <button class="seg" onclick="applyDmgPreset('hardcore')">硬核致命 (全员1.8×)</button>
+        <button class="seg" onclick="applyDmgPreset('power')">爽游强化 (2×/半伤)</button>
+      </div>
+    </div>
+
+    <div id="dmgModWarn" class="warn-banner" style="display:none;"></div>
+
+    <div class="dmg-global-bar">
+      <div class="dmg-slider-box">
+        <label>全局攻击倍率</label>
+        <input type="range" id="rngDmgGlobal" min="0.2" max="5.0" step="0.1" value="1.0" oninput="setDmgGlobal(this.value)" />
+        <input type="number" id="numDmgGlobal" class="dmg-num" min="0.05" max="50" step="0.1" value="1.0" onchange="setDmgGlobal(this.value)" />
+        <span style="font-size:11.5px;color:var(--dim)">×</span>
+      </div>
+      <div class="dmg-slider-box">
+        <label>玩家受击倍率</label>
+        <input type="range" id="rngDmgIncoming" min="0.0" max="3.0" step="0.05" value="1.0" oninput="setDmgIncoming(this.value)" />
+        <input type="number" id="numDmgIncoming" class="dmg-num" min="0" max="20" step="0.05" value="1.0" onchange="setDmgIncoming(this.value)" />
+        <span style="font-size:11.5px;color:var(--dim)">×</span>
+        <button class="ghost-sm" onclick="setDmgIncoming(1.0)">原版</button>
+        <button class="ghost-sm" onclick="setDmgIncoming(0.5)">半伤</button>
+        <button class="ghost-sm" onclick="setDmgIncoming(0.25)">极耐打</button>
+      </div>
+      <span style="font-size:11.5px;color:var(--muted);">优先级：<strong>单枪规则</strong> &gt; <strong>大类规则</strong> &gt; <strong>全局倍率</strong> · 局内支持聊天 <code>!dmg on / off</code></span>
+    </div>
+
+    <div class="dmg-split">
+      <!-- Left: Category Rules -->
+      <div class="card">
+        <div class="card-hd">
+          <h2>武器大类批量改伤</h2>
+          <span id="dmgCatCount" style="font-size:11.5px;color:var(--muted)">—</span>
+        </div>
+        <div class="card-bd" id="dmgCatList"></div>
+      </div>
+
+      <!-- Middle: Per-Weapon Rules -->
+      <div class="card">
+        <div class="card-hd">
+          <h2>单把武器精细改伤</h2>
+          <label class="chk" style="font-size:11.5px;">
+            <input type="checkbox" id="chkDmgOnlyCustom" onchange="renderDmgWeaponList()" />
+            只看已设规则
+          </label>
+        </div>
+        <div class="card-bd" style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <input type="text" id="dmgWepSearch" class="search-input" style="flex:1;margin-bottom:0;" placeholder="搜索武器中文名或代码（如 Kar98k、StG 44、九九式、巴祖卡）..." oninput="renderDmgWeaponList()" />
+            <select id="dmgWepCatFilter" class="dmg-sel" style="padding:6px 8px;" onchange="renderDmgWeaponList()"></select>
+          </div>
+          <div id="dmgWepList" style="flex:1;overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <!-- Right: Live Hit Monitor -->
+      <div class="card">
+        <div class="card-hd">
+          <h2>📡 实时命中监控流</h2>
+          <span style="font-size:11px;color:var(--muted)">最近 25 枪</span>
+        </div>
+        <div class="card-bd" id="dmgHitLog"></div>
+      </div>
+    </div>
+
+    <div class="actionbar">
+      <div id="dmgSummary" class="summary-text">伤害热调未开启（原版伤害）</div>
+      <div class="action-btns">
+        <button class="danger" onclick="resetDamageRules()">🔄 恢复原版</button>
+        <button class="primary" onclick="saveDamageRules()">⚡ 保存并秒同步到游戏</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: FROSTY .FBMOD COMPILER & MOD MANAGER -->
+  <section id="view-fbmod" class="view">
+    <div class="subbar">
+      <div class="seg-group">
+        <span style="font-weight:700;color:var(--accent);">📦 自动编译 Frosty Mod (.fbmod)</span>
+        <span style="font-size:12px;color:var(--muted);">将已保存的<strong>载具涂装、17 辆坦克车体/炮塔装饰</strong>与可选<strong>底层炮弹/弹道伤害</strong>打包进游戏，彻底绕过 Tonga 视觉传参限制</span>
+      </div>
+      <div class="seg-group">
+        <span id="fbPackBadge" class="pill">Frosty 配置：检测中...</span>
+      </div>
+    </div>
+
+    <div class="fb-split">
+      <!-- Left: Vehicles with saved Appearance/Dressings -->
+      <div class="card">
+        <div class="card-hd">
+          <h2>待打包的载具外观与车体装饰</h2>
+          <span id="fbVehCount" style="font-size:11.5px;color:var(--muted)">—</span>
+        </div>
+        <div class="card-bd" id="fbVehList"></div>
+      </div>
+
+      <!-- Middle: Ballistics Options + Build Button + Build Receipt -->
+      <div class="card">
+        <div class="card-hd">
+          <h2>编译选项与一键打包</h2>
+          <span style="font-size:11.5px;color:var(--muted)">输出 BFV-Offline-Company-Custom.fbmod</span>
+        </div>
+        <div class="card-bd">
+          <div class="hint-box">
+            <strong>工作原理：</strong>自动读取你在「🚜 载具连队」保存的涂装与车体/炮塔装饰，用本机 <code>FrostySdk.dll</code> 直接修改 <code>VehicleDefinition</code> 默认槽位与 <code>VisualParts</code> 并打包为标准 Frosty v5 模组（约 10 秒，绝不修改游戏本体文件）。
+          </div>
+
+          <div class="section-box" style="margin-top:10px;">
+            <div class="field-label"><span>💥 载具炮弹 / 航炮 / 炸弹底层伤害倍率（含坦克对轰！）</span></div>
+            <div class="dmg-slider-box" style="justify-content:space-between;">
+              <input type="range" id="rngFbVehMult" min="0.5" max="3.0" step="0.1" value="1.0" style="flex:1;" oninput="setFbVehMult(this.value)" />
+              <input type="number" id="numFbVehMult" class="dmg-num" min="0.2" max="5.0" step="0.1" value="1.0" onchange="setFbVehMult(this.value)" />
+              <span style="font-size:12px;color:var(--dim)">×</span>
+              <button class="ghost-sm" onclick="setFbVehMult(1.0)">原版</button>
+              <button class="ghost-sm" onclick="setFbVehMult(1.5)">1.5×</button>
+              <button class="ghost-sm" onclick="setFbVehMult(2.0)">2.0×</button>
+            </div>
+            <div style="font-size:11px;color:var(--dim);margin-top:4px;">补齐 Lua 钩子无法修改「坦克打坦克 / 炸弹炸载具」伤害的限制；保持 1.0× 则仅打包载具外观。</div>
+          </div>
+
+          <div class="section-box">
+            <div class="field-label"><span>🔫 步兵子弹底层伤害倍率（建议保持 1.0×，优先用「⚡ 伤害热调」）</span></div>
+            <div class="dmg-slider-box" style="justify-content:space-between;">
+              <input type="range" id="rngFbInfMult" min="0.5" max="3.0" step="0.1" value="1.0" style="flex:1;" oninput="setFbInfMult(this.value)" />
+              <input type="number" id="numFbInfMult" class="dmg-num" min="0.2" max="5.0" step="0.1" value="1.0" onchange="setFbInfMult(this.value)" />
+              <span style="font-size:12px;color:var(--dim)">×</span>
+              <button class="ghost-sm" onclick="setFbInfMult(1.0)">原版 1.0×</button>
+            </div>
+          </div>
+
+          <label class="chk" style="margin:10px 0 12px;">
+            <input type="checkbox" id="chkFbAutoEnable" checked />
+            编译成功后自动在 Frosty 当前模组包中勾选启用
+          </label>
+
+          <button id="btnBuildFbmod" class="primary" style="width:100%;padding:11px 14px;font-size:14px;" onclick="buildCustomFbmod()">
+            📦 一键编译载具外观 + 底层数值 .fbmod
+          </button>
+
+          <div id="fbReceipt" class="fb-receipt"></div>
+        </div>
+      </div>
+
+      <!-- Right: Frosty Mod Manager Pack Toggles -->
+      <div class="card">
+        <div class="card-hd">
+          <h2>Frosty 已装模组开关</h2>
+          <span style="font-size:11px;color:var(--muted)">重启游戏生效</span>
+        </div>
+        <div class="card-bd">
+          <div id="fbBoltHint"></div>
+          <div id="fbModList"></div>
+          <div class="hint-box" style="margin-top:10px;margin-bottom:0;">
+            <strong>生效步骤：</strong>编译并勾选后，使用桌面「战地5 离线Bot」启动 Frosty 并点 <strong>▶ Launch</strong>，进局召唤载具即可看到涂装与车体/炮塔挂件！（之后换战斗主炮依然免重启热切，仅换涂装/挂件时重新编译一次。）
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: NATIVE BFV MASTERY -->
+  <section id="view-mastery" class="view">
+    <div class="kpi-row">
+      <div class="kpi"><div class="k">总累计击杀</div><div class="v gold" id="kpiKills">0</div></div>
+      <div class="kpi"><div class="k">爆头数 / 爆头率</div><div class="v" id="kpiHs">0 (0%)</div></div>
+      <div class="kpi"><div class="k">主武器击杀（满级精通）</div><div class="v" id="kpiInf">0</div></div>
+      <div class="kpi"><div class="k">载具击杀 / 配备与特殊</div><div class="v" id="kpiVeh">0</div></div>
+    </div>
+    <div class="subbar">
+      <div class="seg-group" id="masteryFilterBar">
+        <button class="seg active" onclick="setMasteryFilter('all', this)">全部</button>
+        <button class="seg" onclick="setMasteryFilter('primary', this)">🔫 主武器精通 (Rank 0-10)</button>
+        <button class="seg" onclick="setMasteryFilter('vehicle', this)">🚜 载具精通 (Rank 0-4/6)</button>
+        <button class="seg" onclick="setMasteryFilter('combat', this)">🎖 副武器 · 配备 · 固定武器与狗牌</button>
+      </div>
+      <div class="seg-group">
+        <input type="text" id="masterySearch" style="width:220px;" placeholder="搜索武器、载具、手雷或固定火炮..." oninput="renderMastery()" />
+        <span style="font-size:11.5px;color:var(--muted)">贴合 BFV 原生 Rank 0-10 / 0-4(6) / 铜银金狗牌</span>
+      </div>
+    </div>
+    <div id="masteryList" class="mastery-list"></div>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<script>
+let STATE = null;
+let curFaction = "US";
+let curClass = "Recon";
+let curRole2 = false;
+let curKitKey = null;
+let draft = { weapons: {}, sight: null, skin: null, partSkins: {}, specs: [], char: null, outfits: {} };
+let meleeSearchQuery = "";
+
+let vehFaction = "ALL";
+let vehCat = "ALL";
+let curVehId = null;
+let curVehVariantId = null;
+let vehSlotSelections = {};
+let vehSpecIdxSet = new Set();
+let vehChassisDressing = null;
+let vehTurretDressing = null;
+let vehSkin = null;
+let vehDraftTokens = new Set();
+
+let masteryFilter = "all";
+let dmgDraft = { enabled: false, scope: "human", globalMult: 1.0, incomingMult: 1.0, cats: {}, weps: {} };
+let dmgDirty = false;
+let fbVehMult = 1.0;
+let fbInfMult = 1.0;
+let fbBuilding = false;
+
+const FACTIONS = [
+  { id: "US", label: "美军" },
+  { id: "UK", label: "英军" },
+  { id: "GER", label: "德军" },
+  { id: "JPN", label: "日军" },
+];
+const CLASSES = [
+  { id: "Assault", label: "突击兵" },
+  { id: "Medic", label: "医疗兵" },
+  { id: "Support", label: "支援兵" },
+  { id: "Recon", label: "侦察兵" },
+];
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), 2700);
+}
+
+async function apiGet(url) {
+  const r = await fetch(url, { cache: "no-store" });
+  return r.json();
+}
+async function apiPost(url, body) {
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body || {}),
+  });
+  return r.json();
+}
+
+function switchTab(name) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
+}
+
+function getKitObj(key) {
+  if (!STATE || !key) return null;
+  return STATE.kits.find(k => k.key === key) || null;
+}
+function getWeaponDetail(name) {
+  if (!STATE || !name || !STATE.weaponsCatalog) return null;
+  return STATE.weaponsCatalog[name] || null;
+}
+function findMatchingKit(fac, cls, role2) {
+  if (!STATE) return null;
+  let k = STATE.kits.find(x => x.meta.faction === fac && x.meta.class === cls && x.meta.isRole2 === role2);
+  if (!k) k = STATE.kits.find(x => x.meta.faction === fac && x.meta.class === cls);
+  return k || null;
+}
+
+function updateHeader() {
+  const st = STATE.status || {};
+  const pillGame = document.getElementById("pillGame");
+  pillGame.classList.toggle("live", !!st.running);
+  document.getElementById("txtGame").textContent = st.running
+    ? `战地5 运行中 (${STATE.player})`
+    : `离线模式 (${STATE.player})`;
+
+  const mapText = st.mapZh && st.mapZh !== "未进图" ? st.mapZh : (STATE.lastMapZh || "未进图");
+  document.getElementById("pillMap").textContent = `地图：${mapText}`;
+
+  let kitLabel = "未读取";
+  if (st.kit) {
+    const ko = getKitObj(st.kit);
+    kitLabel = ko ? ko.meta.label : st.kit;
+  }
+  document.getElementById("pillKit").textContent = `局内兵种：${kitLabel}`;
+
+  const pin = document.getElementById("btnPin");
+  pin.classList.toggle("active-pin", !!STATE.topmost);
+  pin.textContent = STATE.topmost ? "📌 已置顶（点击取消）" : "📌 置顶悬浮";
+}
+
+function jumpToLiveKit() {
+  const liveKey = STATE && STATE.status && STATE.status.kit;
+  if (!liveKey) { toast("尚未检测到局内兵种（进图后自动同步）"); return; }
+  const k = getKitObj(liveKey);
+  if (!k) { toast("未找到该兵种配置"); return; }
+  curFaction = k.meta.faction;
+  curClass = k.meta.class;
+  curRole2 = k.meta.isRole2;
+  switchTab("infantry");
+  loadKitIntoDraft(k.key);
+  toast(`已定位到当前兵种：${k.meta.label}`);
+}
+
+function renderInfantryBars() {
+  const availFactions = new Set(STATE.kits.map(k => k.meta.faction));
+  if (!availFactions.has(curFaction) && STATE.kits.length > 0) {
+    curFaction = STATE.kits[0].meta.faction;
+  }
+  document.getElementById("factionBar").innerHTML = FACTIONS.map(f => {
+    const act = f.id === curFaction ? "accent-active" : "";
+    return `<button class="seg ${act}" onclick="selectFaction('${f.id}')">${f.label}</button>`;
+  }).join("");
+
+  document.getElementById("classBar").innerHTML = CLASSES.map(c => {
+    const act = c.id === curClass ? "active" : "";
+    return `<button class="seg ${act}" onclick="selectClass('${c.id}')">${c.label}</button>`;
+  }).join("");
+
+  const k1 = findMatchingKit(curFaction, curClass, false);
+  const k2 = findMatchingKit(curFaction, curClass, true);
+  const r1Label = k1 ? k1.meta.roleZh : "分支 1";
+  const r2Label = k2 ? k2.meta.roleZh : "分支 2";
+  document.getElementById("roleBar").innerHTML = `
+    <button class="seg ${!curRole2 ? "active" : ""}" onclick="selectRole(false)">${esc(r1Label)}</button>
+    <button class="seg ${curRole2 ? "active" : ""}" onclick="selectRole(true)">${esc(r2Label)}</button>
+  `;
+}
+
+function selectFaction(fid) {
+  curFaction = fid;
+  const k = findMatchingKit(curFaction, curClass, curRole2);
+  if (k) loadKitIntoDraft(k.key);
+}
+function selectClass(cid) {
+  curClass = cid;
+  const k = findMatchingKit(curFaction, curClass, curRole2);
+  if (k) loadKitIntoDraft(k.key);
+}
+function selectRole(isR2) {
+  curRole2 = isR2;
+  const k = findMatchingKit(curFaction, curClass, curRole2);
+  if (k) loadKitIntoDraft(k.key);
+}
+
+function loadKitIntoDraft(kitKey) {
+  curKitKey = kitKey;
+  const k = getKitObj(kitKey);
+  renderInfantryBars();
+  if (!k) return;
+  const saved = (STATE.presets && STATE.presets[kitKey]) || {};
+  draft = {
+    weapons: Object.assign({}, saved.weapons || {}),
+    sight: saved.sight || null,
+    skin: saved.skin || null,
+    partSkins: Object.assign({}, saved.partSkins || {}),
+    specs: Array.isArray(saved.specs) ? saved.specs.slice() : [],
+    char: saved.char || null,
+    outfits: Object.assign({}, saved.outfits || {}),
+  };
+  document.getElementById("kitBadge").textContent = k.meta.label;
+  renderWeaponsList();
+  renderPrimaryDetails();
+  renderSecondarySlotCards();
+  renderCharGrid();
+  renderOutfitSlots();
+  updateSummary();
+}
+
+function getSelectedPrimaryRef() {
+  const k = getKitObj(curKitKey);
+  if (!k) return null;
+  const list = k.weapons["0"] || [];
+  if (!list.length) return null;
+  const want = draft.weapons["0"];
+  return list.find(w => w.name === want) || list[0];
+}
+function getSelectedPrimaryDetail() {
+  const ref = getSelectedPrimaryRef();
+  return ref ? getWeaponDetail(ref.name) : null;
+}
+
+function renderWeaponsList() {
+  const k = getKitObj(curKitKey);
+  if (!k) return;
+  const q = (document.getElementById("wepSearch").value || "").trim().toLowerCase();
+  const list = k.weapons["0"] || [];
+  const filtered = q ? list.filter(w => w.label.toLowerCase().includes(q) || w.short.toLowerCase().includes(q)) : list;
+  document.getElementById("wepCount").textContent = `${filtered.length} / ${list.length} 把`;
+  const sel = document.getElementById("selPrimary");
+  const cur = draft.weapons["0"] || "";
+  sel.innerHTML = `<option value="">（保持游戏默认主武器）</option>` + filtered.map(w => {
+    const selected = w.name === cur ? "selected" : "";
+    return `<option value="${esc(w.name)}" ${selected}>${esc(w.label)}</option>`;
+  }).join("");
+}
+
+function onPrimaryChange() {
+  const val = document.getElementById("selPrimary").value || null;
+  if (draft.weapons["0"] !== val) {
+    draft.weapons["0"] = val;
+    draft.sight = null;
+    draft.skin = null;
+    draft.partSkins = {};
+    draft.specs = [];
+  }
+  renderPrimaryDetails();
+  updateSummary();
+}
+
+function renderPrimaryDetails() {
+  renderPrimaryHeroAndStats();
+  renderSpecTree();
+  renderSightGrid();
+  renderSkinGrid();
+  renderPartSkinsDrawer();
+}
+
+function computeEffectiveStats(w) {
+  if (!w || !w.stats) return null;
+  const base = Object.assign({}, w.stats);
+  const eff = Object.assign({}, w.stats);
+  const selectedGuids = new Set(draft.specs.map(t => String(t).split("|")[0].toLowerCase()));
+  const tree = w.specTree || [];
+  for (const node of tree) {
+    if (!selectedGuids.has((node.unlockGuid || "").toLowerCase())) continue;
+    for (const m of (node.modifiers || [])) {
+      const sn = (m.statName || "").toLowerCase();
+      const op = (m.op || "").toLowerCase();
+      const val = Number(m.value || 0);
+      let key = null;
+      if (sn.includes("damage")) key = "damage";
+      else if (sn.includes("accuracy")) key = "accuracy";
+      else if (sn.includes("hipfire")) key = "hipFire";
+      else if (sn.includes("control")) key = "control";
+      else if (sn.includes("rateoffire") || sn === "rpm") key = "rpm";
+      else if (sn.includes("ammunition") || sn.includes("ammo")) key = "ammoMag";
+      if (!key) continue;
+      if (op.includes("override")) eff[key] = val;
+      else if (op.includes("add") || op.includes("delta")) eff[key] = Math.max(0, eff[key] + val);
+      else if (op.includes("multiply")) eff[key] = Math.round(eff[key] * val);
+      else if (val !== 0) eff[key] = Math.max(0, eff[key] + val);
+    }
+  }
+  return { base, eff };
+}
+
+function renderPrimaryHeroAndStats() {
+  const box = document.getElementById("primaryHero");
+  const w = getSelectedPrimaryDetail();
+  if (!w) { box.innerHTML = ""; return; }
+  const imgHtml = w.imageUrl
+    ? `<img src="${esc(w.imageUrl)}" alt="${esc(w.label)}" />`
+    : `<span style="color:var(--dim);font-size:12px;">暂无图标</span>`;
+  const modBadge = (STATE.activeMods && STATE.activeMods.boltAction150 && w.isBoltAction)
+    ? `<span class="mod-badge">⚡ 已启用单动步枪伤害 150 MOD</span>`
+    : "";
+
+  let statsHtml = "";
+  const stPair = computeEffectiveStats(w);
+  if (stPair) {
+    const { base, eff } = stPair;
+    const fmtDelta = (k, unit) => {
+      const d = Math.round((eff[k] - base[k]) * 10) / 10;
+      if (!d) return "";
+      const cls = d > 0 ? "stat-delta-pos" : "stat-delta-neg";
+      return `<span class="${cls}">${d > 0 ? "+" : ""}${d}${unit || ""}</span>`;
+    };
+    const barRow = (label, key, maxV, gold) => {
+      const pct = Math.max(2, Math.min(100, Math.round((eff[key] / maxV) * 100)));
+      return `
+        <div class="stat-item">
+          <div class="stat-head"><span>${label}</span><span><span class="stat-val">${eff[key]}</span>${fmtDelta(key)}</span></div>
+          <div class="stat-bar"><div class="stat-fill ${gold ? "gold" : ""}" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    };
+    const rpmPct = Math.max(4, Math.min(100, Math.round((eff.rpm / 1200) * 100)));
+    const ammoPct = Math.max(4, Math.min(100, Math.round((eff.ammoMag / 100) * 100)));
+    statsHtml = `
+      <div class="stats-grid">
+        ${barRow("伤害", "damage", 100, true)}
+        ${barRow("精准度", "accuracy", 100, false)}
+        ${barRow("腰射", "hipFire", 100, false)}
+        ${barRow("控制", "control", 100, false)}
+        <div class="stat-item">
+          <div class="stat-head"><span>射速</span><span><span class="stat-val">${eff.rpm} RPM</span>${fmtDelta("rpm")}</span></div>
+          <div class="stat-bar"><div class="stat-fill" style="width:${rpmPct}%"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-head"><span>弹匣 / 备弹</span><span><span class="stat-val">${eff.ammoMag} / ${eff.ammoTotal}</span>${fmtDelta("ammoMag")}</span></div>
+          <div class="stat-bar"><div class="stat-fill gold" style="width:${ammoPct}%"></div></div>
+        </div>
+      </div>
+    `;
+  }
+
+  box.innerHTML = `
+    <div class="hero-preview">
+      <div class="hero-top">
+        <div class="hero-img-wrap">${imgHtml}</div>
+        <div class="hero-info">
+          <div class="hero-title">${esc(w.label)}${modBadge}</div>
+          <div class="hero-desc">${esc(w.desc || "官方武器档案")}</div>
+        </div>
+      </div>
+      ${statsHtml}
+    </div>
+  `;
+}
+
+function getSelectedSpecSet() {
+  return new Set(draft.specs.map(t => String(t).split("|")[0].toLowerCase()));
+}
+
+function renderSpecTree() {
+  const sec = document.getElementById("specSection");
+  const box = document.getElementById("specTreeBox");
+  const w = getSelectedPrimaryDetail();
+  const nodes = (w && w.specTree) || [];
+  if (!nodes.length) {
+    sec.style.display = "none";
+    return;
+  }
+  sec.style.display = "block";
+  const byTier = {};
+  for (const n of nodes) {
+    (byTier[n.tier] = byTier[n.tier] || []).push(n);
+  }
+  const selGuids = getSelectedSpecSet();
+  const selectedIndices = new Set(nodes.filter(n => selGuids.has(n.unlockGuid.toLowerCase())).map(n => n.index));
+  document.getElementById("specCount").textContent = `已选 ${selectedIndices.size} / 4 层`;
+
+  const tiers = Object.keys(byTier).map(Number).sort((a, b) => a - b);
+  box.innerHTML = tiers.map(t => {
+    const row = byTier[t].sort((a, b) => a.col - b.col);
+    const cells = row.map(n => {
+      const isSel = selectedIndices.has(n.index);
+      const parents = n.parents || [];
+      const unlocked = parents.length === 0 || parents.some(pi => selectedIndices.has(pi));
+      const cls = isSel ? "selected" : (unlocked ? "" : "locked");
+      const ico = n.imageUrl ? `<img src="${esc(n.imageUrl)}" alt="" />` : `<span style="font-size:11px;color:var(--dim)">★</span>`;
+      return `
+        <div class="spec-node ${cls}" onclick="toggleSpecNode(${n.index})" title="${esc(n.name)}：${esc(n.desc)}">
+          <div class="spec-icon">${ico}</div>
+          <div class="spec-body">
+            <div class="spec-name">${esc(n.name)}</div>
+            <div class="spec-desc">${esc(n.desc || "专长加成")}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+    return `<div class="spec-tier-row"><div class="spec-tier-tag">第 ${t + 1} 层</div>${cells}</div>`;
+  }).join("");
+}
+
+function toggleSpecNode(nodeIndex) {
+  const w = getSelectedPrimaryDetail();
+  if (!w || !w.specTree) return;
+  if (!draft.weapons["0"]) {
+    draft.weapons["0"] = w.name;
+    renderWeaponsList();
+  }
+  const nodes = w.specTree;
+  const target = nodes.find(n => n.index === nodeIndex);
+  if (!target) return;
+
+  const byIndex = new Map(nodes.map(n => [n.index, n]));
+  const selGuids = getSelectedSpecSet();
+  const selectedIdx = new Set(nodes.filter(n => selGuids.has(n.unlockGuid.toLowerCase())).map(n => n.index));
+
+  if (selectedIdx.has(nodeIndex)) {
+    selectedIdx.delete(nodeIndex);
+  } else {
+    // Replace any existing selection on the same tier
+    for (const n of nodes) {
+      if (n.tier === target.tier) selectedIdx.delete(n.index);
+    }
+    selectedIdx.add(nodeIndex);
+    // Auto-select parent chain if missing so user can click tier 4 directly effortlessly!
+    let cur = target;
+    while (cur && cur.parents && cur.parents.length > 0) {
+      if (cur.parents.some(pi => selectedIdx.has(pi))) break;
+      // Pick first parent (prefer matching column if available)
+      const pNode = cur.parents.map(pi => byIndex.get(pi)).filter(Boolean).sort((a, b) => Math.abs(a.col - cur.col) - Math.abs(b.col - cur.col))[0];
+      if (!pNode) break;
+      for (const n of nodes) {
+        if (n.tier === pNode.tier) selectedIdx.delete(n.index);
+      }
+      selectedIdx.add(pNode.index);
+      cur = pNode;
+    }
+  }
+
+  // Prune any deeper nodes whose parents are no longer satisfied
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const idx of Array.from(selectedIdx)) {
+      const n = byIndex.get(idx);
+      if (n && n.parents && n.parents.length > 0 && !n.parents.some(pi => selectedIdx.has(pi))) {
+        selectedIdx.delete(idx);
+        changed = true;
+      }
+    }
+  }
+
+  draft.specs = nodes
+    .filter(n => selectedIdx.has(n.index))
+    .sort((a, b) => a.tier - b.tier)
+    .map(n => n.token);
+
+  renderPrimaryHeroAndStats();
+  renderSpecTree();
+  updateSummary();
+}
+
+function clearSpecs() {
+  draft.specs = [];
+  renderPrimaryHeroAndStats();
+  renderSpecTree();
+  updateSummary();
+}
+
+function renderSightGrid() {
+  const w = getSelectedPrimaryDetail();
+  const box = document.getElementById("sightGrid");
+  const hint = document.getElementById("sightHint");
+  if (!w) { box.innerHTML = ""; hint.textContent = ""; return; }
+  const sights = w.sights || [];
+  hint.textContent = `${w.label} · ${sights.length} 款`;
+  let html = `
+    <div class="sight-card ${!draft.sight ? "selected" : ""}" onclick="pickSight(null)">
+      <div class="reticle-box"><span style="font-size:12px;color:var(--muted)">┼</span></div>
+      <div class="sight-txt">
+        <div class="sight-name">默认原厂瞄具</div>
+        <div class="sight-zoom">跟随武器默认</div>
+      </div>
+    </div>
+  `;
+  html += sights.map((s, idx) => {
+    const sel = draft.sight === s.rel ? "selected" : "";
+    const miss = s.loaded === false ? "miss" : "";
+    const retImg = s.reticleUrl ? `<img src="${esc(s.reticleUrl)}" alt="" />` : `<span style="font-size:11px;color:var(--dim)">◎</span>`;
+    return `
+      <div class="sight-card ${sel} ${miss}" title="${esc(s.desc || s.short)}" onclick="pickSightByIdx(${idx})">
+        <div class="reticle-box">${retImg}</div>
+        <div class="sight-txt">
+          <div class="sight-name">${esc(s.name || s.label)}</div>
+          <div class="sight-zoom">${esc(s.zoom || "瞄具")}${s.loaded === false ? " · 未加载" : ""}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+  box.innerHTML = html;
+}
+
+function pickSightByIdx(idx) {
+  const w = getSelectedPrimaryDetail();
+  if (!w || !w.sights || !w.sights[idx]) return;
+  pickSight(w.sights[idx].rel);
+}
+
+function pickSight(rel) {
+  const w = getSelectedPrimaryDetail();
+  if (rel && w && !draft.weapons["0"]) {
+    draft.weapons["0"] = w.name;
+    renderWeaponsList();
+  }
+  draft.sight = rel;
+  renderSightGrid();
+  updateSummary();
+}
+
+function renderSkinGrid() {
+  const w = getSelectedPrimaryDetail();
+  const box = document.getElementById("skinGrid");
+  if (!w) { box.innerHTML = ""; return; }
+  const q = (document.getElementById("skinSearch").value || "").trim().toLowerCase();
+  const skins = w.skins || [];
+  const filtered = q ? skins.filter(s => s.label.toLowerCase().includes(q) || s.key.toLowerCase().includes(q)) : skins;
+  document.getElementById("skinCount").textContent = `${filtered.length} / ${skins.length} 套`;
+
+  let html = `
+    <div class="skin-card ${!draft.skin ? "selected" : ""}" onclick="pickSkin(null)">
+      <div class="skin-thumb"><span class="skin-thumb-placeholder">默认原皮</span></div>
+      <div class="skin-name">默认涂装</div>
+    </div>
+  `;
+  html += filtered.map(s => {
+    const sel = draft.skin === s.key ? "selected" : "";
+    const thumb = s.imageUrl
+      ? `<img src="${esc(s.imageUrl)}" loading="lazy" alt="${esc(s.label)}" />`
+      : `<span class="skin-thumb-placeholder">${esc(s.key)}</span>`;
+    return `
+      <div class="skin-card ${sel}" title="${esc(s.label)} (${esc(s.key)})" onclick="pickSkin('${esc(s.key)}')">
+        <div class="skin-thumb">${thumb}</div>
+        <div class="skin-name">${esc(s.label)}</div>
+      </div>
+    `;
+  }).join("");
+  box.innerHTML = html;
+}
+
+function pickSkin(key) {
+  const w = getSelectedPrimaryDetail();
+  if (key && w && !draft.weapons["0"]) {
+    draft.weapons["0"] = w.name;
+    renderWeaponsList();
+  }
+  draft.skin = key;
+  renderSkinGrid();
+  updateSummary();
+}
+
+function renderPartSkinsDrawer() {
+  const box = document.getElementById("partSkinsBox");
+  const w = getSelectedPrimaryDetail();
+  const pslots = (w && w.partSlots) || [];
+  if (!pslots.length) { box.innerHTML = ""; return; }
+  const customCount = Object.keys(draft.partSkins || {}).length;
+  const rows = pslots.map(ps => {
+    const curRel = (draft.partSkins && draft.partSkins[ps.slot]) || "";
+    const opts = `<option value="">（跟随上方整枪涂装）</option>` + ps.options.map(o =>
+      `<option value="${esc(o.rel)}" ${o.rel === curRel ? "selected" : ""}>${esc(o.label)}</option>`
+    ).join("");
+    return `
+      <div class="part-row">
+        <label>${esc(ps.labelZh)}（${ps.options.length} 款）</label>
+        <select onchange="onPartSkinChange('${esc(ps.slot)}', this.value)">${opts}</select>
+      </div>
+    `;
+  }).join("");
+  box.innerHTML = `
+    <details class="parts-drawer" ${customCount > 0 ? "open" : ""}>
+      <summary>
+        <span>🔧 分部位自由混搭（机匣 / 枪托 / 护手 / 枪管 / 弹匣 / 枪口 / 准星）</span>
+        <span style="color:${customCount > 0 ? "var(--accent)" : "var(--muted)"}">${customCount > 0 ? `已混搭 ${customCount} 个部位` : "点击展开"}</span>
+      </summary>
+      <div class="parts-grid">${rows}</div>
+    </details>
+  `;
+}
+
+function onPartSkinChange(partSlot, rel) {
+  const w = getSelectedPrimaryDetail();
+  if (rel && w && !draft.weapons["0"]) {
+    draft.weapons["0"] = w.name;
+    renderWeaponsList();
+  }
+  if (rel) draft.partSkins[partSlot] = rel;
+  else delete draft.partSkins[partSlot];
+  updateSummary();
+}
+
+function renderSecondarySlotCards() {
+  const box = document.getElementById("secondarySlotCards");
+  const k = getKitObj(curKitKey);
+  if (!k) { box.innerHTML = ""; return; }
+
+  const slotDefs = [
+    { slot: "1", title: "副武器（手枪）", full: false },
+    { slot: "7", title: "近战武器（槽位 7）", full: true, searchable: true },
+    { slot: "2", title: "配备 1（槽位 2）", full: false },
+    { slot: "5", title: "配备 2（槽位 5）", full: false },
+    { slot: "6", title: "手雷 / 投掷物（槽位 6）", full: true },
+  ];
+
+  box.innerHTML = slotDefs.map(sd => {
+    const list = k.weapons[sd.slot] || [];
+    const curName = draft.weapons[sd.slot] || "";
+    const curRef = list.find(x => x.name === curName) || list[0] || null;
+    const detail = curRef ? getWeaponDetail(curRef.name) : null;
+    const filtered = (sd.searchable && meleeSearchQuery)
+      ? list.filter(x => x.label.toLowerCase().includes(meleeSearchQuery) || x.short.toLowerCase().includes(meleeSearchQuery))
+      : list;
+    const opts = `<option value="">（保持游戏默认）</option>` + filtered.map(w =>
+      `<option value="${esc(w.name)}" ${w.name === curName ? "selected" : ""}>${esc(w.label)}</option>`
+    ).join("");
+    const ico = (detail && detail.imageUrl)
+      ? `<img src="${esc(detail.imageUrl)}" alt="" />`
+      : `<span style="font-size:11px;color:var(--dim)">—</span>`;
+    let subLine = (detail && detail.desc) ? detail.desc : `共 ${list.length} 项可选`;
+    if (sd.slot === "1" && detail && detail.stats) {
+      subLine = `伤害 ${detail.stats.damage} · 射速 ${detail.stats.rpm} RPM · 弹匣 ${detail.stats.ammoMag}`;
+    }
+    const searchBar = sd.searchable
+      ? `<input type="text" class="search-input" style="margin-bottom:0;" value="${esc(meleeSearchQuery)}" placeholder="搜索 46 把近战武器（如 刺刀、弯刀、武士刀、铁铲、弹簧刀）..." oninput="meleeSearchQuery=this.value.trim().toLowerCase();renderSecondarySlotCards()" />`
+      : "";
+    return `
+      <div class="slot-card ${sd.full ? "full-span" : ""}">
+        <div class="slot-card-top">
+          <div class="slot-icon">${ico}</div>
+          <div class="slot-meta">
+            <div class="slot-tag">${sd.title}（${list.length} 项）</div>
+            <div class="slot-desc" title="${esc(detail && detail.desc || "")}">${esc(subLine)}</div>
+          </div>
+        </div>
+        ${searchBar}
+        <select onchange="onSecondarySlotChange('${sd.slot}', this.value)">${opts}</select>
+      </div>
+    `;
+  }).join("");
+}
+
+function onSecondarySlotChange(slot, val) {
+  if (val) draft.weapons[slot] = val;
+  else delete draft.weapons[slot];
+  renderSecondarySlotCards();
+  updateSummary();
+}
+
+function renderCharGrid() {
+  const k = getKitObj(curKitKey);
+  if (!k) return;
+  const q = (document.getElementById("charSearch").value || "").trim().toLowerCase();
+  const list = k.characters || [];
+  const filtered = q ? list.filter(c => c.label.toLowerCase().includes(q) || c.name.toLowerCase().includes(q)) : list;
+  document.getElementById("charCount").textContent = `${filtered.length} / ${list.length} 个`;
+  const curC = list.find(c => c.id === draft.char);
+  document.getElementById("charBadge").textContent = curC ? curC.label : "游戏默认角色";
+
+  let html = `
+    <div class="char-card ${!draft.char ? "selected" : ""}" onclick="pickChar(null)">
+      <div class="char-avatar">★</div>
+      <div class="char-name">默认角色</div>
+    </div>
+  `;
+  html += filtered.map(c => {
+    const sel = draft.char === c.id ? "selected" : "";
+    const el = c.isElite ? "elite" : "";
+    const av = c.imageUrl
+      ? `<img src="${esc(c.imageUrl)}" loading="lazy" alt="" />`
+      : (c.isElite ? "🏅" : "🪖");
+    return `
+      <div class="char-card ${sel} ${el}" title="${esc(c.label)}" onclick="pickChar(${c.id})">
+        <div class="char-avatar">${av}</div>
+        <div class="char-name">${esc(c.label)}</div>
+      </div>
+    `;
+  }).join("");
+  document.getElementById("charGrid").innerHTML = html;
+}
+
+function pickChar(cid) {
+  if (draft.char !== cid) {
+    draft.char = cid;
+    draft.outfits = {};
+  }
+  renderCharGrid();
+  renderOutfitSlots();
+  updateSummary();
+}
+
+function renderOutfitTileInner(it) {
+  if (!it) return `<span style="font-size:11px;color:var(--dim)">默认</span>`;
+  let html = "";
+  if (it.bgImageUrl) {
+    html += `<img class="bg-tex" src="${esc(it.bgImageUrl)}" loading="lazy" alt="" /><span class="bg-scrim"></span>`;
+  }
+  if (it.imageUrl) {
+    html += `<img class="fg-ico" src="${esc(it.imageUrl)}" loading="lazy" alt="" />`;
+  } else if (!it.bgImageUrl) {
+    html += `<span style="font-size:11px;color:var(--dim)">衣</span>`;
+  }
+  return html;
+}
+
+function buildOutfitGridHtml(sk, items, curVal) {
+  let html = `
+    <div class="outfit-card ${!curVal ? "selected" : ""}" onclick="onOutfitChange('${sk}', '')">
+      <div class="outfit-tile"><span style="font-size:11px;color:var(--muted)">保持默认</span></div>
+      <div class="outfit-name">默认外观</div>
+    </div>
+  `;
+  html += items.map(it => {
+    const isSel = String(it.id) === String(curVal);
+    const rarCls = it.rarity ? ("rar-" + String(it.rarity).toLowerCase()) : "";
+    return `
+      <div class="outfit-card ${isSel ? "selected" : ""} ${rarCls}" title="${esc(it.label)}" onclick="onOutfitChange('${sk}', '${it.id}')">
+        <div class="outfit-tile">${renderOutfitTileInner(it)}</div>
+        <div class="outfit-name">${esc(it.label)}</div>
+      </div>
+    `;
+  }).join("");
+  return html;
+}
+
+function renderOutfitSlots() {
+  const box = document.getElementById("outfitSlotsContainer");
+  const k = getKitObj(curKitKey);
+  if (!k) { box.innerHTML = ""; return; }
+  const charList = k.characters || [];
+  const cObj = charList.find(c => c.id === (draft.char || 1)) || charList[0];
+  if (!cObj) { box.innerHTML = ""; return; }
+
+  if (cObj.isElite) {
+    const port = cObj.imageUrl
+      ? `<div class="elite-portrait"><img src="${esc(cObj.imageUrl)}" alt="${esc(cObj.label)}" /></div>`
+      : "";
+    box.innerHTML = `
+      <div class="elite-bio-card">
+        ${port}
+        <div class="elite-bio-body">
+          <div class="elite-bio-name">${esc(cObj.label)}</div>
+          <div style="font-size:11.5px;color:var(--blue);margin-top:3px;">精英英雄自带专属整套外观与语音，无需拆分搭配衣物。</div>
+          <div class="elite-bio-desc">${esc(cObj.desc || "战地5 传奇精英角色。")}</div>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const cDef = STATE.characters && STATE.characters[cObj.name];
+  if (!cDef || !cDef.slots || !cDef.slots.length) {
+    box.innerHTML = `<div class="hint-box">该角色暂无可拆件衣物数据</div>`;
+    return;
+  }
+
+  let extraNotice = "";
+  if (cDef.slots.length <= 1) {
+    extraNotice = `<div class="hint-box">当前角色处于离线预载状态，仅展示面部槽位；进入任意包含该阵营的地图（如鹿特丹/阿拉斯）一次后，系统将自动补齐全部头饰、上衣与裤子并永久记住。</div>`;
+  }
+
+  box.innerHTML = extraNotice + cDef.slots.map(sl => {
+    const sk = String(sl.slot);
+    const curVal = draft.outfits[sk] || "";
+    const curItem = sl.items.find(it => String(it.id) === String(curVal)) || null;
+    const curTitle = curItem ? curItem.label : "默认外观";
+    const gridHtml = buildOutfitGridHtml(sk, sl.items, curVal);
+    return `
+      <div class="outfit-slot-card">
+        <div class="outfit-slot-head">
+          <div class="outfit-preview-ico" id="outfitIco_${sk}">${renderOutfitTileInner(curItem || sl.items[0])}</div>
+          <div style="flex:1;min-width:0;">
+            <div class="field-label" style="margin-bottom:3px;">
+              <span>${esc(sl.labelZh)} · <span class="outfit-cur-name" id="outfitCur_${sk}">${esc(curTitle)}</span></span>
+              <span>共 ${sl.items.length} 件</span>
+            </div>
+            <input type="text" id="outfitSearch_${sk}" style="padding:5px 8px;font-size:12px;" placeholder="搜索 ${esc(sl.labelZh)}（如 军官、便服、爱国者、野马、武器大师、红魔、发型）..." oninput="filterOutfitSelect('${sk}', this.value)" />
+          </div>
+        </div>
+        <div class="outfit-grid" id="outfitGrid_${sk}">${gridHtml}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function filterOutfitSelect(sk, query) {
+  const k = getKitObj(curKitKey);
+  const cObj = (k.characters || []).find(c => c.id === (draft.char || 1)) || (k.characters || [])[0];
+  const cDef = cObj && STATE.characters[cObj.name];
+  const sl = cDef && cDef.slots.find(s => String(s.slot) === sk);
+  if (!sl) return;
+  const q = (query || "").trim().toLowerCase();
+  const items = q ? sl.items.filter(it => it.label.toLowerCase().includes(q) || it.name.toLowerCase().includes(q)) : sl.items;
+  const grid = document.getElementById("outfitGrid_" + sk);
+  if (grid) {
+    grid.innerHTML = buildOutfitGridHtml(sk, items, draft.outfits[sk] || "");
+  }
+}
+
+function onOutfitChange(sk, val) {
+  if (val) {
+    if (!draft.char) draft.char = 1;
+    draft.outfits[sk] = Number(val);
+    renderCharGrid();
+  } else {
+    delete draft.outfits[sk];
+  }
+  const k = getKitObj(curKitKey);
+  const cObj = (k.characters || []).find(c => c.id === (draft.char || 1)) || (k.characters || [])[0];
+  const cDef = cObj && STATE.characters[cObj.name];
+  const sl = cDef && cDef.slots.find(s => String(s.slot) === sk);
+  if (sl) {
+    const curItem = sl.items.find(x => String(x.id) === String(val)) || null;
+    const icoBox = document.getElementById("outfitIco_" + sk);
+    if (icoBox) icoBox.innerHTML = renderOutfitTileInner(curItem || sl.items[0]);
+    const curLbl = document.getElementById("outfitCur_" + sk);
+    if (curLbl) curLbl.textContent = curItem ? curItem.label : "默认外观";
+    const searchEl = document.getElementById("outfitSearch_" + sk);
+    filterOutfitSelect(sk, searchEl ? searchEl.value : "");
+  }
+  updateSummary();
+}
+
+function updateSummary() {
+  const k = getKitObj(curKitKey);
+  if (!k) return;
+  const parts = [k.meta.label];
+  if (draft.weapons["0"]) {
+    const d = getWeaponDetail(draft.weapons["0"]);
+    parts.push("主:" + (d ? d.label : draft.weapons["0"]));
+  }
+  if (draft.specs.length) parts.push(`专长:${draft.specs.length}层`);
+  if (draft.sight) {
+    const w = getSelectedPrimaryDetail();
+    const s = w && (w.sights || []).find(x => x.rel === draft.sight);
+    parts.push("瞄具:" + (s ? s.label : draft.sight));
+  }
+  if (draft.skin) {
+    const w = getSelectedPrimaryDetail();
+    const sk = w && (w.skins || []).find(x => x.key === draft.skin);
+    parts.push("枪皮:" + (sk ? sk.label : draft.skin));
+  }
+  const pCount = Object.keys(draft.partSkins || {}).length;
+  if (pCount) parts.push(`混搭:${pCount}部位`);
+  if (draft.weapons["7"]) {
+    const d = getWeaponDetail(draft.weapons["7"]);
+    parts.push("近战:" + (d ? d.label : "已选"));
+  }
+  if (draft.char) {
+    const c = (k.characters || []).find(x => x.id === draft.char);
+    parts.push("角色:" + (c ? c.label : "#" + draft.char));
+  }
+  const oCount = Object.keys(draft.outfits || {}).length;
+  if (oCount) parts.push(`衣物:${oCount}件`);
+  document.getElementById("infSummary").textContent = parts.join("  |  ");
+}
+
+async function saveCurrentKit() {
+  if (!curKitKey) return;
+  const syncDualRole = document.getElementById("chkDualRole").checked;
+  const res = await apiPost("/api/preset/kit", {
+    player: STATE.player,
+    kitKey: curKitKey,
+    weapons: draft.weapons,
+    sight: draft.sight,
+    skin: draft.skin,
+    partSkins: draft.partSkins,
+    specs: draft.specs,
+    char: draft.char,
+    outfits: draft.outfits,
+    syncDualRole,
+  });
+  if (res.ok) {
+    toast(`✅ 已保存并同步至 ${res.syncedKits.length} 个兵种槽位（游戏 1 秒内热重载）`);
+    await pollStatusOnly();
+  } else {
+    toast("保存失败：" + (res.error || "未知错误"));
+  }
+}
+
+async function clearCurrentKit() {
+  if (!curKitKey) return;
+  const syncDualRole = document.getElementById("chkDualRole").checked;
+  await apiPost("/api/preset/kit/clear", { player: STATE.player, kitKey: curKitKey, syncDualRole });
+  draft = { weapons: {}, sight: null, skin: null, partSkins: {}, specs: [], char: null, outfits: {} };
+  await pollStatusOnly();
+  loadKitIntoDraft(curKitKey);
+  toast("已清空当前兵种配装（精通度不受影响）");
+}
+
+/* ==================== VEHICLES TAB ==================== */
+function renderVehicleBars() {
+  const facs = [
+    { id: "ALL", label: "全部阵营" },
+    { id: "US", label: "美军" },
+    { id: "GBR", label: "英军" },
+    { id: "GER", label: "德军" },
+    { id: "JPN", label: "日军" },
+  ];
+  document.getElementById("vehFactionBar").innerHTML = facs.map(f =>
+    `<button class="seg ${vehFaction === f.id ? "accent-active" : ""}" onclick="vehFaction='${f.id}';renderVehicleList()">${f.label}</button>`
+  ).join("");
+  const cats = [
+    { id: "ALL", label: "全部类型" },
+    { id: "tank", label: "坦克 / 装甲车" },
+    { id: "aircraft", label: "飞机" },
+  ];
+  document.getElementById("vehCatBar").innerHTML = cats.map(c =>
+    `<button class="seg ${vehCat === c.id ? "active" : ""}" onclick="vehCat='${c.id}';renderVehicleList()">${c.label}</button>`
+  ).join("");
+}
+
+function renderVehicleList() {
+  if (!STATE) return;
+  renderVehicleBars();
+  const q = (document.getElementById("vehSearch").value || "").trim().toLowerCase();
+  const onlyMap = document.getElementById("chkVehOnMap").checked;
+  const list = (STATE.vehicles || []).filter(v => {
+    if (vehFaction !== "ALL" && v.faction !== vehFaction) return false;
+    if (vehCat !== "ALL" && v.category !== vehCat) return false;
+    if (onlyMap && !v.onCurrentMap) return false;
+    if (q && !v.label.toLowerCase().includes(q) && !v.id.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  list.sort((a, b) => (b.onCurrentMap - a.onCurrentMap) || a.faction.localeCompare(b.faction) || a.label.localeCompare(b.label));
+  document.getElementById("vehListCount").textContent = `${list.length} 辆`;
+
+  const vp = STATE.vehiclePresets || {};
+  document.getElementById("vehList").innerHTML = list.map(v => {
+    const sel = v.id === curVehId ? "selected" : "";
+    const savedN = (vp[v.id] || []).length;
+    const ico = v.imageUrl ? `<img src="${esc(v.imageUrl)}" loading="lazy" alt="" />` : `<span style="font-size:11px;color:var(--dim)">${v.category === "aircraft" ? "✈" : "🚜"}</span>`;
+    return `
+      <div class="veh-item ${sel}" onclick="selectVehicle('${esc(v.id)}')">
+        <div class="veh-mini-ico">${ico}</div>
+        <div class="veh-item-info">
+          <div class="veh-title">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(v.label)}</span>
+            ${v.onCurrentMap ? `<span class="tag-onmap">● 本图</span>` : ""}
+          </div>
+          <div class="veh-meta">
+            <span>${esc(v.factionZh)} · ${esc(v.categoryZh)}</span>
+            ${savedN ? `<span class="tag-saved">已配 ${savedN} 项</span>` : ""}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("") || `<div class="hint-box">当前过滤条件下无载具</div>`;
+}
+
+function getCurVehicleObj() {
+  return (STATE && STATE.vehicles || []).find(x => x.id === curVehId) || null;
+}
+
+function getCurVehicleVariant(v) {
+  if (!v || !v.variants || !v.variants.length) return null;
+  return v.variants.find(vr => vr.id === curVehVariantId) || v.variants[0];
+}
+
+function _matchItemInSlot(sl, savedLowerSet) {
+  // Pass 1: exact canonical token match
+  for (const it of (sl.items || [])) {
+    if (savedLowerSet.has(it.token.toLowerCase())) return it.token;
+  }
+  // Pass 2: legacyTokens match (from older preset.txt)
+  for (const it of (sl.items || [])) {
+    for (const lt of (it.legacyTokens || [])) {
+      if (savedLowerSet.has(lt.toLowerCase())) return it.token;
+    }
+  }
+  return null;
+}
+
+function syncVehDraftTokensFromState(v) {
+  const out = [];
+  const vr = getCurVehicleVariant(v);
+  if (vr && vr.slots && vr.slots.length) {
+    for (const sl of vr.slots) {
+      const tok = vehSlotSelections[sl.slot];
+      if (tok) out.push(tok);
+    }
+  }
+  if (vehSkin) out.push(vehSkin);
+  if (vehChassisDressing) {
+    const cd = (v.chassisDressings || []).find(x => x.token === vehChassisDressing);
+    if (cd && !cd.isDefault) out.push(vehChassisDressing);
+  }
+  if (vehTurretDressing) {
+    const td = (v.turretDressings || []).find(x => x.token === vehTurretDressing);
+    if (td && !td.isDefault) out.push(vehTurretDressing);
+  }
+  vehDraftTokens = new Set(out);
+}
+
+function _initVariantFromSaved(v, vr, savedTokens) {
+  const savedLow = new Set((savedTokens || []).map(x => String(x || "").toLowerCase()));
+  vehSlotSelections = {};
+  vehSpecIdxSet = new Set();
+  if (vr && vr.slots) {
+    for (const sl of vr.slots) {
+      const matched = _matchItemInSlot(sl, savedLow);
+      if (matched) {
+        vehSlotSelections[sl.slot] = matched;
+      } else if (!sl.allowNone && sl.defaultToken) {
+        vehSlotSelections[sl.slot] = sl.defaultToken;
+      } else {
+        vehSlotSelections[sl.slot] = null;
+      }
+    }
+    // Sync spec tree visual highlights from selected slot tokens
+    const activeSet = new Set(Object.values(vehSlotSelections).filter(Boolean).map(x => x.toLowerCase()));
+    if (vr.specTree && vr.specTree.nodes) {
+      for (const n of vr.specTree.nodes) {
+        if (activeSet.has(n.token.toLowerCase())) {
+          vehSpecIdxSet.add(n.index);
+        }
+      }
+    }
+  }
+}
+
+function selectVehicle(vid) {
+  curVehId = vid;
+  const v = getCurVehicleObj();
+  const saved = (STATE.vehiclePresets && STATE.vehiclePresets[vid]) || [];
+  const savedLow = new Set(saved.map(x => String(x || "").toLowerCase()));
+
+  // Auto-select best matching variant if vehicle has 2 models (e.g. Bf-109 G-2 vs G-6)
+  let bestVar = (v && v.variants && v.variants[0]) || null;
+  if (v && v.variants && v.variants.length > 1 && saved.length > 0) {
+    let bestHits = -1;
+    for (const vr of v.variants) {
+      let hits = 0;
+      for (const sl of (vr.slots || [])) {
+        if (_matchItemInSlot(sl, savedLow)) hits++;
+      }
+      if (hits > bestHits) { bestHits = hits; bestVar = vr; }
+    }
+  }
+  curVehVariantId = bestVar ? bestVar.id : null;
+  _initVariantFromSaved(v, bestVar, saved);
+
+  // Appearance single-selects: chassisDressing, turretDressing, skin
+  const cList = (v && v.chassisDressings) || [];
+  const cHit = cList.find(x => savedLow.has(x.token.toLowerCase()));
+  const cDef = cList.find(x => x.isDefault) || null;
+  vehChassisDressing = cHit ? cHit.token : (cDef ? cDef.token : null);
+
+  const tList = (v && v.turretDressings) || [];
+  const tHit = tList.find(x => savedLow.has(x.token.toLowerCase()));
+  const tDef = tList.find(x => x.isDefault) || null;
+  vehTurretDressing = tHit ? tHit.token : (tDef ? tDef.token : null);
+
+  const sList = (v && v.skins) || [];
+  const sHit = sList.find(x => savedLow.has(x.token.toLowerCase()));
+  vehSkin = sHit ? sHit.token : null;
+
+  syncVehDraftTokensFromState(v);
+  document.getElementById("vehAccSearch").value = "";
+  document.getElementById("vehAccSearch").style.display = "block";
+  renderVehicleList();
+  renderVehicleEditor();
+}
+
+function selectVehVariant(varId) {
+  const v = getCurVehicleObj();
+  if (!v) return;
+  curVehVariantId = varId;
+  const vr = getCurVehicleVariant(v);
+  const saved = (STATE.vehiclePresets && STATE.vehiclePresets[v.id]) || [];
+  _initVariantFromSaved(v, vr, saved);
+  syncVehDraftTokensFromState(v);
+  renderVehicleGroups();
+}
+
+function renderVehicleEditor() {
+  const v = getCurVehicleObj();
+  const heroBox = document.getElementById("vehHero");
+  if (!v) {
+    heroBox.innerHTML = "";
+    document.getElementById("vehGroups").innerHTML = "";
+    return;
+  }
+  document.getElementById("vehEditorTitle").textContent = `${v.label}（${v.factionZh} · ${v.categoryZh}）`;
+  document.getElementById("vehEditorBadge").textContent = v.onCurrentMap ? "当前地图可用" : "可提前保存预设";
+
+  const ico = v.imageUrl ? `<img src="${esc(v.imageUrl)}" alt="${esc(v.label)}" />` : `<span style="color:var(--dim)">${v.category === "aircraft" ? "✈ 战机" : "🚜 装甲载具"}</span>`;
+  let statsHtml = "";
+  if (v.stats) {
+    const mk = (lbl, val, maxV, gold) => `
+      <div class="stat-item">
+        <div class="stat-head"><span>${lbl}</span><span class="stat-val">${val}</span></div>
+        <div class="stat-bar"><div class="stat-fill ${gold ? "gold" : ""}" style="width:${Math.min(100, Math.round((val / maxV) * 100))}%"></div></div>
+      </div>`;
+    statsHtml = `
+      <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);">
+        ${mk("火力", v.stats.offense, 100, true)}
+        ${mk("防护", v.stats.defense, 100, false)}
+        ${mk("机动", v.stats.acceleration, 100, false)}
+        <div class="stat-item">
+          <div class="stat-head"><span>乘员</span><span class="stat-val">${v.stats.seats} 人</span></div>
+          <div class="stat-bar"><div class="stat-fill gold" style="width:${Math.min(100, v.stats.seats * 22)}%"></div></div>
+        </div>
+      </div>`;
+  }
+  heroBox.innerHTML = `
+    <div class="hero-preview" style="margin-top:0;">
+      <div class="hero-top">
+        <div class="hero-img-wrap">${ico}</div>
+        <div class="hero-info">
+          <div class="hero-title">${esc(v.label)}</div>
+          <div class="hero-desc">${esc(v.desc || "二战经典载具，下方 6 个战斗槽位严格遵循游戏互斥单选，主炮自动联动对应炮塔与车体。")}</div>
+        </div>
+      </div>
+      ${statsHtml}
+    </div>
+  `;
+  renderVehicleGroups();
+}
+
+function _renderVehSpecTreeHtml(vr, q) {
+  const tree = vr && vr.specTree;
+  if (!tree || !tree.nodes || !tree.nodes.length || q) return "";
+  const nodes = tree.nodes;
+  const tiers = tree.tiers || 4;
+  const slotShort = {
+    Primary: "主武器", Secondary: "副武器", GadgetOne: "装备1",
+    GadgetTwo: "装备2", GadgetThree: "装备3", Passive: "被动"
+  };
+
+  let rowsHtml = "";
+  for (let t = 0; t < tiers; t++) {
+    let cells = "";
+    for (let c = 0; c < 3; c++) {
+      const n = nodes.find(x => x.tier === t && x.col === c);
+      if (!n) {
+        cells += `<div class="veh-spec-empty"></div>`;
+        continue;
+      }
+      const isSel = vehSpecIdxSet.has(n.index);
+      const hasParent = !n.parents || !n.parents.length || n.parents.some(pi => vehSpecIdxSet.has(pi));
+      const lockedCls = (!isSel && t > 0 && !hasParent) ? "locked" : "";
+      const ico = n.imageUrl
+        ? `<img src="${esc(n.imageUrl)}" loading="lazy" alt="" />`
+        : `<span style="font-size:11px;color:var(--dim)">★</span>`;
+      const bTag = (n.bundled && n.bundled.length) ? `<div class="acc-bundled" style="margin-top:3px;">含 ${esc(n.bundled.join(" + "))}</div>` : "";
+      cells += `
+        <div class="spec-node ${isSel ? "selected" : ""} ${lockedCls}" title="${esc(n.desc || n.label)}" onclick="toggleVehSpecNode(${n.index})">
+          <div class="spec-icon">${ico}</div>
+          <div class="spec-body">
+            <div class="spec-name">${esc(n.label)}</div>
+            ${n.desc ? `<div class="spec-desc">${esc(n.desc)}</div>` : ""}
+            <span class="veh-tree-slot-tag">${esc(slotShort[n.slot] || n.slot)}</span>
+            ${bTag}
+          </div>
+        </div>
+      `;
+    }
+    rowsHtml += `<div class="veh-spec-row-3"><div class="spec-tier-tag">第 ${t + 1} 层</div>${cells}</div>`;
+  }
+
+  return `
+    <details class="veh-tree-details" open>
+      <summary>
+        <span>🌳 官方 ${tiers} 层载具专长树（同层互斥 · 点击自动串联前置分支并联动下方战斗槽位）</span>
+        <span style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:var(--accent);">已选 ${vehSpecIdxSet.size} / ${tiers} 层</span>
+          <button class="btn" style="padding:2px 8px;font-size:11px;" onclick="event.preventDefault();event.stopPropagation();clearVehSpecTree()">重置树</button>
+        </span>
+      </summary>
+      <div class="veh-tree-wrap">${rowsHtml}</div>
+    </details>
+  `;
+}
+
+function renderVehicleGroups() {
+  const v = getCurVehicleObj();
+  const box = document.getElementById("vehGroups");
+  if (!v) { box.innerHTML = ""; return; }
+  const q = (document.getElementById("vehAccSearch").value || "").trim().toLowerCase();
+  const vr = getCurVehicleVariant(v);
+  let html = "";
+
+  // 1. Sub-variant switcher for dual-model aircraft (e.g. Bf 109 G-2 / G-6, Zero A6M2 / A6M5)
+  if (v.variants && v.variants.length > 1) {
+    html += `
+      <div class="veh-variant-bar">
+        <span style="font-size:12px;color:var(--muted);font-weight:700;">子型号配置：</span>
+        <div class="seg-group">
+          ${v.variants.map(x => `<button class="seg ${vr && vr.id === x.id ? "accent-active" : ""}" onclick="selectVehVariant('${esc(x.id)}')">${esc(x.label)}</button>`).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  // 2. Official 4-tier / 6-tier Specialization Tree
+  html += _renderVehSpecTreeHtml(vr, q);
+
+  // 3. Six strictly mutually exclusive combat slots (WeaponParts)
+  if (vr && vr.slots && vr.slots.length) {
+    for (const sl of vr.slots) {
+      const items = q ? sl.items.filter(it =>
+        it.label.toLowerCase().includes(q) ||
+        (it.desc || "").toLowerCase().includes(q) ||
+        it.token.toLowerCase().includes(q) ||
+        (it.bundled || []).some(b => b.toLowerCase().includes(q))
+      ) : sl.items;
+      if (!items.length) continue;
+
+      const curTok = vehSlotSelections[sl.slot] || null;
+      const curItem = sl.items.find(x => x.token === curTok);
+      const pillHtml = curItem
+        ? `<span class="veh-slot-pill">互斥单选 · 当前：${esc(curItem.label)}</span>`
+        : `<span class="veh-slot-pill empty">互斥单选 · 未装备</span>`;
+
+      let cards = "";
+      if (sl.allowNone && !q) {
+        const noneSel = !curTok ? "selected" : "";
+        cards += `
+          <div class="acc-card ${noneSel}" onclick="pickVehSlot('${esc(sl.slot)}', null)">
+            <div class="acc-ico"><span style="font-size:13px;color:var(--dim)">∅</span></div>
+            <div class="acc-body">
+              <div class="acc-name">不装备 / 留空</div>
+              <div class="acc-desc">清空该槽位配置</div>
+            </div>
+          </div>
+        `;
+      }
+      cards += items.map(it => {
+        const sel = curTok === it.token ? "selected" : "";
+        const ico = it.imageUrl
+          ? `<img src="${esc(it.imageUrl)}" loading="lazy" alt="" />`
+          : `<span style="font-size:12px;color:var(--dim)">⚙</span>`;
+        const bTag = (it.bundled && it.bundled.length)
+          ? `<div class="acc-bundled">自动配套：${esc(it.bundled.join(" · "))}</div>`
+          : "";
+        return `
+          <div class="acc-card ${sel}" title="${esc(it.token)}" onclick="pickVehSlot('${esc(sl.slot)}', '${esc(it.token)}')">
+            <div class="acc-ico">${ico}</div>
+            <div class="acc-body">
+              <div class="acc-name">${esc(it.label)}</div>
+              ${it.desc ? `<div class="acc-desc">${esc(it.desc)}</div>` : ""}
+              ${bTag}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      html += `
+        <div class="section-box">
+          <div class="field-label">
+            <span>${esc(sl.title)} <span style="font-weight:400;color:var(--dim);font-size:11px;">(${sl.items.length} 选 1)</span></span>
+            ${pillHtml}
+          </div>
+          <div class="acc-grid">${cards}</div>
+        </div>
+      `;
+    }
+  }
+
+  // 4. Appearance & Tank Body/Turret Dressings (mutually exclusive single-select per section!)
+  const cList = v.chassisDressings || [];
+  const tList = v.turretDressings || [];
+  const sList = v.skins || [];
+  const cFilt = q ? cList.filter(x => x.label.toLowerCase().includes(q) || (x.desc || "").toLowerCase().includes(q) || x.token.toLowerCase().includes(q)) : cList;
+  const tFilt = q ? tList.filter(x => x.label.toLowerCase().includes(q) || (x.desc || "").toLowerCase().includes(q) || x.token.toLowerCase().includes(q)) : tList;
+  const sFilt = q ? sList.filter(x => x.label.toLowerCase().includes(q) || (x.desc || "").toLowerCase().includes(q) || x.token.toLowerCase().includes(q)) : sList;
+
+  if (cFilt.length || tFilt.length || sFilt.length) {
+    html += `
+      <div class="veh-visual-notice" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <div>
+          <strong>🎨 外观与车体装饰（已打通 .fbmod 自动打包）：</strong>选好车体装饰、炮塔装饰与涂装并点右下角「保存配置」后，前往「📦 模组编译 (.fbmod)」一键打包，下次经 Frosty 启动游戏即可 <strong>100% 局内渲染生效</strong>！
+        </div>
+        <button class="primary" style="padding:4px 10px;font-size:12px;flex-shrink:0;" onclick="switchTab('fbmod')">📦 前往编译 .fbmod</button>
+      </div>
+    `;
+  }
+
+  if (cFilt.length) {
+    const curC = cList.find(x => x.token === vehChassisDressing);
+    const pill = curC ? `<span class="veh-slot-pill">互斥单选 · 当前：${esc(curC.label)}</span>` : "";
+    html += `
+      <div class="section-box">
+        <div class="field-label"><span>🛡 车体装饰套件（沙袋 / 伪装网 / 补给 / 战损）</span>${pill}</div>
+        <div class="dress-grid">
+          ${cFilt.map(it => {
+            const sel = vehChassisDressing === it.token ? "selected" : "";
+            return `
+              <div class="acc-card ${sel}" title="${esc(it.token)}" onclick="pickVehChassisDressing('${esc(it.token)}')">
+                <div class="acc-ico" style="width:32px;height:32px;"><span style="font-size:13px;">${it.isDefault ? "🏭" : "🛡"}</span></div>
+                <div class="acc-body">
+                  <div class="acc-name">${esc(it.label)}</div>
+                  <div class="acc-desc">${esc(it.desc || "")}</div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  if (tFilt.length) {
+    const curT = tList.find(x => x.token === vehTurretDressing);
+    const pill = curT ? `<span class="veh-slot-pill">互斥单选 · 当前：${esc(curT.label)}</span>` : "";
+    html += `
+      <div class="section-box">
+        <div class="field-label"><span>🎯 炮塔装饰套件（与车体独立混搭）</span>${pill}</div>
+        <div class="dress-grid">
+          ${tFilt.map(it => {
+            const sel = vehTurretDressing === it.token ? "selected" : "";
+            return `
+              <div class="acc-card ${sel}" title="${esc(it.token)}" onclick="pickVehTurretDressing('${esc(it.token)}')">
+                <div class="acc-ico" style="width:32px;height:32px;"><span style="font-size:13px;">${it.isDefault ? "🏭" : "🎯"}</span></div>
+                <div class="acc-body">
+                  <div class="acc-name">${esc(it.label)}</div>
+                  <div class="acc-desc">${esc(it.desc || "")}</div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  if (sFilt.length) {
+    const curS = sList.find(x => x.token === vehSkin);
+    const pill = curS
+      ? `<span class="veh-slot-pill">互斥单选 · 当前：${esc(curS.label)}</span>`
+      : `<span class="veh-slot-pill empty">互斥单选 · 默认涂装</span>`;
+    let sCards = "";
+    if (!q) {
+      sCards += `
+        <div class="acc-card ${!vehSkin ? "selected" : ""}" onclick="pickVehSkin(null)">
+          <div class="acc-ico"><span style="font-size:13px;color:var(--dim)">🎨</span></div>
+          <div class="acc-body">
+            <div class="acc-name">跟随默认涂装</div>
+            <div class="acc-desc">不指定特定涂装</div>
+          </div>
+        </div>
+      `;
+    }
+    sCards += sFilt.map(it => {
+      const sel = vehSkin === it.token ? "selected" : "";
+      const ico = it.imageUrl
+        ? `<img src="${esc(it.imageUrl)}" loading="lazy" alt="" />`
+        : `<span style="font-size:12px;color:var(--dim)">🎨</span>`;
+      return `
+        <div class="acc-card ${sel}" title="${esc(it.token)}" onclick="pickVehSkin('${esc(it.token)}')">
+          <div class="acc-ico cover">${ico}</div>
+          <div class="acc-body">
+            <div class="acc-name">${esc(it.label)}</div>
+            ${it.desc ? `<div class="acc-desc">${esc(it.desc)}</div>` : ""}
+          </div>
+        </div>
+      `;
+    }).join("");
+    html += `
+      <div class="section-box">
+        <div class="field-label"><span>🎨 载具涂装（${sList.length} 款）</span>${pill}</div>
+        <div class="acc-grid">${sCards}</div>
+      </div>
+    `;
+  }
+
+  box.innerHTML = html || `<div class="hint-box">未找到匹配的载具配件</div>`;
+  updateVehSummary();
+}
+
+function pickVehSlot(slotName, tok) {
+  const v = getCurVehicleObj();
+  const vr = getCurVehicleVariant(v);
+  if (!v || !vr) return;
+  const sl = (vr.slots || []).find(x => x.slot === slotName);
+  if (!sl) return;
+
+  if (tok === null) {
+    vehSlotSelections[slotName] = null;
+  } else if (vehSlotSelections[slotName] === tok && sl.allowNone) {
+    vehSlotSelections[slotName] = null;
+  } else {
+    vehSlotSelections[slotName] = tok;
+  }
+
+  // Keep spec tree highlights aligned with combat slot selections
+  if (vr.specTree && vr.specTree.nodes) {
+    for (const n of vr.specTree.nodes) {
+      if (n.slot === slotName) vehSpecIdxSet.delete(n.index);
+    }
+    const chosen = vehSlotSelections[slotName];
+    if (chosen) {
+      const hit = vr.specTree.nodes.find(n => n.token.toLowerCase() === chosen.toLowerCase());
+      if (hit) vehSpecIdxSet.add(hit.index);
+    }
+  }
+  syncVehDraftTokensFromState(v);
+  renderVehicleGroups();
+}
+
+function toggleVehSpecNode(nodeIndex) {
+  const v = getCurVehicleObj();
+  const vr = getCurVehicleVariant(v);
+  if (!v || !vr || !vr.specTree || !vr.specTree.nodes) return;
+  const nodes = vr.specTree.nodes;
+  const byIdx = new Map(nodes.map(n => [n.index, n]));
+  const target = byIdx.get(nodeIndex);
+  if (!target) return;
+
+  if (vehSpecIdxSet.has(nodeIndex)) {
+    vehSpecIdxSet.delete(nodeIndex);
+  } else {
+    // Enforce same-tier mutual exclusion!
+    for (const n of nodes) {
+      if (n.tier === target.tier) vehSpecIdxSet.delete(n.index);
+    }
+    vehSpecIdxSet.add(nodeIndex);
+    // Auto-select valid parent chain up to Tier 0
+    let cur = target;
+    while (cur && cur.parents && cur.parents.length > 0) {
+      if (cur.parents.some(pi => vehSpecIdxSet.has(pi))) break;
+      const pNode = cur.parents
+        .map(pi => byIdx.get(pi))
+        .filter(Boolean)
+        .sort((a, b) => Math.abs(a.col - cur.col) - Math.abs(b.col - cur.col))[0];
+      if (!pNode) break;
+      for (const n of nodes) {
+        if (n.tier === pNode.tier) vehSpecIdxSet.delete(n.index);
+      }
+      vehSpecIdxSet.add(pNode.index);
+      cur = pNode;
+    }
+  }
+
+  // Prune deeper orphaned nodes whose parent chain was broken
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const idx of Array.from(vehSpecIdxSet)) {
+      const n = byIdx.get(idx);
+      if (n && n.parents && n.parents.length > 0 && !n.parents.some(pi => vehSpecIdxSet.has(pi))) {
+        vehSpecIdxSet.delete(idx);
+        changed = true;
+      }
+    }
+  }
+
+  // Apply active tree path cleanly onto the 6 mutually exclusive combat slots!
+  const resetSlots = {};
+  for (const sl of (vr.slots || [])) {
+    resetSlots[sl.slot] = (!sl.allowNone && sl.defaultToken) ? sl.defaultToken : null;
+  }
+  const ordered = nodes.filter(n => vehSpecIdxSet.has(n.index)).sort((a, b) => a.tier - b.tier);
+  for (const n of ordered) {
+    const sl = (vr.slots || []).find(s => s.slot === n.slot && s.items.some(it => it.token === n.token));
+    if (sl) resetSlots[sl.slot] = n.token;
+  }
+  vehSlotSelections = resetSlots;
+  syncVehDraftTokensFromState(v);
+  renderVehicleGroups();
+}
+
+function clearVehSpecTree() {
+  const v = getCurVehicleObj();
+  const vr = getCurVehicleVariant(v);
+  if (!v || !vr) return;
+  vehSpecIdxSet.clear();
+  vehSlotSelections = {};
+  for (const sl of (vr.slots || [])) {
+    vehSlotSelections[sl.slot] = (!sl.allowNone && sl.defaultToken) ? sl.defaultToken : null;
+  }
+  syncVehDraftTokensFromState(v);
+  renderVehicleGroups();
+}
+
+function pickVehChassisDressing(tok) {
+  const v = getCurVehicleObj();
+  if (!v) return;
+  vehChassisDressing = tok;
+  syncVehDraftTokensFromState(v);
+  renderVehicleGroups();
+}
+
+function pickVehTurretDressing(tok) {
+  const v = getCurVehicleObj();
+  if (!v) return;
+  vehTurretDressing = tok;
+  syncVehDraftTokensFromState(v);
+  renderVehicleGroups();
+}
+
+function pickVehSkin(tok) {
+  const v = getCurVehicleObj();
+  if (!v) return;
+  vehSkin = (vehSkin === tok) ? null : tok;
+  syncVehDraftTokensFromState(v);
+  renderVehicleGroups();
+}
+
+function updateVehSummary() {
+  const v = getCurVehicleObj();
+  if (!v) { document.getElementById("vehSummary").textContent = "未选择载具"; return; }
+  const vr = getCurVehicleVariant(v);
+  const parts = [];
+  if (vr && vr.slots) {
+    for (const sl of vr.slots) {
+      const tok = vehSlotSelections[sl.slot];
+      if (!tok) continue;
+      const it = sl.items.find(x => x.token === tok);
+      if (it) parts.push(it.label);
+    }
+  }
+  const cObj = (v.chassisDressings || []).find(x => x.token === vehChassisDressing && !x.isDefault);
+  const tObj = (v.turretDressings || []).find(x => x.token === vehTurretDressing && !x.isDefault);
+  const sObj = (v.skins || []).find(x => x.token === vehSkin);
+  if (cObj) parts.push(`车体:${cObj.label}`);
+  if (tObj) parts.push(`炮塔:${tObj.label}`);
+  if (sObj) parts.push(`涂装:${sObj.label}`);
+  document.getElementById("vehSummary").textContent = `${v.label}${vr && v.variants.length > 1 ? ` [${vr.label}]` : ""} · ${parts.length ? parts.join(" / ") : "默认配置"}`;
+}
+
+async function saveCurrentVehicle() {
+  if (!curVehId) { toast("请先选择一辆载具"); return; }
+  const v = getCurVehicleObj();
+  syncVehDraftTokensFromState(v);
+  const res = await apiPost("/api/preset/vehicle", {
+    player: STATE.player,
+    vehicleId: curVehId,
+    tokens: Array.from(vehDraftTokens),
+  });
+  if (res.ok) {
+    toast(`✅ 已保存载具互斥配装（${res.count} 项）`);
+    await pollStatusOnly();
+    renderVehicleList();
+  }
+}
+
+async function clearCurrentVehicle() {
+  if (!curVehId) return;
+  const v = getCurVehicleObj();
+  vehSpecIdxSet.clear();
+  vehSlotSelections = {};
+  const vr = getCurVehicleVariant(v);
+  if (vr && vr.slots) {
+    for (const sl of vr.slots) {
+      vehSlotSelections[sl.slot] = (!sl.allowNone && sl.defaultToken) ? sl.defaultToken : null;
+    }
+  }
+  const cDef = ((v && v.chassisDressings) || []).find(x => x.isDefault);
+  const tDef = ((v && v.turretDressings) || []).find(x => x.isDefault);
+  vehChassisDressing = cDef ? cDef.token : null;
+  vehTurretDressing = tDef ? tDef.token : null;
+  vehSkin = null;
+  vehDraftTokens.clear();
+  await apiPost("/api/preset/vehicle", {
+    player: STATE.player,
+    vehicleId: curVehId,
+    tokens: [],
+  });
+  await pollStatusOnly();
+  renderVehicleList();
+  renderVehicleGroups();
+}
+
+async function deployCurrentVehicle() {
+  if (!curVehId) { toast("请先选择一辆载具"); return; }
+  const v = getCurVehicleObj();
+  syncVehDraftTokensFromState(v);
+  const res = await apiPost("/api/vehicle/deploy", {
+    player: STATE.player,
+    vehicleId: curVehId,
+    tokens: Array.from(vehDraftTokens),
+  });
+  if (res.ok) {
+    toast("🚀 " + res.message);
+    await pollStatusOnly();
+    renderVehicleList();
+  } else {
+    toast("出击失败：" + (res.error || "未知错误"));
+  }
+}
+
+/* ==================== REAL-TIME DAMAGE TUNER TAB ==================== */
+function loadDamageDraftFromState() {
+  const src = (STATE && STATE.damageRules) || {};
+  dmgDraft = {
+    enabled: !!src.enabled,
+    scope: src.scope || "human",
+    globalMult: Number(src.globalMult ?? 1.0),
+    incomingMult: Number(src.incomingMult ?? 1.0),
+    cats: JSON.parse(JSON.stringify(src.cats || {})),
+    weps: JSON.parse(JSON.stringify(src.weps || {})),
+  };
+  dmgDirty = false;
+}
+
+function _calcPreviewDmg(baseVal, rule) {
+  if (baseVal == null || isNaN(baseVal)) return null;
+  if (!dmgDraft.enabled) return baseVal;
+  if (rule) {
+    if (rule.mode === "min") return Math.max(baseVal, rule.value);
+    if (rule.mode === "fixed") return rule.value;
+    return +(baseVal * rule.value).toFixed(1);
+  }
+  return +(baseVal * (dmgDraft.globalMult || 1.0)).toFixed(1);
+}
+
+function renderDamageTab() {
+  if (!STATE) return;
+  const dot = document.getElementById("dmgTabDot");
+  if (dot) dot.style.display = (STATE.damageRules && STATE.damageRules.enabled) ? "inline-block" : "none";
+
+  document.getElementById("chkDmgEnabled").checked = !!dmgDraft.enabled;
+
+  const scopes = [
+    { id: "human", label: "仅玩家（推荐）" },
+    { id: "allies", label: "玩家 + 友军AI" },
+    { id: "all", label: "全员（含敌方AI）" },
+  ];
+  document.getElementById("dmgScopeBar").innerHTML = scopes.map(s =>
+    `<button class="seg ${dmgDraft.scope === s.id ? "accent-active" : ""}" onclick="setDmgScope('${s.id}')">${s.label}</button>`
+  ).join("");
+
+  const warn = document.getElementById("dmgModWarn");
+  if (STATE.activeMods && STATE.activeMods.boltAction150) {
+    warn.style.display = "block";
+    warn.innerHTML = "<strong>⚠ 检测到 Frosty 已启用「侦察兵单动步枪伤害 150」(.fbmod)：</strong>使用<strong>倍率 (×)</strong>模式会在 150 基础上叠乘；若改用<strong>保底 (≥)</strong>或<strong>固定 (=)</strong>模式则按目标数值精准生效。";
+  } else {
+    warn.style.display = "none";
+  }
+
+  document.getElementById("rngDmgGlobal").value = Math.min(5, Math.max(0.2, dmgDraft.globalMult));
+  document.getElementById("numDmgGlobal").value = dmgDraft.globalMult;
+  document.getElementById("rngDmgIncoming").value = Math.min(3, Math.max(0, dmgDraft.incomingMult));
+  document.getElementById("numDmgIncoming").value = dmgDraft.incomingMult;
+
+  // Populate category filter select once
+  const sel = document.getElementById("dmgWepCatFilter");
+  const cats = STATE.damageCategories || [];
+  if (sel && sel.options.length === 0) {
+    sel.innerHTML = `<option value="ALL">全部武器大类</option>` + cats.map(c =>
+      `<option value="${esc(c.id)}">${esc(c.label)}</option>`
+    ).join("");
+  }
+
+  renderDmgCatList();
+  renderDmgWeaponList();
+  renderDmgHitLog();
+  updateDmgSummary();
+}
+
+function renderDmgCatList() {
+  const cats = (STATE && STATE.damageCategories) || [];
+  const activeCount = Object.keys(dmgDraft.cats || {}).length;
+  document.getElementById("dmgCatCount").textContent = activeCount ? `已自定义 ${activeCount} 类` : "全部跟随全局";
+
+  document.getElementById("dmgCatList").innerHTML = cats.map(c => {
+    const r = (dmgDraft.cats || {})[c.id];
+    const mode = r ? r.mode : "none";
+    const val = r ? r.value : (mode === "min" || mode === "fixed" || mode === "sweet" ? 100 : 1.5);
+    const lo = r && r.minDist != null ? r.minDist : 0;
+    const hi = r && r.maxDist != null ? r.maxDist : 80;
+    let extraInputs = "";
+    if (r && mode === "sweet") {
+      extraInputs = `
+        <span class="dmg-sweet-box">
+          <input type="number" class="dmg-num sm" title="致死起始距离(米)" min="0" max="1000" step="5" value="${lo}" onchange="setDmgCatSweet('${esc(c.id)}', this.value, null, null)" />
+          <span>-</span>
+          <input type="number" class="dmg-num sm" title="致死终止距离(米)" min="0" max="1000" step="5" value="${hi}" onchange="setDmgCatSweet('${esc(c.id)}', null, this.value, null)" />
+          <span>m→</span>
+          <input type="number" class="dmg-num sm" title="致死区内保底伤害" min="0" max="2999" step="5" value="${val}" onchange="setDmgCatSweet('${esc(c.id)}', null, null, this.value)" />
+        </span>`;
+    } else if (r) {
+      extraInputs = `<input type="number" class="dmg-num" style="width:58px;" step="${mode === "mult" ? "0.1" : "5"}" min="0" max="2999" value="${val}" onchange="setDmgCatRule('${esc(c.id)}', '${mode}', this.value)" />`;
+    }
+    return `
+      <div class="dmg-row ${r ? "active" : ""}">
+        <div class="dmg-row-left">
+          <div style="min-width:0;">
+            <div style="font-weight:700;font-size:12.5px;">${esc(c.label)}</div>
+            <div style="font-size:10.5px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(c.desc)}</div>
+          </div>
+        </div>
+        <div class="dmg-row-ctrl">
+          <select class="dmg-sel" onchange="setDmgCatRule('${esc(c.id)}', this.value, null)">
+            <option value="none" ${mode === "none" ? "selected" : ""}>跟随全局</option>
+            <option value="mult" ${mode === "mult" ? "selected" : ""}>倍率 ×</option>
+            <option value="min" ${mode === "min" ? "selected" : ""}>保底 ≥</option>
+            <option value="fixed" ${mode === "fixed" ? "selected" : ""}>固定 =</option>
+            <option value="sweet" ${mode === "sweet" ? "selected" : ""}>🎯 致死区</option>
+          </select>
+          ${extraInputs}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderDmgWeaponList() {
+  const box = document.getElementById("dmgWepList");
+  if (!STATE || !box) return;
+  const q = (document.getElementById("dmgWepSearch").value || "").trim().toLowerCase();
+  const catF = (document.getElementById("dmgWepCatFilter").value || "ALL");
+  const onlyCustom = document.getElementById("chkDmgOnlyCustom").checked;
+  const catLabelMap = {};
+  for (const c of (STATE.damageCategories || [])) catLabelMap[c.id] = c.label;
+
+  const baseList = (STATE.damageWeapons || []).slice();
+  const knownIds = new Set();
+  for (const w of baseList) {
+    for (const aid of (w.allIds || [w.id])) knownIds.add(aid);
+  }
+  // Include any custom rules added from live hit log (e.g. vehicles/stationary guns)
+  for (const wk of Object.keys(dmgDraft.weps || {})) {
+    if (!knownIds.has(wk)) {
+      baseList.unshift({
+        id: wk,
+        allIds: [wk],
+        short: wk,
+        label: wk,
+        cat: wk.startsWith("veh_") ? "vehicle" : "gadget",
+        imageUrl: null,
+        baseDamage: null,
+      });
+    }
+  }
+
+  const filt = baseList.filter(w => {
+    const rule = (dmgDraft.weps || {})[w.id];
+    if (onlyCustom && !rule) return false;
+    if (catF !== "ALL" && w.cat !== catF) return false;
+    if (q && !w.label.toLowerCase().includes(q) && !w.id.includes(q) && !(w.short || "").toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if (!filt.length) {
+    box.innerHTML = `<div class="hint-box">未找到匹配的武器${onlyCustom ? "（当前没有已设的单枪规则）" : ""}</div>`;
+    return;
+  }
+
+  box.innerHTML = filt.slice(0, 120).map(w => {
+    const rule = (dmgDraft.weps || {})[w.id];
+    const catRule = (dmgDraft.cats || {})[w.cat];
+    const effRule = rule || catRule || null;
+    const mode = rule ? rule.mode : "none";
+    const val = rule ? rule.value : (mode === "min" || mode === "fixed" || mode === "sweet" ? 100 : 1.5);
+    const lo = rule && rule.minDist != null ? rule.minDist : 0;
+    const hi = rule && rule.maxDist != null ? rule.maxDist : 80;
+    const ico = w.imageUrl
+      ? `<img src="${esc(w.imageUrl)}" loading="lazy" alt="" />`
+      : `<span style="font-size:11px;color:var(--dim)">🔫</span>`;
+    let prevHtml = `<span style="color:var(--dim)">${esc(catLabelMap[w.cat] || w.cat)}</span>`;
+    if (effRule && effRule.mode === "sweet" && dmgDraft.enabled) {
+      prevHtml += (w.baseDamage != null ? ` · 原版 ${w.baseDamage}` : "")
+        + ` · <strong>🎯 ${effRule.minDist}-${effRule.maxDist}m 内保底 ${effRule.value} 伤（区外原伤）</strong>`;
+    } else if (w.baseDamage != null) {
+      const est = _calcPreviewDmg(w.baseDamage, effRule);
+      const changed = Math.abs(est - w.baseDamage) > 0.05;
+      prevHtml += ` · 原版 ${w.baseDamage}` + (changed ? ` → <strong>实伤 ${est}</strong>` : "");
+    } else if (effRule && dmgDraft.enabled) {
+      prevHtml += ` · <strong>已生效规则</strong>`;
+    }
+    const allCsv = (w.allIds || [w.id]).join(",");
+    let extraInputs = "";
+    if (rule && mode === "sweet") {
+      extraInputs = `
+        <span class="dmg-sweet-box">
+          <input type="number" class="dmg-num sm" title="致死起始距离(米)" min="0" max="1000" step="5" value="${lo}" onchange="setDmgWepSweet('${esc(allCsv)}', this.value, null, null)" />
+          <span>-</span>
+          <input type="number" class="dmg-num sm" title="致死终止距离(米)" min="0" max="1000" step="5" value="${hi}" onchange="setDmgWepSweet('${esc(allCsv)}', null, this.value, null)" />
+          <span>m→</span>
+          <input type="number" class="dmg-num sm" title="致死区内保底伤害" min="0" max="2999" step="5" value="${val}" onchange="setDmgWepSweet('${esc(allCsv)}', null, null, this.value)" />
+        </span>`;
+    } else if (rule) {
+      extraInputs = `<input type="number" class="dmg-num" style="width:58px;" step="${mode === "mult" ? "0.1" : "5"}" min="0" max="2999" value="${val}" onchange="setDmgWepRule('${esc(allCsv)}', '${mode}', this.value)" />`;
+    }
+    return `
+      <div class="dmg-row ${rule ? "active" : ""}">
+        <div class="dmg-row-left">
+          <div class="dmg-row-ico">${ico}</div>
+          <div style="min-width:0;">
+            <div style="font-weight:700;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(w.label)}</div>
+            <div class="dmg-preview">${prevHtml}</div>
+          </div>
+        </div>
+        <div class="dmg-row-ctrl">
+          <select class="dmg-sel" onchange="setDmgWepRule('${esc(allCsv)}', this.value, null)">
+            <option value="none" ${mode === "none" ? "selected" : ""}>继承大类</option>
+            <option value="mult" ${mode === "mult" ? "selected" : ""}>倍率 ×</option>
+            <option value="min" ${mode === "min" ? "selected" : ""}>保底 ≥</option>
+            <option value="fixed" ${mode === "fixed" ? "selected" : ""}>固定 =</option>
+            <option value="sweet" ${mode === "sweet" ? "selected" : ""}>🎯 致死区</option>
+          </select>
+          ${extraInputs}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderDmgHitLog() {
+  const box = document.getElementById("dmgHitLog");
+  if (!box || !STATE) return;
+  const log = STATE.damageLog || [];
+  if (!log.length) {
+    box.innerHTML = `<div class="hint-box">暂无命中记录——进局开枪命中敌方士兵（或受击）后，此处会实时显示「原伤害 → 改后实伤」与命中规则，方便你边打边调。</div>`;
+    return;
+  }
+  box.innerHTML = log.map(it => {
+    const isOut = it.dir === "OUT";
+    const changed = Math.abs(it.final - it.orig) > 0.05;
+    const typeZh = it.flag === "B" ? "子弹" : (it.flag === "E" ? "爆炸" : "近战/其他");
+    const isSweetHit = (it.rule || "").includes("致死区命中");
+    const isSweetOut = (it.rule || "").includes("区外原伤");
+    const ruleBadge = isSweetHit
+      ? `<span class="dmg-hit-tag sweet">${esc(it.rule)}</span>`
+      : (isSweetOut ? `<span class="dmg-hit-tag outside">${esc(it.rule)}</span>` : `<span>${esc(it.rule)}</span>`);
+    return `
+      <div class="dmg-hit ${isOut ? "out" : "in"}">
+        <div class="dmg-hit-top">
+          <span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+            ${isOut ? "🎯" : "🛡"} ${esc(it.label)}
+          </span>
+          <span class="dmg-hit-val">${changed ? `${it.orig} → ${it.final}` : `${it.orig}`}</span>
+        </div>
+        <div class="dmg-hit-meta">
+          <span>${ruleBadge} · ${typeZh}${it.dist >= 0 ? ` · ${it.dist}m` : ""}</span>
+          ${isOut && it.weaponId ? `<button class="ghost-sm" style="padding:1px 6px;font-size:10.5px;" onclick="quickAddDmgWeapon('${esc(it.weaponId)}')">+ 调此枪</button>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function updateDmgSummary() {
+  const el = document.getElementById("dmgSummary");
+  if (!el) return;
+  const scopeZh = { human: "仅玩家", allies: "玩家+友军", all: "全员(含AI)" }[dmgDraft.scope] || "仅玩家";
+  const cN = Object.keys(dmgDraft.cats || {}).length;
+  const wN = Object.keys(dmgDraft.weps || {}).length;
+  el.textContent = (dmgDraft.enabled ? `⚡ 已启用 · ${scopeZh}` : "已关闭（原版伤害）")
+    + ` · 全局×${dmgDraft.globalMult} · 受击×${dmgDraft.incomingMult} · ${cN} 条大类 / ${wN} 条单枪规则`
+    + (dmgDirty ? "（有未保存改动）" : "");
+}
+
+function onDmgToggleEnabled(v) {
+  dmgDraft.enabled = !!v;
+  dmgDirty = true;
+  renderDmgWeaponList();
+  updateDmgSummary();
+}
+
+function setDmgScope(sc) {
+  dmgDraft.scope = sc;
+  dmgDirty = true;
+  renderDamageTab();
+}
+
+function setDmgGlobal(val) {
+  const num = Math.max(0.05, Math.min(50, parseFloat(val) || 1.0));
+  dmgDraft.globalMult = Math.round(num * 100) / 100;
+  dmgDirty = true;
+  document.getElementById("rngDmgGlobal").value = Math.min(5, Math.max(0.2, dmgDraft.globalMult));
+  document.getElementById("numDmgGlobal").value = dmgDraft.globalMult;
+  renderDmgWeaponList();
+  updateDmgSummary();
+}
+
+function setDmgIncoming(val) {
+  const num = Math.max(0, Math.min(20, parseFloat(val)));
+  dmgDraft.incomingMult = isNaN(num) ? 1.0 : Math.round(num * 100) / 100;
+  dmgDirty = true;
+  document.getElementById("rngDmgIncoming").value = Math.min(3, Math.max(0, dmgDraft.incomingMult));
+  document.getElementById("numDmgIncoming").value = dmgDraft.incomingMult;
+  updateDmgSummary();
+}
+
+function setDmgCatRule(catId, mode, rawVal) {
+  dmgDirty = true;
+  if (mode === "none") {
+    delete dmgDraft.cats[catId];
+  } else {
+    const prev = dmgDraft.cats[catId];
+    let v = rawVal !== null ? parseFloat(rawVal) : (prev && prev.mode === mode ? prev.value : (mode === "mult" ? 1.5 : 100));
+    if (isNaN(v)) v = (mode === "mult" ? 1.5 : 100);
+    const entry = { mode, value: Math.max(0, Math.min(2999, Math.round(v * 100) / 100)) };
+    if (mode === "sweet") {
+      entry.minDist = (prev && prev.minDist != null) ? prev.minDist : 0;
+      entry.maxDist = (prev && prev.maxDist != null) ? prev.maxDist : 80;
+    }
+    dmgDraft.cats[catId] = entry;
+  }
+  renderDmgCatList();
+  renderDmgWeaponList();
+  updateDmgSummary();
+}
+
+function setDmgCatSweet(catId, loRaw, hiRaw, dmgRaw) {
+  dmgDirty = true;
+  const cur = dmgDraft.cats[catId] || { mode: "sweet", value: 100, minDist: 0, maxDist: 80 };
+  let lo = loRaw !== null ? parseFloat(loRaw) : (cur.minDist ?? 0);
+  let hi = hiRaw !== null ? parseFloat(hiRaw) : (cur.maxDist ?? 80);
+  let val = dmgRaw !== null ? parseFloat(dmgRaw) : (cur.value ?? 100);
+  if (isNaN(lo)) lo = 0;
+  if (isNaN(hi)) hi = 80;
+  if (isNaN(val)) val = 100;
+  lo = Math.max(0, Math.min(1000, Math.round(lo)));
+  hi = Math.max(lo, Math.min(1000, Math.round(hi)));
+  val = Math.max(0, Math.min(2999, Math.round(val)));
+  dmgDraft.cats[catId] = { mode: "sweet", value: val, minDist: lo, maxDist: hi };
+  renderDmgCatList();
+  renderDmgWeaponList();
+  updateDmgSummary();
+}
+
+function setDmgWepRule(allCsv, mode, rawVal) {
+  dmgDirty = true;
+  const ids = String(allCsv || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+  if (mode === "none") {
+    for (const id of ids) delete dmgDraft.weps[id];
+  } else {
+    const prev = dmgDraft.weps[ids[0]];
+    let v = rawVal !== null ? parseFloat(rawVal) : (prev && prev.mode === mode ? prev.value : (mode === "mult" ? 1.5 : 100));
+    if (isNaN(v)) v = (mode === "mult" ? 1.5 : 100);
+    const entry = { mode, value: Math.max(0, Math.min(2999, Math.round(v * 100) / 100)) };
+    if (mode === "sweet") {
+      entry.minDist = (prev && prev.minDist != null) ? prev.minDist : 0;
+      entry.maxDist = (prev && prev.maxDist != null) ? prev.maxDist : 80;
+    }
+    for (const id of ids) dmgDraft.weps[id] = Object.assign({}, entry);
+  }
+  renderDmgWeaponList();
+  updateDmgSummary();
+}
+
+function setDmgWepSweet(allCsv, loRaw, hiRaw, dmgRaw) {
+  dmgDirty = true;
+  const ids = String(allCsv || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean);
+  const cur = dmgDraft.weps[ids[0]] || { mode: "sweet", value: 100, minDist: 0, maxDist: 80 };
+  let lo = loRaw !== null ? parseFloat(loRaw) : (cur.minDist ?? 0);
+  let hi = hiRaw !== null ? parseFloat(hiRaw) : (cur.maxDist ?? 80);
+  let val = dmgRaw !== null ? parseFloat(dmgRaw) : (cur.value ?? 100);
+  if (isNaN(lo)) lo = 0;
+  if (isNaN(hi)) hi = 80;
+  if (isNaN(val)) val = 100;
+  lo = Math.max(0, Math.min(1000, Math.round(lo)));
+  hi = Math.max(lo, Math.min(1000, Math.round(hi)));
+  val = Math.max(0, Math.min(2999, Math.round(val)));
+  const entry = { mode: "sweet", value: val, minDist: lo, maxDist: hi };
+  for (const id of ids) dmgDraft.weps[id] = Object.assign({}, entry);
+  renderDmgWeaponList();
+  updateDmgSummary();
+}
+
+function quickAddDmgWeapon(wepId) {
+  const id = String(wepId || "").toLowerCase();
+  if (!id) return;
+  if (!dmgDraft.weps[id]) {
+    dmgDraft.weps[id] = { mode: "mult", value: 1.5 };
+    dmgDraft.enabled = true;
+    dmgDirty = true;
+  }
+  document.getElementById("dmgWepSearch").value = id;
+  document.getElementById("dmgWepCatFilter").value = "ALL";
+  renderDamageTab();
+  toast("已定位并加入单枪规则，调完后点右下角保存生效");
+}
+
+function applyDmgPreset(kind) {
+  dmgDirty = true;
+  if (kind === "vanilla") {
+    dmgDraft = { enabled: false, scope: "human", globalMult: 1.0, incomingMult: 1.0, cats: {}, weps: {} };
+    document.getElementById("chkDmgOnlyCustom").checked = false;
+  } else if (kind === "bf1sweet") {
+    dmgDraft = {
+      enabled: true,
+      scope: "human",
+      globalMult: 1.0,
+      incomingMult: 1.0,
+      cats: {},
+      weps: {
+        u_type99rifle:   { mode: "sweet", value: 100, minDist: 0, maxDist: 60 },
+        u_leeenfieldno4: { mode: "sweet", value: 100, minDist: 0, maxDist: 75 },
+        u_ross:          { mode: "sweet", value: 100, minDist: 0, maxDist: 75 },
+        u_gewehr9530:    { mode: "sweet", value: 100, minDist: 0, maxDist: 90 },
+        u_k3143:         { mode: "sweet", value: 100, minDist: 0, maxDist: 100 },
+        u_kragjorgensen: { mode: "sweet", value: 100, minDist: 0, maxDist: 120 },
+        u_kar98k:        { mode: "sweet", value: 100, minDist: 0, maxDist: 125 },
+      },
+    };
+    document.getElementById("chkDmgOnlyCustom").checked = true;
+  } else if (kind === "bolt150") {
+    dmgDraft = { enabled: true, scope: "human", globalMult: 1.0, incomingMult: 1.0, cats: { bolt: { mode: "min", value: 150 } }, weps: {} };
+    document.getElementById("chkDmgOnlyCustom").checked = false;
+  } else if (kind === "hardcore") {
+    dmgDraft = { enabled: true, scope: "all", globalMult: 1.8, incomingMult: 1.0, cats: {}, weps: {} };
+    document.getElementById("chkDmgOnlyCustom").checked = false;
+  } else if (kind === "power") {
+    dmgDraft = { enabled: true, scope: "human", globalMult: 2.0, incomingMult: 0.5, cats: {}, weps: {} };
+    document.getElementById("chkDmgOnlyCustom").checked = false;
+  }
+  renderDamageTab();
+  toast(kind === "bf1sweet"
+    ? "🎯 已载入战地 1 经典 7 把栓狙致死距离！点右下角「保存并秒同步」生效"
+    : "已载入预设，点击右下角「保存并秒同步到游戏」生效");
+}
+
+async function saveDamageRules() {
+  const res = await apiPost("/api/damage/save", dmgDraft);
+  if (res.ok) {
+    STATE.damageRules = res.damageRules;
+    loadDamageDraftFromState();
+    renderDamageTab();
+    toast(dmgDraft.enabled ? "⚡ 伤害热调已保存！局内约 1 秒自动生效" : "✅ 已关闭伤害热调并同步恢复原版");
+  } else {
+    toast("保存失败：" + (res.error || "未知错误"));
+  }
+}
+
+async function resetDamageRules() {
+  const res = await apiPost("/api/damage/reset", {});
+  if (res.ok) {
+    STATE.damageRules = res.damageRules;
+    loadDamageDraftFromState();
+    renderDamageTab();
+    toast("🔄 已恢复原版伤害设置并同步");
+  }
+}
+
+/* ==================== FROSTY .FBMOD COMPILER TAB ==================== */
+function setFbVehMult(v) {
+  const n = Math.max(0.2, Math.min(5.0, parseFloat(v) || 1.0));
+  fbVehMult = Math.round(n * 10) / 10;
+  document.getElementById("rngFbVehMult").value = Math.min(3.0, Math.max(0.5, fbVehMult));
+  document.getElementById("numFbVehMult").value = fbVehMult;
+}
+
+function setFbInfMult(v) {
+  const n = Math.max(0.2, Math.min(5.0, parseFloat(v) || 1.0));
+  fbInfMult = Math.round(n * 10) / 10;
+  document.getElementById("rngFbInfMult").value = Math.min(3.0, Math.max(0.5, fbInfMult));
+  document.getElementById("numFbInfMult").value = fbInfMult;
+}
+
+function jumpToVehicleEditor(vid) {
+  switchTab("vehicles");
+  selectVehicle(vid);
+}
+
+function renderFbmodTab() {
+  if (!STATE) return;
+  const fr = STATE.frosty || {};
+  const dot = document.getElementById("fbTabDot");
+  if (dot) dot.style.display = fr.customModEnabled ? "inline-block" : "none";
+
+  const packEl = document.getElementById("fbPackBadge");
+  if (packEl) {
+    packEl.textContent = fr.configFound
+      ? `Frosty 模组包：${fr.selectedPack || "默认"} (${fr.customModEnabled ? "自定义模组已启用" : "未启用"})`
+      : "未检测到 Frosty 配置文件";
+    packEl.className = "pill" + (fr.customModEnabled ? " live" : "");
+  }
+
+  // Left: Scan saved vehiclePresets for skins & chassis/turret dressings
+  const vp = STATE.vehiclePresets || {};
+  const vehs = STATE.vehicles || [];
+  const rows = [];
+  for (const v of vehs) {
+    const saved = vp[v.id];
+    if (!saved || !saved.length) continue;
+    const low = new Set(saved.map(x => String(x || "").toLowerCase()));
+    const sk = (v.skins || []).find(x => low.has(x.token.toLowerCase()));
+    const ch = (v.chassisDressings || []).find(x => !x.isDefault && low.has(x.token.toLowerCase()));
+    const tu = (v.turretDressings || []).find(x => !x.isDefault && low.has(x.token.toLowerCase()));
+    rows.push({ v, sk, ch, tu, ready: !!(sk || ch || tu) });
+  }
+  rows.sort((a, b) => (b.ready - a.ready) || a.v.label.localeCompare(b.v.label));
+
+  const readyCount = rows.filter(r => r.ready).length;
+  document.getElementById("fbVehCount").textContent = `${readyCount} 辆已配外观 / 共 ${rows.length} 辆已存预设`;
+
+  const vBox = document.getElementById("fbVehList");
+  if (!rows.length) {
+    vBox.innerHTML = `<div class="hint-box">暂无已保存的载具外观预设。请先去「🚜 载具连队」为喜欢的坦克/飞机选择涂装与车体/炮塔装饰并点保存。</div>`;
+  } else {
+    vBox.innerHTML = rows.map(r => {
+      const ico = r.v.imageUrl ? `<img src="${esc(r.v.imageUrl)}" loading="lazy" alt="" />` : `<span>🚜</span>`;
+      let chips = "";
+      if (r.sk) chips += `<span class="fb-chip">涂装：${esc(r.sk.label)}</span>`;
+      if (r.ch) chips += `<span class="fb-chip blue">车体：${esc(r.ch.label)}</span>`;
+      if (r.tu) chips += `<span class="fb-chip blue">炮塔：${esc(r.tu.label)}</span>`;
+      if (!chips) chips = `<span style="font-size:11px;color:var(--dim);">仅配了战斗槽位（点击去选涂装/车体挂件）</span>`;
+      return `
+        <div class="fb-veh-row ${r.ready ? "ready" : ""}" onclick="jumpToVehicleEditor('${esc(r.v.id)}')">
+          <div class="dmg-row-ico">${ico}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:700;font-size:12.5px;">${esc(r.v.label)} <span style="font-weight:400;color:var(--dim);font-size:11px;">(${esc(r.v.factionZh)})</span></div>
+            <div>${chips}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // Middle: Last build receipt
+  const rec = fr.lastBuild;
+  const rBox = document.getElementById("fbReceipt");
+  if (rec && rec.ok) {
+    const vApplied = (rec.vehiclesApplied || []).map(x => `• <strong>${esc(x.label)}</strong>：${esc((x.applied || []).join(" · "))}`).join("<br/>");
+    const warns = (rec.warnings || []).length ? `<div style="color:#f5d37d;margin-top:6px;">提示：${esc(rec.warnings.join("；"))}</div>` : "";
+    rBox.innerHTML = `
+      <div style="color:var(--green);font-weight:700;">✅ 上次编译成功（${esc(rec.builtAt || "")}）</div>
+      <div style="color:var(--muted);margin-top:3px;">文件大小：${Math.round((rec.fileSize || 0) / 1024)} KB · 修改 EBX：${rec.modifiedEbxCount || 0} 个 · 载具炮弹倍率：${rec.vehShellMult || 1}× · 步兵弹道倍率：${rec.infBulletMult || 1}×</div>
+      ${vApplied ? `<div style="margin-top:6px;">${vApplied}</div>` : ""}
+      ${warns}
+    `;
+  } else {
+    rBox.innerHTML = `<div style="color:var(--muted);">尚未编译过自定义 <code>.fbmod</code>。在左侧确认载具涂装与车体装饰后，点击上方按钮即可约 10 秒自动生成并挂载到 Frosty。</div>`;
+  }
+
+  // Right: Frosty Mod Manager list & BoltAction150 conflict helper
+  const boltHint = document.getElementById("fbBoltHint");
+  if (fr.boltAction150 && STATE.damageRules && STATE.damageRules.enabled) {
+    boltHint.innerHTML = `
+      <div class="warn-banner" style="margin:0 0 10px 0;">
+        <strong>⚠ 检测到 150 伤模组已开启：</strong>这会让栓狙在「0m–上限」致死区外依然 150 伤。
+        <button class="ghost-sm" style="margin-left:6px;color:#ffd875;border-color:rgba(229,173,59,0.5);" onclick="toggleFrostyMod('BoltAction-Damage150-Full.fbmod', false)">一键关闭 150 伤模组</button>
+      </div>
+    `;
+  } else {
+    boltHint.innerHTML = "";
+  }
+
+  const mBox = document.getElementById("fbModList");
+  const mods = fr.mods || [];
+  if (!mods.length) {
+    mBox.innerHTML = `<div class="hint-box">Mods/bfv 目录下暂无 .fbmod 文件。</div>`;
+  } else {
+    mBox.innerHTML = mods.map(m => {
+      const kb = Math.max(1, Math.round((m.size || 0) / 1024));
+      const tag = m.isCustom ? "本工具自动生成" : (m.isBolt150 ? "第三方：栓狙全距 150 伤" : "第三方 .fbmod");
+      return `
+        <div class="fb-mod-row ${m.enabled ? "on" : ""}">
+          <div style="min-width:0;">
+            <div style="font-weight:700;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(m.filename)}">${esc(m.filename)}</div>
+            <div style="font-size:11px;color:var(--dim);">${tag} · ${kb} KB</div>
+          </div>
+          <label class="chk" style="flex-shrink:0;">
+            <input type="checkbox" ${m.enabled ? "checked" : ""} onchange="toggleFrostyMod('${esc(m.filename)}', this.checked)" />
+            ${m.enabled ? "启用" : "停用"}
+          </label>
+        </div>
+      `;
+    }).join("");
+  }
+}
+
+async function buildCustomFbmod() {
+  if (fbBuilding) return;
+  fbBuilding = true;
+  const btn = document.getElementById("btnBuildFbmod");
+  const oldText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "⏳ 正在调用 FrostySdk 编译 .fbmod（约 10 秒）...";
+  try {
+    const res = await apiPost("/api/fbmod/build", {
+      player: STATE.player,
+      vehShellMult: fbVehMult,
+      infBulletMult: fbInfMult,
+      autoEnable: document.getElementById("chkFbAutoEnable").checked,
+    });
+    if (res.ok) {
+      if (res.frosty) STATE.frosty = res.frosty;
+      STATE.activeMods = { boltAction150: !!(STATE.frosty && STATE.frosty.boltAction150), customFbmod: !!(STATE.frosty && STATE.frosty.customModEnabled) };
+      renderFbmodTab();
+      renderDamageTab();
+      toast(`✅ .fbmod 编译成功！共写入 ${res.modifiedEbxCount} 个资产（${Math.round(res.fileSize / 1024)} KB），已在 Frosty 启用`);
+    } else {
+      toast("❌ " + (res.error || "编译失败"));
+    }
+  } catch (e) {
+    toast("❌ 编译请求异常：" + e);
+  } finally {
+    fbBuilding = false;
+    btn.disabled = false;
+    btn.textContent = oldText;
+  }
+}
+
+async function toggleFrostyMod(filename, enable) {
+  const res = await apiPost("/api/fbmod/toggle", { filename, enable });
+  if (res.ok) {
+    STATE.frosty = res.frosty;
+    STATE.activeMods = { boltAction150: !!res.frosty.boltAction150, customFbmod: !!res.frosty.customModEnabled };
+    renderFbmodTab();
+    renderDamageTab();
+    toast(`${enable ? "✅ 已启用" : "已停用"} ${filename}（重启 Frosty 生效）`);
+  } else {
+    toast("切换失败：" + (res.error || "未知错误"));
+  }
+}
+
+/* ==================== NATIVE BFV MASTERY TAB ==================== */
+function setMasteryFilter(f, btn) {
+  masteryFilter = f;
+  document.querySelectorAll("#masteryFilterBar .seg").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderMastery();
+}
+
+function renderMastery() {
+  if (!STATE || !STATE.mastery) return;
+  const m = STATE.mastery;
+  document.getElementById("kpiKills").textContent = m.totalKills;
+  document.getElementById("kpiHs").textContent = `${m.totalHeadshots} (${m.hsRate}%)`;
+  document.getElementById("kpiInf").textContent = `${m.infantryKills} (${m.primaryMaxed || 0} 满级)`;
+  document.getElementById("kpiVeh").textContent = `${m.vehicleKills} / ${m.combatKills || 0}`;
+
+  const q = (document.getElementById("masterySearch").value || "").trim().toLowerCase();
+  const items = (m.items || []).filter(r => {
+    if (masteryFilter !== "all" && r.category !== masteryFilter) return false;
+    if (q && !r.label.toLowerCase().includes(q) && !(r.subType || "").toLowerCase().includes(q) && !r.id.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const box = document.getElementById("masteryList");
+  if (!items.length) {
+    box.innerHTML = `<div class="hint-box" style="grid-column:1/-1;">暂无匹配的精通记录——进局击杀 AI 后自动按战地 5 原生主武器 Rank 0–10 / 载具 Rank 0–4(6) / 狗牌勋章体系累计并永久保存在本地。</div>`;
+    return;
+  }
+  box.innerHTML = items.map(r => {
+    const pct = Math.min(100, Math.max(0, Number(r.progressPct ?? 0)));
+    const ico = r.imageUrl
+      ? `<img src="${esc(r.imageUrl)}" loading="lazy" alt="" />`
+      : `<span style="font-size:12px;color:var(--dim)">${r.category === "vehicle" ? "🚜" : "🔫"}</span>`;
+    let badgeCls = "m-lv";
+    if (r.isDogtag) {
+      badgeCls += ` dogtag-${Math.min(3, r.level || 0)}`;
+    } else if (r.isMax) {
+      badgeCls += " max";
+    }
+    const rightStat = r.isMax
+      ? `<span style="color:var(--accent);font-weight:700;">★ ${esc(r.stageLabel)}</span>`
+      : `<span>${esc(r.stageLabel)} · 距 ${esc(r.nextStageLabel)} 还差 ${r.remainKills} 杀</span>`;
+    return `
+      <div class="m-card ${r.isMax ? "is-max" : ""}">
+        <div class="m-top">
+          <div class="m-ico">${ico}</div>
+          <div class="m-name-wrap">
+            <div class="m-name">${esc(r.label)}</div>
+            <div class="m-sub">${esc(r.subType || (r.category === "vehicle" ? "载具" : "武器"))}</div>
+          </div>
+          <span class="${badgeCls}">${esc(r.badgeText || ("Rank " + r.level))}</span>
+        </div>
+        <div class="m-stats">
+          <span>击杀 <strong>${r.kills}</strong> · 爆头 ${r.headshots} (${r.hsRate}%)</span>
+          ${rightStat}
+        </div>
+        <div class="bar-bg"><div class="bar-fill ${r.isDogtag ? "dogtag" : ""}" style="width:${pct}%"></div></div>
+      </div>
+    `;
+  }).join("");
+}
+
+/* ==================== GLOBAL ACTIONS & POLLING ==================== */
+async function toggleTopmost() {
+  const res = await apiPost("/api/topmost", { enable: !(STATE && STATE.topmost) });
+  if (res.ok && STATE) {
+    STATE.topmost = res.topmost;
+    updateHeader();
+    toast(res.topmost ? "📌 窗口已置顶悬浮" : "已取消窗口置顶");
+  }
+}
+
+async function doBackup() {
+  const res = await apiPost("/api/backup", {});
+  if (res.ok) toast(`💾 已备份 ${(res.files || []).length} 个存档文件`);
+}
+
+async function refreshState(userTriggered) {
+  const data = await apiGet("/api/state");
+  STATE = data;
+  updateHeader();
+
+  if (!curKitKey) {
+    const liveKey = data.status && data.status.kit;
+    const liveObj = liveKey && getKitObj(liveKey);
+    if (liveObj) {
+      curFaction = liveObj.meta.faction;
+      curClass = liveObj.meta.class;
+      curRole2 = liveObj.meta.isRole2;
+      loadKitIntoDraft(liveObj.key);
+    } else if (data.kits && data.kits.length) {
+      const pref = findMatchingKit("US", "Recon", false) || data.kits[0];
+      curFaction = pref.meta.faction;
+      curClass = pref.meta.class;
+      curRole2 = pref.meta.isRole2;
+      loadKitIntoDraft(pref.key);
+    }
+  } else if (userTriggered) {
+    loadKitIntoDraft(curKitKey);
+  } else {
+    renderInfantryBars();
+  }
+
+  renderVehicleList();
+  if (!curVehId && data.vehicles && data.vehicles.length) {
+    const first = data.vehicles.find(v => v.onCurrentMap) || data.vehicles[0];
+    if (first) selectVehicle(first.id);
+  } else if (userTriggered && curVehId) {
+    renderVehicleEditor();
+  }
+  if (!dmgDirty || userTriggered) {
+    loadDamageDraftFromState();
+  }
+  renderDamageTab();
+  renderFbmodTab();
+  renderMastery();
+  if (userTriggered) toast("已刷新官方图鉴、配装、伤害规则、模组与精通度");
+}
+
+async function pollStatusOnly() {
+  if (!STATE) return;
+  try {
+    const dyn = await apiGet("/api/status");
+    if (dyn.catalogChanged) {
+      await refreshState(false);
+      return;
+    }
+    STATE.player = dyn.player;
+    STATE.status = dyn.status;
+    STATE.presets = dyn.presets;
+    STATE.vehiclePresets = dyn.vehiclePresets;
+    STATE.damageRules = dyn.damageRules;
+    STATE.damageLog = dyn.damageLog;
+    if (dyn.frosty) STATE.frosty = dyn.frosty;
+    if (dyn.activeMods) STATE.activeMods = dyn.activeMods;
+    STATE.mastery = dyn.mastery;
+    STATE.topmost = dyn.topmost;
+    updateHeader();
+    if (!dmgDirty) {
+      loadDamageDraftFromState();
+      renderDamageTab();
+    } else {
+      renderDmgHitLog();
+    }
+    renderFbmodTab();
+    renderMastery();
+  } catch (e) {}
+}
+
+refreshState(false).then(() => {
+  try {
+    const tab = new URLSearchParams(location.search).get("tab");
+    if (tab && document.getElementById("view-" + tab)) {
+      switchTab(tab);
+      if (tab === "damage") {
+        const chk = document.getElementById("chkDmgOnlyCustom");
+        if (chk && Object.keys(dmgDraft.weps || {}).length > 0) {
+          chk.checked = true;
+          renderDmgWeaponList();
+        }
+      }
+    }
+  } catch (e) {}
+});
+setInterval(pollStatusOnly, 5000);
+</script>
+</body>
+</html>

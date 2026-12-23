@@ -1,0 +1,4923 @@
+{
+  "version": "1.0",
+  "vehicles": [
+    {
+      "key": "gbr/aircraft/blenheim",
+      "faction": "gbr",
+      "category": "aircraft",
+      "id": "blenheim",
+      "weapons": [
+        {
+          "token": "1xhmg_he",
+          "unlock": "u_veh_plane_blenheim_wp_1xhmg_he"
+        },
+        {
+          "token": "1xlmg",
+          "unlock": "u_veh_plane_blenheim_wp_1xlmg"
+        },
+        {
+          "token": "2xlmg",
+          "unlock": "u_veh_plane_blenheim_wp_2xlmg"
+        },
+        {
+          "token": "4xlmg",
+          "unlock": "u_veh_plane_blenheim_wp_4xlmg"
+        },
+        {
+          "token": "bombs_2x1000",
+          "unlock": "u_veh_plane_blenheim_wp_bombs_2x1000"
+        },
+        {
+          "token": "bombs_4x500",
+          "unlock": "u_veh_plane_blenheim_wp_bombs_4x500"
+        },
+        {
+          "token": "bombs_8x40",
+          "unlock": "u_veh_plane_blenheim_wp_bombs_8x40"
+        },
+        {
+          "token": "minedrop",
+          "unlock": "u_veh_plane_blenheim_wp_minedrop"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "bombsitecamera",
+          "unlock": "u_veh_plane_blenheim_eq_bombsitecamera"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_plane_blenheim_eq_quickrepair"
+        },
+        {
+          "token": "smokescreen",
+          "unlock": "u_veh_plane_blenheim_eq_smokescreen"
+        },
+        {
+          "token": "supplydrop",
+          "unlock": "u_veh_plane_blenheim_eq_supplydrop"
+        },
+        {
+          "token": "wingrepair",
+          "unlock": "u_veh_plane_blenheim_eq_wingrepair"
+        }
+      ],
+      "passives": [
+        {
+          "token": "armoredfuselage",
+          "unlock": "u_veh_plane_blenheim_pa_armoredfuselage"
+        },
+        {
+          "token": "dorsalturret_2xlmg",
+          "unlock": "u_veh_plane_blenheim_pa_dorsalturret_2xlmg"
+        },
+        {
+          "token": "engineupgrade",
+          "unlock": "u_veh_plane_blenheim_pa_engineupgrade"
+        },
+        {
+          "token": "maintenancedrills",
+          "unlock": "u_veh_plane_blenheim_pa_maintenancedrills"
+        },
+        {
+          "token": "nosegunner_2xlmg",
+          "unlock": "u_veh_plane_blenheim_pa_nosegunner_2xlmg"
+        },
+        {
+          "token": "paradrop",
+          "unlock": "u_veh_plane_blenheim_pa_paradrop"
+        },
+        {
+          "token": "radarpackage",
+          "unlock": "u_veh_plane_blenheim_pa_radarpackage"
+        },
+        {
+          "token": "rearmingefficiency",
+          "unlock": "u_veh_plane_blenheim_pa_rearmingefficiency"
+        }
+      ],
+      "skins": [
+        {
+          "token": "aussie",
+          "unlock": "u_veh_plane_blenheim_ov_aussie"
+        },
+        {
+          "token": "britainfirst",
+          "unlock": "u_veh_plane_blenheim_ov_britainfirst"
+        },
+        {
+          "token": "coastalcommand",
+          "unlock": "u_veh_plane_blenheim_ov_coastalcommand"
+        },
+        {
+          "token": "cologneraider",
+          "unlock": "u_veh_plane_blenheim_ov_cologneraider"
+        },
+        {
+          "token": "freefrench",
+          "unlock": "u_veh_plane_blenheim_ov_freefrench"
+        },
+        {
+          "token": "indonesia",
+          "unlock": "u_veh_plane_blenheim_ov_indonesia"
+        },
+        {
+          "token": "mki_common",
+          "unlock": "u_veh_plane_blenheim_ov_mki_common"
+        },
+        {
+          "token": "mki_default",
+          "unlock": "u_veh_plane_blenheim_ov_mki_default"
+        },
+        {
+          "token": "mki_epic",
+          "unlock": "u_veh_plane_blenheim_ov_mki_epic"
+        },
+        {
+          "token": "mki_rare",
+          "unlock": "u_veh_plane_blenheim_ov_mki_rare"
+        },
+        {
+          "token": "mki_uncommon",
+          "unlock": "u_veh_plane_blenheim_ov_mki_uncommon"
+        },
+        {
+          "token": "mkif_common",
+          "unlock": "u_veh_plane_blenheim_ov_mkif_common"
+        },
+        {
+          "token": "mkif_default",
+          "unlock": "u_veh_plane_blenheim_ov_mkif_default"
+        },
+        {
+          "token": "mkif_epic",
+          "unlock": "u_veh_plane_blenheim_ov_mkif_epic"
+        },
+        {
+          "token": "mkif_rare",
+          "unlock": "u_veh_plane_blenheim_ov_mkif_rare"
+        },
+        {
+          "token": "mkif_uncommon",
+          "unlock": "u_veh_plane_blenheim_ov_mkif_uncommon"
+        },
+        {
+          "token": "romanian",
+          "unlock": "u_veh_plane_blenheim_ov_romanian"
+        },
+        {
+          "token": "shippingraider",
+          "unlock": "u_veh_plane_blenheim_ov_shippingraider"
+        },
+        {
+          "token": "targettug",
+          "unlock": "u_veh_plane_blenheim_ov_targettug"
+        },
+        {
+          "token": "temperatesea",
+          "unlock": "u_veh_plane_blenheim_ov_temperatesea"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "gbr/aircraft/mosquito",
+      "faction": "gbr",
+      "category": "aircraft",
+      "id": "mosquito",
+      "weapons": [
+        {
+          "token": "2xhmg",
+          "unlock": "u_veh_plane_mosquito_wp_2xhmg"
+        },
+        {
+          "token": "4xhispano",
+          "unlock": "u_veh_plane_mosquito_wp_4xhispano"
+        },
+        {
+          "token": "4xlmg",
+          "unlock": "u_veh_plane_mosquito_wp_4xlmg"
+        },
+        {
+          "token": "8xrp3dumbfire",
+          "unlock": "u_veh_plane_mosquito_wp_8xrp3dumbfire"
+        },
+        {
+          "token": "bombs_250lbs",
+          "unlock": "u_veh_plane_mosquito_wp_bombs_250lbs"
+        },
+        {
+          "token": "bombs_4000lbs",
+          "unlock": "u_veh_plane_mosquito_wp_bombs_4000lbs"
+        },
+        {
+          "token": "bombs_500lbs",
+          "unlock": "u_veh_plane_mosquito_wp_bombs_500lbs"
+        },
+        {
+          "token": "qf6pdr",
+          "unlock": "u_veh_plane_mosquito_wp_qf6pdr"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_plane_mosquito_eq_quickrepair"
+        },
+        {
+          "token": "smokescreen",
+          "unlock": "u_veh_plane_mosquito_eq_smokescreen"
+        },
+        {
+          "token": "wingrepair",
+          "unlock": "u_veh_plane_mosquito_eq_wingrepair"
+        }
+      ],
+      "passives": [
+        {
+          "token": "armoredfuselage",
+          "unlock": "u_veh_plane_mosquito_pa_armoredfuselage"
+        },
+        {
+          "token": "groundradarpackage",
+          "unlock": "u_veh_plane_mosquito_pa_groundradarpackage"
+        },
+        {
+          "token": "highalititudepackage",
+          "unlock": "u_veh_plane_mosquito_pa_highalititudepackage"
+        },
+        {
+          "token": "lightweightpackage",
+          "unlock": "u_veh_plane_mosquito_pa_lightweightpackage"
+        },
+        {
+          "token": "radarpackage",
+          "unlock": "u_veh_plane_mosquito_pa_radarpackage"
+        },
+        {
+          "token": "rearmingefficiency",
+          "unlock": "u_veh_plane_mosquito_pa_rearmingefficiency"
+        },
+        {
+          "token": "reinforcedwings",
+          "unlock": "u_veh_plane_mosquito_pa_reinforcedwings"
+        },
+        {
+          "token": "saxophoneexhaust",
+          "unlock": "u_veh_plane_mosquito_pa_saxophoneexhaust"
+        }
+      ],
+      "skins": [
+        {
+          "token": "fbmkvi_blacksilver",
+          "unlock": "u_veh_plane_mosquito_ov_fbmkvi_blacksilver"
+        },
+        {
+          "token": "fbmkvi_common",
+          "unlock": "u_veh_plane_mosquito_ov_fbmkvi_common"
+        },
+        {
+          "token": "fbmkvi_default",
+          "unlock": "u_veh_plane_mosquito_ov_fbmkvi_default"
+        },
+        {
+          "token": "fbmkvi_dumdum",
+          "unlock": "u_veh_plane_mosquito_ov_fbmkvi_dumdum"
+        },
+        {
+          "token": "fbmkvi_epic",
+          "unlock": "u_veh_plane_mosquito_ov_fbmkvi_epic"
+        },
+        {
+          "token": "fbmkvi_prototype",
+          "unlock": "u_veh_plane_mosquito_ov_fbmkvi_prototype"
+        },
+        {
+          "token": "fbmkvi_rare",
+          "unlock": "u_veh_plane_mosquito_ov_fbmkvi_rare"
+        },
+        {
+          "token": "fbmkvi_uncommon",
+          "unlock": "u_veh_plane_mosquito_ov_fbmkvi_uncommon"
+        },
+        {
+          "token": "fbmkvi_yellowbelly",
+          "unlock": "u_veh_plane_mosquito_ov_fbmkvi_yellowbelly"
+        },
+        {
+          "token": "fmkii_bluesilver",
+          "unlock": "u_veh_plane_mosquito_ov_fmkii_bluesilver"
+        },
+        {
+          "token": "fmkii_brg",
+          "unlock": "u_veh_plane_mosquito_ov_fmkii_brg"
+        },
+        {
+          "token": "fmkii_common",
+          "unlock": "u_veh_plane_mosquito_ov_fmkii_common"
+        },
+        {
+          "token": "fmkii_default",
+          "unlock": "u_veh_plane_mosquito_ov_fmkii_default"
+        },
+        {
+          "token": "fmkii_epic",
+          "unlock": "u_veh_plane_mosquito_ov_fmkii_epic"
+        },
+        {
+          "token": "fmkii_rare",
+          "unlock": "u_veh_plane_mosquito_ov_fmkii_rare"
+        },
+        {
+          "token": "fmkii_seablue",
+          "unlock": "u_veh_plane_mosquito_ov_fmkii_seablue"
+        },
+        {
+          "token": "fmkii_tug",
+          "unlock": "u_veh_plane_mosquito_ov_fmkii_tug"
+        },
+        {
+          "token": "fmkii_uncommon",
+          "unlock": "u_veh_plane_mosquito_ov_fmkii_uncommon"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "gbr/aircraft/spitfire",
+      "faction": "gbr",
+      "category": "aircraft",
+      "id": "spitfire",
+      "weapons": [
+        {
+          "token": "2xbrowning",
+          "unlock": "u_veh_plane_spitfire_wp_2xbrowning"
+        },
+        {
+          "token": "2xhispanos",
+          "unlock": "u_veh_plane_spitfire_wp_2xhispanos"
+        },
+        {
+          "token": "2xhispanos_secondary",
+          "unlock": "u_veh_plane_spitfire_wp_2xhispanos_secondary"
+        },
+        {
+          "token": "4xlmg",
+          "unlock": "u_veh_plane_spitfire_wp_4xlmg"
+        },
+        {
+          "token": "4xlmg_secondary",
+          "unlock": "u_veh_plane_spitfire_wp_4xlmg_secondary"
+        },
+        {
+          "token": "8x303",
+          "unlock": "u_veh_plane_spitfire_wp_8x303"
+        },
+        {
+          "token": "bombs_2x250lb",
+          "unlock": "u_veh_plane_spitfire_wp_bombs_2x250lb"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "8xrp3",
+          "unlock": "u_veh_plane_spitfire_eq_8xrp3"
+        },
+        {
+          "token": "flares",
+          "unlock": "u_veh_plane_spitfire_eq_flares"
+        },
+        {
+          "token": "nitrous",
+          "unlock": "u_veh_plane_spitfire_eq_nitrous"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_plane_spitfire_eq_quickrepair"
+        },
+        {
+          "token": "smokescreen",
+          "unlock": "u_veh_plane_spitfire_eq_smokescreen"
+        },
+        {
+          "token": "wingrepair",
+          "unlock": "u_veh_plane_spitfire_eq_wingrepair"
+        }
+      ],
+      "passives": [
+        {
+          "token": "armoredfuselage",
+          "unlock": "u_veh_plane_spitfire_pa_armoredfuselage"
+        },
+        {
+          "token": "improvedcontrolsurfaces",
+          "unlock": "u_veh_plane_spitfire_pa_improvedcontrolsurfaces"
+        },
+        {
+          "token": "improvedloadingmech",
+          "unlock": "u_veh_plane_spitfire_pa_improvedloadingmech"
+        },
+        {
+          "token": "maintenancedrills",
+          "unlock": "u_veh_plane_spitfire_pa_maintenancedrills"
+        },
+        {
+          "token": "reinforcedwings",
+          "unlock": "u_veh_plane_spitfire_pa_reinforcedwings"
+        },
+        {
+          "token": "spottingradar",
+          "unlock": "u_veh_plane_spitfire_pa_spottingradar"
+        }
+      ],
+      "skins": [
+        {
+          "token": "mkva_common",
+          "unlock": "u_veh_plane_spitfire_ov_mkva_common"
+        },
+        {
+          "token": "mkva_default",
+          "unlock": "u_veh_plane_spitfire_ov_mkva_default"
+        },
+        {
+          "token": "mkva_epic",
+          "unlock": "u_veh_plane_spitfire_ov_mkva_epic"
+        },
+        {
+          "token": "mkva_rare",
+          "unlock": "u_veh_plane_spitfire_ov_mkva_rare"
+        },
+        {
+          "token": "mkva_uncommon",
+          "unlock": "u_veh_plane_spitfire_ov_mkva_uncommon"
+        },
+        {
+          "token": "mkvb_brg",
+          "unlock": "u_veh_plane_spitfire_ov_mkvb_brg"
+        },
+        {
+          "token": "mkvb_common",
+          "unlock": "u_veh_plane_spitfire_ov_mkvb_common"
+        },
+        {
+          "token": "mkvb_default",
+          "unlock": "u_veh_plane_spitfire_ov_mkvb_default"
+        },
+        {
+          "token": "mkvb_epic",
+          "unlock": "u_veh_plane_spitfire_ov_mkvb_epic"
+        },
+        {
+          "token": "mkvb_malta",
+          "unlock": "u_veh_plane_spitfire_ov_mkvb_malta"
+        },
+        {
+          "token": "mkvb_pink",
+          "unlock": "u_veh_plane_spitfire_ov_mkvb_pink"
+        },
+        {
+          "token": "mkvb_prototype",
+          "unlock": "u_veh_plane_spitfire_ov_mkvb_prototype"
+        },
+        {
+          "token": "mkvb_rare",
+          "unlock": "u_veh_plane_spitfire_ov_mkvb_rare"
+        },
+        {
+          "token": "mkvb_shetland",
+          "unlock": "u_veh_plane_spitfire_ov_mkvb_shetland"
+        },
+        {
+          "token": "mkvb_silver",
+          "unlock": "u_veh_plane_spitfire_ov_mkvb_silver"
+        },
+        {
+          "token": "mkvb_uncommon",
+          "unlock": "u_veh_plane_spitfire_ov_mkvb_uncommon"
+        }
+      ],
+      "turrets": [
+        {
+          "token": "saxophoneexhaust",
+          "unlock": "u_veh_plane_spitfire_ms_saxophoneexhaust"
+        }
+      ]
+    },
+    {
+      "key": "gbr/tank/archer",
+      "faction": "gbr",
+      "category": "tank",
+      "id": "archer",
+      "weapons": [
+        {
+          "token": "portmg",
+          "unlock": "u_veh_tank_archer_wp_portmg"
+        },
+        {
+          "token": "qf17pdr",
+          "unlock": "u_veh_tank_archer_wp_qf17pdr"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "apdsshell",
+          "unlock": "u_veh_tank_archer_eq_apdsshell"
+        },
+        {
+          "token": "deploymines",
+          "unlock": "u_veh_tank_archer_eq_deploymines"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_archer_eq_quickrepair"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_archer_eq_smoke"
+        },
+        {
+          "token": "smokelauncher",
+          "unlock": "u_veh_tank_archer_eq_smokelauncher"
+        },
+        {
+          "token": "trackrepair",
+          "unlock": "u_veh_tank_archer_eq_trackrepair"
+        }
+      ],
+      "passives": [
+        {
+          "token": "improvedengine",
+          "unlock": "u_veh_tank_archer_pa_improvedengine"
+        },
+        {
+          "token": "improvedloadingmech",
+          "unlock": "u_veh_tank_archer_pa_improvedloadingmech"
+        },
+        {
+          "token": "improvedselfrepair",
+          "unlock": "u_veh_tank_archer_pa_improvedselfrepair"
+        },
+        {
+          "token": "increasedammocap",
+          "unlock": "u_veh_tank_archer_pa_increasedammocap"
+        },
+        {
+          "token": "shieldedengine",
+          "unlock": "u_veh_tank_archer_pa_shieldedengine"
+        },
+        {
+          "token": "spottingscope",
+          "unlock": "u_veh_tank_archer_pa_spottingscope"
+        }
+      ],
+      "skins": [
+        {
+          "token": "aberdeen",
+          "unlock": "u_veh_tank_archer_ov_aberdeen"
+        },
+        {
+          "token": "brick",
+          "unlock": "u_veh_tank_archer_ov_brick"
+        },
+        {
+          "token": "common",
+          "unlock": "u_veh_tank_archer_ov_common"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_archer_ov_default"
+        },
+        {
+          "token": "dragoon",
+          "unlock": "u_veh_tank_archer_ov_dragoon"
+        },
+        {
+          "token": "epic",
+          "unlock": "u_veh_tank_archer_ov_epic"
+        },
+        {
+          "token": "fielddrab",
+          "unlock": "u_veh_tank_archer_ov_fielddrab"
+        },
+        {
+          "token": "homeguard",
+          "unlock": "u_veh_tank_archer_ov_homeguard"
+        },
+        {
+          "token": "maltese",
+          "unlock": "u_veh_tank_archer_ov_maltese"
+        },
+        {
+          "token": "opcrusader",
+          "unlock": "u_veh_tank_archer_ov_opcrusader"
+        },
+        {
+          "token": "rare",
+          "unlock": "u_veh_tank_archer_ov_rare"
+        },
+        {
+          "token": "uncommon",
+          "unlock": "u_veh_tank_archer_ov_uncommon"
+        },
+        {
+          "token": "vulcan",
+          "unlock": "u_veh_tank_archer_ov_vulcan"
+        },
+        {
+          "token": "whitewash",
+          "unlock": "u_veh_tank_archer_ov_whitewash"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "gbr/tank/bishop",
+      "faction": "gbr",
+      "category": "tank",
+      "id": "bishop",
+      "weapons": [
+        {
+          "token": "25pdr",
+          "unlock": "u_veh_tank_bishop_wp_25pdr"
+        },
+        {
+          "token": "portmg",
+          "unlock": "u_veh_tank_bishop_wp_portmg"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "apshells",
+          "unlock": "u_veh_tank_bishop_eq_apshells"
+        },
+        {
+          "token": "chemicalshells",
+          "unlock": "u_veh_tank_bishop_eq_chemicalshells"
+        },
+        {
+          "token": "emergencyrepair",
+          "unlock": "u_veh_tank_bishop_eq_emergencyrepair"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_bishop_eq_quickrepair"
+        },
+        {
+          "token": "smokebarrage",
+          "unlock": "u_veh_tank_bishop_eq_smokebarrage"
+        },
+        {
+          "token": "smokeshell",
+          "unlock": "u_veh_tank_bishop_eq_smokeshell"
+        },
+        {
+          "token": "starburstshells",
+          "unlock": "u_veh_tank_bishop_eq_starburstshells"
+        }
+      ],
+      "passives": [
+        {
+          "token": "heavybarrel",
+          "unlock": "u_veh_tank_bishop_pa_heavybarrel"
+        },
+        {
+          "token": "improvedloadingmechanism",
+          "unlock": "u_veh_tank_bishop_pa_improvedloadingmechanism"
+        },
+        {
+          "token": "increasedammocapacity",
+          "unlock": "u_veh_tank_bishop_pa_increasedammocapacity"
+        },
+        {
+          "token": "passenger",
+          "unlock": "u_veh_tank_bishop_pa_passenger"
+        },
+        {
+          "token": "reinforcedsuperstructure",
+          "unlock": "u_veh_tank_bishop_pa_reinforcedsuperstructure"
+        },
+        {
+          "token": "superpluscharges",
+          "unlock": "u_veh_tank_bishop_pa_superpluscharges"
+        }
+      ],
+      "skins": [
+        {
+          "token": "common",
+          "unlock": "u_veh_tank_bishop_ov_common"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_bishop_ov_default"
+        },
+        {
+          "token": "epic",
+          "unlock": "u_veh_tank_bishop_ov_epic"
+        },
+        {
+          "token": "rare",
+          "unlock": "u_veh_tank_bishop_ov_rare"
+        },
+        {
+          "token": "uncommon",
+          "unlock": "u_veh_tank_bishop_ov_uncommon"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "gbr/tank/churchillcrocodile",
+      "faction": "gbr",
+      "category": "tank",
+      "id": "churchillcrocodile",
+      "weapons": [
+        {
+          "token": "75mmmk5",
+          "unlock": "u_veh_tank_churchillcrocodile_wp_75mmmk5"
+        },
+        {
+          "token": "apc",
+          "unlock": "u_veh_tank_churchillcrocodile_wp_apc"
+        },
+        {
+          "token": "coaxmg",
+          "unlock": "u_veh_tank_churchillcrocodile_wp_coaxmg"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_churchillcrocodile_eq_quickrepair"
+        },
+        {
+          "token": "smokegenerator",
+          "unlock": "u_veh_tank_churchillcrocodile_eq_smokegenerator"
+        }
+      ],
+      "passives": [
+        {
+          "token": "flamethrower",
+          "unlock": "u_veh_tank_churchillcrocodile_pa_flamethrower"
+        },
+        {
+          "token": "hullgunner",
+          "unlock": "u_veh_tank_churchillcrocodile_pa_hullgunner"
+        },
+        {
+          "token": "improvedarmor",
+          "unlock": "u_veh_tank_churchillcrocodile_pa_improvedarmor"
+        },
+        {
+          "token": "reducedspottedduration",
+          "unlock": "u_veh_tank_churchillcrocodile_pa_reducedspottedduration"
+        }
+      ],
+      "skins": [],
+      "turrets": []
+    },
+    {
+      "key": "gbr/tank/churchillgc",
+      "faction": "gbr",
+      "category": "tank",
+      "id": "churchillgc",
+      "weapons": [
+        {
+          "token": "coaxmg",
+          "unlock": "u_veh_tank_churchillgc_wp_coaxmg"
+        },
+        {
+          "token": "qf3pdr",
+          "unlock": "u_veh_tank_churchillgc_wp_qf3pdr"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "apround",
+          "unlock": "u_veh_tank_churchillgc_eq_apround"
+        },
+        {
+          "token": "heshround",
+          "unlock": "u_veh_tank_churchillgc_eq_heshround"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_churchillgc_eq_quickrepair"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_churchillgc_eq_smoke"
+        },
+        {
+          "token": "smokelauncher",
+          "unlock": "u_veh_tank_churchillgc_eq_smokelauncher"
+        },
+        {
+          "token": "snakelauncher",
+          "unlock": "u_veh_tank_churchillgc_eq_snakelauncher"
+        },
+        {
+          "token": "trackrepair",
+          "unlock": "u_veh_tank_churchillgc_eq_trackrepair"
+        }
+      ],
+      "passives": [
+        {
+          "token": "improvedrof",
+          "unlock": "u_veh_tank_churchillgc_pa_improvedrof"
+        },
+        {
+          "token": "improvedzoomscope",
+          "unlock": "u_veh_tank_churchillgc_pa_improvedzoomscope"
+        },
+        {
+          "token": "increasedammocap",
+          "unlock": "u_veh_tank_churchillgc_pa_increasedammocap"
+        },
+        {
+          "token": "passengeropenposition",
+          "unlock": "u_veh_tank_churchillgc_pa_passengeropenposition"
+        },
+        {
+          "token": "passengerport",
+          "unlock": "u_veh_tank_churchillgc_pa_passengerport"
+        },
+        {
+          "token": "reinforcedtracks",
+          "unlock": "u_veh_tank_churchillgc_pa_reinforcedtracks"
+        },
+        {
+          "token": "shieldedengine",
+          "unlock": "u_veh_tank_churchillgc_pa_shieldedengine"
+        }
+      ],
+      "skins": [
+        {
+          "token": "aberdeen",
+          "unlock": "u_veh_tank_churchillgc_ov_aberdeen"
+        },
+        {
+          "token": "black",
+          "unlock": "u_veh_tank_churchillgc_ov_black"
+        },
+        {
+          "token": "common",
+          "unlock": "u_veh_tank_churchillgc_ov_common"
+        },
+        {
+          "token": "crusader",
+          "unlock": "u_veh_tank_churchillgc_ov_crusader"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_churchillgc_ov_default"
+        },
+        {
+          "token": "epic",
+          "unlock": "u_veh_tank_churchillgc_ov_epic"
+        },
+        {
+          "token": "fielddrab",
+          "unlock": "u_veh_tank_churchillgc_ov_fielddrab"
+        },
+        {
+          "token": "homeguard",
+          "unlock": "u_veh_tank_churchillgc_ov_homeguard"
+        },
+        {
+          "token": "overwash",
+          "unlock": "u_veh_tank_churchillgc_ov_overwash"
+        },
+        {
+          "token": "rare",
+          "unlock": "u_veh_tank_churchillgc_ov_rare"
+        },
+        {
+          "token": "sheik",
+          "unlock": "u_veh_tank_churchillgc_ov_sheik"
+        },
+        {
+          "token": "uncommon",
+          "unlock": "u_veh_tank_churchillgc_ov_uncommon"
+        },
+        {
+          "token": "vulcan",
+          "unlock": "u_veh_tank_churchillgc_ov_vulcan"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "gbr/tank/churchillmkviii",
+      "faction": "gbr",
+      "category": "tank",
+      "id": "churchillmkviii",
+      "weapons": [
+        {
+          "token": "75mmmk5",
+          "unlock": "u_veh_tank_churchillmkviii_wp_75mmmk5"
+        },
+        {
+          "token": "95mmhowitzer",
+          "unlock": "u_veh_tank_churchillmkviii_wp_95mmhowitzer"
+        },
+        {
+          "token": "coaxmg",
+          "unlock": "u_veh_tank_churchillmkviii_wp_coaxmg"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "apcshell",
+          "unlock": "u_veh_tank_churchillmkviii_eq_apcshell"
+        },
+        {
+          "token": "heshshell",
+          "unlock": "u_veh_tank_churchillmkviii_eq_heshshell"
+        },
+        {
+          "token": "incendiarylauncher",
+          "unlock": "u_veh_tank_churchillmkviii_eq_incendiarylauncher"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_churchillmkviii_eq_quickrepair"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_churchillmkviii_eq_smoke"
+        },
+        {
+          "token": "snakelauncher",
+          "unlock": "u_veh_tank_churchillmkviii_eq_snakelauncher"
+        },
+        {
+          "token": "trackrepair",
+          "unlock": "u_veh_tank_churchillmkviii_eq_trackrepair"
+        }
+      ],
+      "passives": [
+        {
+          "token": "improvedarmor",
+          "unlock": "u_veh_tank_churchillmkviii_pa_improvedarmor"
+        },
+        {
+          "token": "improvedloadingmech",
+          "unlock": "u_veh_tank_churchillmkviii_pa_improvedloadingmech"
+        },
+        {
+          "token": "improvedselfrepair",
+          "unlock": "u_veh_tank_churchillmkviii_pa_improvedselfrepair"
+        },
+        {
+          "token": "improvedturrettransverse",
+          "unlock": "u_veh_tank_churchillmkviii_pa_improvedturrettransverse"
+        },
+        {
+          "token": "passengeropenposition",
+          "unlock": "u_veh_tank_churchillmkviii_pa_passengeropenposition"
+        },
+        {
+          "token": "passengerport",
+          "unlock": "u_veh_tank_churchillmkviii_pa_passengerport"
+        },
+        {
+          "token": "towinghitch",
+          "unlock": "u_veh_tank_churchillmkviii_pa_towinghitch"
+        }
+      ],
+      "skins": [
+        {
+          "token": "black",
+          "unlock": "u_veh_tank_churchillmkvii_ov_black"
+        },
+        {
+          "token": "common",
+          "unlock": "u_veh_tank_churchillmkvii_ov_common"
+        },
+        {
+          "token": "crusader",
+          "unlock": "u_veh_tank_churchillmkvii_ov_crusader"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_churchillmkvii_ov_default"
+        },
+        {
+          "token": "desertmouse",
+          "unlock": "u_veh_tank_churchillmkvii_ov_desertmouse"
+        },
+        {
+          "token": "epic",
+          "unlock": "u_veh_tank_churchillmkvii_ov_epic"
+        },
+        {
+          "token": "kesserine",
+          "unlock": "u_veh_tank_churchillmkvii_ov_kesserine"
+        },
+        {
+          "token": "lendlease",
+          "unlock": "u_veh_tank_churchillmkvii_ov_lendlease"
+        },
+        {
+          "token": "overwash",
+          "unlock": "u_veh_tank_churchillmkvii_ov_overwash"
+        },
+        {
+          "token": "rare",
+          "unlock": "u_veh_tank_churchillmkvii_ov_rare"
+        },
+        {
+          "token": "tiger",
+          "unlock": "u_veh_tank_churchillmkvii_ov_tiger"
+        },
+        {
+          "token": "uncommon",
+          "unlock": "u_veh_tank_churchillmkvii_ov_uncommon"
+        },
+        {
+          "token": "vulcan",
+          "unlock": "u_veh_tank_churchillmkvii_ov_vulcan"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "gbr/tank/churchillpetard",
+      "faction": "gbr",
+      "category": "tank",
+      "id": "churchillpetard",
+      "weapons": [
+        {
+          "token": "11inpetard",
+          "unlock": "u_veh_tank_churchillpetard_wp_11inpetard"
+        },
+        {
+          "token": "11inpetardindirect",
+          "unlock": "u_veh_tank_churchillpetard_wp_11inpetardindirect"
+        },
+        {
+          "token": "coaxmg",
+          "unlock": "u_veh_tank_churchillpetard_wp_coaxmg"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "airburstshell",
+          "unlock": "u_veh_tank_churchillpetard_eq_airburstshell"
+        },
+        {
+          "token": "deploymine",
+          "unlock": "u_veh_tank_churchillpetard_eq_deploymine"
+        },
+        {
+          "token": "deploysupplies",
+          "unlock": "u_veh_tank_churchillpetard_eq_deploysupplies"
+        },
+        {
+          "token": "emergencyrepair",
+          "unlock": "u_veh_tank_churchillpetard_eq_emergencyrepair"
+        },
+        {
+          "token": "flarelauncher",
+          "unlock": "u_veh_tank_churchillpetard_eq_flarelauncher"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_churchillpetard_eq_quickrepair"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_churchillpetard_eq_smoke"
+        },
+        {
+          "token": "snakelauncher",
+          "unlock": "u_veh_tank_churchillpetard_eq_snakelauncher"
+        }
+      ],
+      "passives": [
+        {
+          "token": "improvedarmor",
+          "unlock": "u_veh_tank_churchillpetard_pa_improvedarmor"
+        },
+        {
+          "token": "increasedammocap",
+          "unlock": "u_veh_tank_churchillpetard_pa_increasedammocap"
+        },
+        {
+          "token": "passengeropenposition",
+          "unlock": "u_veh_tank_churchillpetard_pa_passengeropenposition"
+        },
+        {
+          "token": "passengerport",
+          "unlock": "u_veh_tank_churchillpetard_pa_passengerport"
+        },
+        {
+          "token": "towinghitch",
+          "unlock": "u_veh_tank_churchillpetard_pa_towinghitch"
+        }
+      ],
+      "skins": [
+        {
+          "token": "common",
+          "unlock": "u_veh_tank_churchillpetard_ov_common"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_churchillpetard_ov_default"
+        },
+        {
+          "token": "epic",
+          "unlock": "u_veh_tank_churchillpetard_ov_epic"
+        },
+        {
+          "token": "rare",
+          "unlock": "u_veh_tank_churchillpetard_ov_rare"
+        },
+        {
+          "token": "uncommon",
+          "unlock": "u_veh_tank_churchillpetard_ov_uncommon"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "gbr/tank/staghoundat",
+      "faction": "gbr",
+      "category": "tank",
+      "id": "staghoundat",
+      "weapons": [
+        {
+          "token": "20mmautocannon",
+          "unlock": "u_veh_tank_staghoundat_wp_20mmautocannon"
+        },
+        {
+          "token": "37mmm5",
+          "unlock": "u_veh_tank_staghoundat_wp_37mmm5"
+        },
+        {
+          "token": "coaxmg",
+          "unlock": "u_veh_tank_staghoundat_wp_coaxmg"
+        },
+        {
+          "token": "littlejohn",
+          "unlock": "u_veh_tank_staghoundat_wp_littlejohn"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "apshell",
+          "unlock": "u_veh_tank_staghoundat_eq_apshell"
+        },
+        {
+          "token": "deploysupplies",
+          "unlock": "u_veh_tank_staghoundat_eq_deploysupplies"
+        },
+        {
+          "token": "incendiarylauncher",
+          "unlock": "u_veh_tank_staghoundat_eq_incendiarylauncher"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_staghoundat_eq_quickrepair"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_staghoundat_eq_smoke"
+        },
+        {
+          "token": "trackrepair",
+          "unlock": "u_veh_tank_staghoundat_eq_trackrepair"
+        },
+        {
+          "token": "tuliprockets",
+          "unlock": "u_veh_tank_staghoundat_eq_tuliprockets"
+        }
+      ],
+      "passives": [
+        {
+          "token": "improvedloadingmechanism",
+          "unlock": "u_veh_tank_staghoundat_pa_improvedloadingmechanism"
+        },
+        {
+          "token": "openpassenger",
+          "unlock": "u_veh_tank_staghoundat_pa_openpassenger"
+        },
+        {
+          "token": "passenger",
+          "unlock": "u_veh_tank_staghoundat_pa_passenger"
+        },
+        {
+          "token": "passiverepairupgrade",
+          "unlock": "u_veh_tank_staghoundat_pa_passiverepairupgrade"
+        },
+        {
+          "token": "spottingscope",
+          "unlock": "u_veh_tank_staghoundat_pa_spottingscope"
+        }
+      ],
+      "skins": [
+        {
+          "token": "aec",
+          "unlock": "u_veh_tank_staghoundat_ov_aec"
+        },
+        {
+          "token": "black",
+          "unlock": "u_veh_tank_staghoundat_ov_black"
+        },
+        {
+          "token": "brasschaat",
+          "unlock": "u_veh_tank_staghoundat_ov_brasschaat"
+        },
+        {
+          "token": "bulge",
+          "unlock": "u_veh_tank_staghoundat_ov_bulge"
+        },
+        {
+          "token": "common",
+          "unlock": "u_veh_tank_staghoundat_ov_common"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_staghoundat_ov_default"
+        },
+        {
+          "token": "epic",
+          "unlock": "u_veh_tank_staghoundat_ov_epic"
+        },
+        {
+          "token": "french",
+          "unlock": "u_veh_tank_staghoundat_ov_french"
+        },
+        {
+          "token": "lrdg",
+          "unlock": "u_veh_tank_staghoundat_ov_lrdg"
+        },
+        {
+          "token": "mouse",
+          "unlock": "u_veh_tank_staghoundat_ov_mouse"
+        },
+        {
+          "token": "pinkpanther",
+          "unlock": "u_veh_tank_staghoundat_ov_pinkpanther"
+        },
+        {
+          "token": "police",
+          "unlock": "u_veh_tank_staghoundat_ov_police"
+        },
+        {
+          "token": "rare",
+          "unlock": "u_veh_tank_staghoundat_ov_rare"
+        },
+        {
+          "token": "uncommon",
+          "unlock": "u_veh_tank_staghoundat_ov_uncommon"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "gbr/tank/valentine",
+      "faction": "gbr",
+      "category": "tank",
+      "id": "valentine",
+      "weapons": [
+        {
+          "token": "2pdr",
+          "unlock": "u_veh_tank_valentine_wp_2pdr"
+        },
+        {
+          "token": "303coaxmg",
+          "unlock": "u_veh_tank_valentine_wp_303coaxmg"
+        },
+        {
+          "token": "qf6pdr",
+          "unlock": "u_veh_tank_valentine_wp_qf6pdr"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "apcr",
+          "unlock": "u_veh_tank_valentine_eq_apcr"
+        },
+        {
+          "token": "avmines",
+          "unlock": "u_veh_tank_valentine_eq_avmines"
+        },
+        {
+          "token": "case",
+          "unlock": "u_veh_tank_valentine_eq_case"
+        },
+        {
+          "token": "mclc",
+          "unlock": "u_veh_tank_valentine_eq_mclc"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_valentine_eq_quickrepair"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_valentine_eq_smoke"
+        },
+        {
+          "token": "trackrepair",
+          "unlock": "u_veh_tank_valentine_eq_trackrepair"
+        }
+      ],
+      "passives": [
+        {
+          "token": "autoloader",
+          "unlock": "u_veh_tank_valentine_pa_autoloader"
+        },
+        {
+          "token": "increasedammo",
+          "unlock": "u_veh_tank_valentine_pa_increasedammo"
+        },
+        {
+          "token": "openbren",
+          "unlock": "u_veh_tank_valentine_pa_openbren"
+        },
+        {
+          "token": "passiverepairupgrade",
+          "unlock": "u_veh_tank_valentine_pa_passiverepairupgrade"
+        },
+        {
+          "token": "towinghitch",
+          "unlock": "u_veh_tank_valentine_pa_towinghitch"
+        },
+        {
+          "token": "trackskirts",
+          "unlock": "u_veh_tank_valentine_pa_trackskirts"
+        }
+      ],
+      "skins": [
+        {
+          "token": "aberdeen",
+          "unlock": "u_veh_tank_valentine_ov_aberdeen"
+        },
+        {
+          "token": "brick",
+          "unlock": "u_veh_tank_valentine_ov_brick"
+        },
+        {
+          "token": "common",
+          "unlock": "u_veh_tank_valentine_ov_common"
+        },
+        {
+          "token": "crusader",
+          "unlock": "u_veh_tank_valentine_ov_crusader"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_valentine_ov_default"
+        },
+        {
+          "token": "desertstripe",
+          "unlock": "u_veh_tank_valentine_ov_desertstripe"
+        },
+        {
+          "token": "dragoon",
+          "unlock": "u_veh_tank_valentine_ov_dragoon"
+        },
+        {
+          "token": "epic",
+          "unlock": "u_veh_tank_valentine_ov_epic"
+        },
+        {
+          "token": "mouse",
+          "unlock": "u_veh_tank_valentine_ov_mouse"
+        },
+        {
+          "token": "rare",
+          "unlock": "u_veh_tank_valentine_ov_rare"
+        },
+        {
+          "token": "scarletsentinel",
+          "unlock": "u_veh_tank_valentine_ov_scarletsentinel"
+        },
+        {
+          "token": "snow",
+          "unlock": "u_veh_tank_valentine_ov_snow"
+        },
+        {
+          "token": "uncommon",
+          "unlock": "u_veh_tank_valentine_ov_uncommon"
+        },
+        {
+          "token": "vulcan",
+          "unlock": "u_veh_tank_valentine_ov_vulcan"
+        },
+        {
+          "token": "warzonereaper",
+          "unlock": "u_veh_tank_valentine_ov_warzonereaper"
+        },
+        {
+          "token": "whitewash",
+          "unlock": "u_veh_tank_valentine_ov_whitewash"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "gbr/tank/valentineaa",
+      "faction": "gbr",
+      "category": "tank",
+      "id": "valentineaa",
+      "weapons": [
+        {
+          "token": "40mmbofors",
+          "unlock": "u_veh_tank_valentineaa_wp_40mmbofors"
+        },
+        {
+          "token": "oerlikon20mm",
+          "unlock": "u_veh_tank_valentineaa_wp_oerlikon20mm"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "caseshell",
+          "unlock": "u_veh_tank_valentineaa_eq_caseshell"
+        },
+        {
+          "token": "emergencyrepair",
+          "unlock": "u_veh_tank_valentineaa_eq_emergencyrepair"
+        },
+        {
+          "token": "parachuteflares",
+          "unlock": "u_veh_tank_valentineaa_eq_parachuteflares"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_valentineaa_eq_quickrepair"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_valentineaa_eq_smoke"
+        },
+        {
+          "token": "smokelauncher",
+          "unlock": "u_veh_tank_valentineaa_eq_smokelauncher"
+        },
+        {
+          "token": "smokeshells",
+          "unlock": "u_veh_tank_valentineaa_eq_smokeshells"
+        }
+      ],
+      "passives": [
+        {
+          "token": "improvedturrettransverse",
+          "unlock": "u_veh_tank_valentineaa_pa_improvedturrettransverse"
+        },
+        {
+          "token": "passiverepairupgrade",
+          "unlock": "u_veh_tank_valentineaa_pa_passiverepairupgrade"
+        },
+        {
+          "token": "radar",
+          "unlock": "u_veh_tank_valentineaa_pa_radar"
+        },
+        {
+          "token": "towinghitch",
+          "unlock": "u_veh_tank_valentineaa_pa_towinghitch"
+        },
+        {
+          "token": "trackskirts",
+          "unlock": "u_veh_tank_valentineaa_pa_trackskirts"
+        }
+      ],
+      "skins": [
+        {
+          "token": "aberdeen",
+          "unlock": "u_veh_tank_valentineaa_ov_aberdeen"
+        },
+        {
+          "token": "brick",
+          "unlock": "u_veh_tank_valentineaa_ov_brick"
+        },
+        {
+          "token": "common",
+          "unlock": "u_veh_tank_valentineaa_ov_common"
+        },
+        {
+          "token": "crusader",
+          "unlock": "u_veh_tank_valentineaa_ov_crusader"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_valentineaa_ov_default"
+        },
+        {
+          "token": "desertstripe",
+          "unlock": "u_veh_tank_valentineaa_ov_desertstripe"
+        },
+        {
+          "token": "epic",
+          "unlock": "u_veh_tank_valentineaa_ov_epic"
+        },
+        {
+          "token": "homeguard",
+          "unlock": "u_veh_tank_valentineaa_ov_homeguard"
+        },
+        {
+          "token": "maltese",
+          "unlock": "u_veh_tank_valentineaa_ov_maltese"
+        },
+        {
+          "token": "mouse",
+          "unlock": "u_veh_tank_valentineaa_ov_mouse"
+        },
+        {
+          "token": "opcrusader",
+          "unlock": "u_veh_tank_valentineaa_ov_opcrusader"
+        },
+        {
+          "token": "rare",
+          "unlock": "u_veh_tank_valentineaa_ov_rare"
+        },
+        {
+          "token": "snow",
+          "unlock": "u_veh_tank_valentineaa_ov_snow"
+        },
+        {
+          "token": "uncommon",
+          "unlock": "u_veh_tank_valentineaa_ov_uncommon"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "ger/aircraft/bf109",
+      "faction": "ger",
+      "category": "aircraft",
+      "id": "bf109",
+      "weapons": [
+        {
+          "token": "mg151",
+          "unlock": "mu_veh_plane_bf109_wp_mg151"
+        },
+        {
+          "token": "mg151_minen",
+          "unlock": "mu_veh_plane_bf109_wp_mg151_minen"
+        },
+        {
+          "token": "mk108",
+          "unlock": "mu_veh_plane_bf109_wp_mk108"
+        },
+        {
+          "token": "speedboost",
+          "unlock": "mu_veh_plane_bf109_wp_speedboost"
+        },
+        {
+          "token": "2xhmg",
+          "unlock": "u_veh_plane_bf109_wp_2xhmg"
+        },
+        {
+          "token": "4xlmg",
+          "unlock": "u_veh_plane_bf109_wp_4xlmg"
+        },
+        {
+          "token": "hmgx4",
+          "unlock": "u_veh_plane_bf109_wp_hmgx4"
+        },
+        {
+          "token": "lmgx2",
+          "unlock": "u_veh_plane_bf109_wp_lmgx2"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "bombs1x250kg",
+          "unlock": "mu_veh_plane_bf109_eq2_bombs1x250kg"
+        },
+        {
+          "token": "bombs2x50kg",
+          "unlock": "mu_veh_plane_bf109_eq2_bombs2x50kg"
+        },
+        {
+          "token": "bombs4x50kg",
+          "unlock": "mu_veh_plane_bf109_eq2_bombs4x50kg"
+        },
+        {
+          "token": "butterflybombs4x",
+          "unlock": "mu_veh_plane_bf109_eq2_butterflybombs4x"
+        },
+        {
+          "token": "rockets2x",
+          "unlock": "mu_veh_plane_bf109_eq2_rockets2x"
+        },
+        {
+          "token": "flares",
+          "unlock": "u_veh_plane_bf109_eq3_flares"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_plane_bf109_eq3_smoke"
+        },
+        {
+          "token": "spawnbeacon",
+          "unlock": "u_veh_plane_bf109_eq3_spawnbeacon"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_plane_bf109_eq_quickrepair"
+        },
+        {
+          "token": "wingrepair",
+          "unlock": "u_veh_plane_bf109_eq_wingrepair"
+        }
+      ],
+      "passives": [
+        {
+          "token": "ammo",
+          "unlock": "u_veh_plane_bf109_p_ammo"
+        },
+        {
+          "token": "enginepower",
+          "unlock": "u_veh_plane_bf109_p_enginepower"
+        },
+        {
+          "token": "fastresupply",
+          "unlock": "u_veh_plane_bf109_p_fastresupply"
+        },
+        {
+          "token": "heatsink",
+          "unlock": "u_veh_plane_bf109_p_heatsink"
+        },
+        {
+          "token": "spottingscope",
+          "unlock": "u_veh_plane_bf109_p_spottingscope"
+        },
+        {
+          "token": "automaticleadingedge",
+          "unlock": "u_veh_plane_bf109_pa_automaticleadingedge"
+        },
+        {
+          "token": "highaltitudekit",
+          "unlock": "u_veh_plane_bf109_pa_highaltitudekit"
+        },
+        {
+          "token": "improvedfuselagearmor",
+          "unlock": "u_veh_plane_bf109_pa_improvedfuselagearmor"
+        },
+        {
+          "token": "reinforcedwings",
+          "unlock": "u_veh_plane_bf109_pa_reinforcedwings"
+        },
+        {
+          "token": "spottingradar",
+          "unlock": "u_veh_plane_bf109_pa_spottingradar"
+        }
+      ],
+      "skins": [
+        {
+          "token": "g2_common",
+          "unlock": "u_veh_plane_bf109_ov_g2_common"
+        },
+        {
+          "token": "g2_default",
+          "unlock": "u_veh_plane_bf109_ov_g2_default"
+        },
+        {
+          "token": "g2_epic",
+          "unlock": "u_veh_plane_bf109_ov_g2_epic"
+        },
+        {
+          "token": "g2_finland",
+          "unlock": "u_veh_plane_bf109_ov_g2_finland"
+        },
+        {
+          "token": "g2_fuzzy",
+          "unlock": "u_veh_plane_bf109_ov_g2_fuzzy"
+        },
+        {
+          "token": "g2_lozengepink",
+          "unlock": "u_veh_plane_bf109_ov_g2_lozengepink"
+        },
+        {
+          "token": "g2_rare",
+          "unlock": "u_veh_plane_bf109_ov_g2_rare"
+        },
+        {
+          "token": "g2_redbelly",
+          "unlock": "u_veh_plane_bf109_ov_g2_redbelly"
+        },
+        {
+          "token": "g2_russland",
+          "unlock": "u_veh_plane_bf109_ov_g2_russland"
+        },
+        {
+          "token": "g2_silverarrow",
+          "unlock": "u_veh_plane_bf109_ov_g2_silverarrow"
+        },
+        {
+          "token": "g2_ta152",
+          "unlock": "u_veh_plane_bf109_ov_g2_ta152"
+        },
+        {
+          "token": "g2_taifun",
+          "unlock": "u_veh_plane_bf109_ov_g2_taifun"
+        },
+        {
+          "token": "g2_uncommon",
+          "unlock": "u_veh_plane_bf109_ov_g2_uncommon"
+        },
+        {
+          "token": "g2_vonwerras",
+          "unlock": "u_veh_plane_bf109_ov_g2_vonwerras"
+        },
+        {
+          "token": "g2_yellow12",
+          "unlock": "u_veh_plane_bf109_ov_g2_yellow12"
+        },
+        {
+          "token": "g6_battleforengland",
+          "unlock": "u_veh_plane_bf109_ov_g6_battleforengland"
+        },
+        {
+          "token": "g6_checkers",
+          "unlock": "u_veh_plane_bf109_ov_g6_checkers"
+        },
+        {
+          "token": "g6_chrome",
+          "unlock": "u_veh_plane_bf109_ov_g6_chrome"
+        },
+        {
+          "token": "g6_common",
+          "unlock": "u_veh_plane_bf109_ov_g6_common"
+        },
+        {
+          "token": "g6_default",
+          "unlock": "u_veh_plane_bf109_ov_g6_default"
+        },
+        {
+          "token": "g6_epic",
+          "unlock": "u_veh_plane_bf109_ov_g6_epic"
+        },
+        {
+          "token": "g6_lozengeblue",
+          "unlock": "u_veh_plane_bf109_ov_g6_lozengeblue"
+        },
+        {
+          "token": "g6_night",
+          "unlock": "u_veh_plane_bf109_ov_g6_night"
+        },
+        {
+          "token": "g6_rare",
+          "unlock": "u_veh_plane_bf109_ov_g6_rare"
+        },
+        {
+          "token": "g6_uncommon",
+          "unlock": "u_veh_plane_bf109_ov_g6_uncommon"
+        },
+        {
+          "token": "g6_white12",
+          "unlock": "u_veh_plane_bf109_ov_g6_white12"
+        },
+        {
+          "token": "g6_wildesau",
+          "unlock": "u_veh_plane_bf109_ov_g6_wildesau"
+        },
+        {
+          "token": "g6_ww1",
+          "unlock": "u_veh_plane_bf109_ov_g6_ww1"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "ger/aircraft/ju88",
+      "faction": "ger",
+      "category": "aircraft",
+      "id": "ju88",
+      "weapons": [
+        {
+          "token": "1x20mm",
+          "unlock": "u_veh_plane_ju88_wp_1x20mm"
+        },
+        {
+          "token": "1xlmg",
+          "unlock": "u_veh_plane_ju88_wp_1xlmg"
+        },
+        {
+          "token": "4x20mmventral",
+          "unlock": "u_veh_plane_ju88_wp_4x20mmventral"
+        },
+        {
+          "token": "75mmventral",
+          "unlock": "u_veh_plane_ju88_wp_75mmventral"
+        },
+        {
+          "token": "bombs_4x500kg",
+          "unlock": "u_veh_plane_ju88_wp_bombs_4x500kg"
+        },
+        {
+          "token": "bombs_8x250kg",
+          "unlock": "u_veh_plane_ju88_wp_bombs_8x250kg"
+        },
+        {
+          "token": "waffenbehalter",
+          "unlock": "u_veh_plane_ju88_wp_waffenbehalter"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "bombs_2x1000kg",
+          "unlock": "u_veh_plane_ju88_eq_bombs_2x1000kg"
+        },
+        {
+          "token": "bombs_32x50kg",
+          "unlock": "u_veh_plane_ju88_eq_bombs_32x50kg"
+        },
+        {
+          "token": "butterflybombs",
+          "unlock": "u_veh_plane_ju88_eq_butterflybombs"
+        },
+        {
+          "token": "nitrous",
+          "unlock": "u_veh_plane_ju88_eq_nitrous"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_plane_ju88_eq_quickrepair"
+        },
+        {
+          "token": "wingrepair",
+          "unlock": "u_veh_plane_ju88_eq_wingrepair"
+        }
+      ],
+      "passives": [
+        {
+          "token": "divebrakes",
+          "unlock": "u_veh_plane_ju88_pa_divebrakes"
+        },
+        {
+          "token": "passenger_2xlmg_rear",
+          "unlock": "u_veh_plane_ju88_pa_passenger_2xlmg_rear"
+        },
+        {
+          "token": "passenger_lmgtohmgupgrade",
+          "unlock": "u_veh_plane_ju88_pa_passenger_lmgtohmgupgrade"
+        },
+        {
+          "token": "passenger_twinlmg_ventralbola",
+          "unlock": "u_veh_plane_ju88_pa_passenger_twinlmg_ventralbola"
+        },
+        {
+          "token": "pineapplewrench",
+          "unlock": "u_veh_plane_ju88_pa_pineapplewrench"
+        },
+        {
+          "token": "radarpackage",
+          "unlock": "u_veh_plane_ju88_pa_radarpackage"
+        },
+        {
+          "token": "reinforcedfuselage",
+          "unlock": "u_veh_plane_ju88_pa_reinforcedfuselage"
+        },
+        {
+          "token": "spottingpackage",
+          "unlock": "u_veh_plane_ju88_pa_spottingpackage"
+        }
+      ],
+      "skins": [
+        {
+          "token": "a_chrome",
+          "unlock": "u_veh_plane_ju88_ov_a_chrome"
+        },
+        {
+          "token": "a_common",
+          "unlock": "u_veh_plane_ju88_ov_a_common"
+        },
+        {
+          "token": "a_condor",
+          "unlock": "u_veh_plane_ju88_ov_a_condor"
+        },
+        {
+          "token": "a_default",
+          "unlock": "u_veh_plane_ju88_ov_a_default"
+        },
+        {
+          "token": "a_epic",
+          "unlock": "u_veh_plane_ju88_ov_a_epic"
+        },
+        {
+          "token": "a_folgore",
+          "unlock": "u_veh_plane_ju88_ov_a_folgore"
+        },
+        {
+          "token": "a_italy",
+          "unlock": "u_veh_plane_ju88_ov_a_italy"
+        },
+        {
+          "token": "a_nacht",
+          "unlock": "u_veh_plane_ju88_ov_a_nacht"
+        },
+        {
+          "token": "a_night",
+          "unlock": "u_veh_plane_ju88_ov_a_night"
+        },
+        {
+          "token": "a_rare",
+          "unlock": "u_veh_plane_ju88_ov_a_rare"
+        },
+        {
+          "token": "a_uncommon",
+          "unlock": "u_veh_plane_ju88_ov_a_uncommon"
+        },
+        {
+          "token": "c_common",
+          "unlock": "u_veh_plane_ju88_ov_c_common"
+        },
+        {
+          "token": "c_default",
+          "unlock": "u_veh_plane_ju88_ov_c_default"
+        },
+        {
+          "token": "c_desertnight",
+          "unlock": "u_veh_plane_ju88_ov_c_desertnight"
+        },
+        {
+          "token": "c_epic",
+          "unlock": "u_veh_plane_ju88_ov_c_epic"
+        },
+        {
+          "token": "c_rare",
+          "unlock": "u_veh_plane_ju88_ov_c_rare"
+        },
+        {
+          "token": "c_sicily",
+          "unlock": "u_veh_plane_ju88_ov_c_sicily"
+        },
+        {
+          "token": "c_tug",
+          "unlock": "u_veh_plane_ju88_ov_c_tug"
+        },
+        {
+          "token": "c_uncommon",
+          "unlock": "u_veh_plane_ju88_ov_c_uncommon"
+        },
+        {
+          "token": "c_white",
+          "unlock": "u_veh_plane_ju88_ov_c_white"
+        },
+        {
+          "token": "c_wormwinter",
+          "unlock": "u_veh_plane_ju88_ov_c_wormwinter"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "ger/aircraft/stuka",
+      "faction": "ger",
+      "category": "aircraft",
+      "id": "stuka",
+      "weapons": [
+        {
+          "token": "250kg_bomb",
+          "unlock": "u_veh_plane_stuka_wp_250kg_bomb"
+        },
+        {
+          "token": "2x20mm",
+          "unlock": "u_veh_plane_stuka_wp_2x20mm"
+        },
+        {
+          "token": "2xlmg",
+          "unlock": "u_veh_plane_stuka_wp_2xlmg"
+        },
+        {
+          "token": "boardkanone",
+          "unlock": "u_veh_plane_stuka_wp_boardkanone"
+        },
+        {
+          "token": "bombs_1000kg",
+          "unlock": "u_veh_plane_stuka_wp_bombs_1000kg"
+        },
+        {
+          "token": "bombs_4x50kg",
+          "unlock": "u_veh_plane_stuka_wp_bombs_4x50kg"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "minedrop",
+          "unlock": "u_veh_plane_stuka_eq_minedrop"
+        },
+        {
+          "token": "nitrous",
+          "unlock": "u_veh_plane_stuka_eq_nitrous"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_plane_stuka_eq_quickrepair"
+        },
+        {
+          "token": "smokescreen",
+          "unlock": "u_veh_plane_stuka_eq_smokescreen"
+        },
+        {
+          "token": "spottingcamera",
+          "unlock": "u_veh_plane_stuka_eq_spottingcamera"
+        },
+        {
+          "token": "wingrepair",
+          "unlock": "u_veh_plane_stuka_eq_wingrepair"
+        }
+      ],
+      "passives": [
+        {
+          "token": "armoredfuselage",
+          "unlock": "u_veh_plane_stuka_pa_armoredfuselage"
+        },
+        {
+          "token": "divebrakes",
+          "unlock": "u_veh_plane_stuka_pa_divebrakes"
+        },
+        {
+          "token": "highaltitudepackage",
+          "unlock": "u_veh_plane_stuka_pa_highaltitudepackage"
+        },
+        {
+          "token": "passenger_2xlmg",
+          "unlock": "u_veh_plane_stuka_pa_passenger_2xlmg"
+        },
+        {
+          "token": "passenger_lmg",
+          "unlock": "u_veh_plane_stuka_pa_passenger_lmg"
+        },
+        {
+          "token": "reinforcedwings",
+          "unlock": "u_veh_plane_stuka_pa_reinforcedwings"
+        },
+        {
+          "token": "removejerichotrumpets",
+          "unlock": "u_veh_plane_stuka_pa_removejerichotrumpets"
+        }
+      ],
+      "skins": [
+        {
+          "token": "b1_common",
+          "unlock": "u_veh_plane_stuka_ov_b1_common"
+        },
+        {
+          "token": "b1_default",
+          "unlock": "u_veh_plane_stuka_ov_b1_default"
+        },
+        {
+          "token": "b1_epic",
+          "unlock": "u_veh_plane_stuka_ov_b1_epic"
+        },
+        {
+          "token": "b1_rare",
+          "unlock": "u_veh_plane_stuka_ov_b1_rare"
+        },
+        {
+          "token": "b1_uncommon",
+          "unlock": "u_veh_plane_stuka_ov_b1_uncommon"
+        },
+        {
+          "token": "b2_common",
+          "unlock": "u_veh_plane_stuka_ov_b2_common"
+        },
+        {
+          "token": "b2_default",
+          "unlock": "u_veh_plane_stuka_ov_b2_default"
+        },
+        {
+          "token": "b2_epic",
+          "unlock": "u_veh_plane_stuka_ov_b2_epic"
+        },
+        {
+          "token": "b2_rare",
+          "unlock": "u_veh_plane_stuka_ov_b2_rare"
+        },
+        {
+          "token": "b2_uncommon",
+          "unlock": "u_veh_plane_stuka_ov_b2_uncommon"
+        },
+        {
+          "token": "battleofbritain",
+          "unlock": "u_veh_plane_stuka_ov_battleofbritain"
+        },
+        {
+          "token": "black",
+          "unlock": "u_veh_plane_stuka_ov_black"
+        },
+        {
+          "token": "chrome",
+          "unlock": "u_veh_plane_stuka_ov_chrome"
+        },
+        {
+          "token": "condor",
+          "unlock": "u_veh_plane_stuka_ov_condor"
+        },
+        {
+          "token": "immelmann",
+          "unlock": "u_veh_plane_stuka_ov_immelmann"
+        },
+        {
+          "token": "krigsmarine",
+          "unlock": "u_veh_plane_stuka_ov_krigsmarine"
+        },
+        {
+          "token": "kubinka",
+          "unlock": "u_veh_plane_stuka_ov_kubinka"
+        },
+        {
+          "token": "panzerjaeger",
+          "unlock": "u_veh_plane_stuka_ov_panzerjaeger"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "ger/tank/grille",
+      "faction": "ger",
+      "category": "tank",
+      "id": "grille",
+      "weapons": [
+        {
+          "token": "15cmsig33",
+          "unlock": "u_veh_tank_grille_wp_15cmsig33"
+        },
+        {
+          "token": "portmg",
+          "unlock": "u_veh_tank_grille_wp_portmg"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "apcrshell",
+          "unlock": "u_veh_tank_grille_eq_apcrshell"
+        },
+        {
+          "token": "heshshell",
+          "unlock": "u_veh_tank_grille_eq_heshshell"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_grille_eq_quickrepair"
+        },
+        {
+          "token": "rollingbarrage",
+          "unlock": "u_veh_tank_grille_eq_rollingbarrage"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_grille_eq_smoke"
+        },
+        {
+          "token": "smokebarrage",
+          "unlock": "u_veh_tank_grille_eq_smokebarrage"
+        },
+        {
+          "token": "trackrepair",
+          "unlock": "u_veh_tank_grille_eq_trackrepair"
+        }
+      ],
+      "passives": [
+        {
+          "token": "improvedarmor",
+          "unlock": "u_veh_tank_grille_pa_improvedarmor"
+        },
+        {
+          "token": "improvedloadingmech",
+          "unlock": "u_veh_tank_grille_pa_improvedloadingmech"
+        },
+        {
+          "token": "increasedammocap",
+          "unlock": "u_veh_tank_grille_pa_increasedammocap"
+        },
+        {
+          "token": "pineapplewrench",
+          "unlock": "u_veh_tank_grille_pa_pineapplewrench"
+        },
+        {
+          "token": "zoomscope",
+          "unlock": "u_veh_tank_grille_pa_zoomscope"
+        }
+      ],
+      "skins": [
+        {
+          "token": "common",
+          "unlock": "u_veh_tank_grille_ov_common"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_grille_ov_default"
+        },
+        {
+          "token": "epic",
+          "unlock": "u_veh_tank_grille_ov_epic"
+        },
+        {
+          "token": "rare",
+          "unlock": "u_veh_tank_grille_ov_rare"
+        },
+        {
+          "token": "uncommon",
+          "unlock": "u_veh_tank_grille_ov_uncommon"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "ger/tank/hummel",
+      "faction": "ger",
+      "category": "tank",
+      "id": "hummel",
+      "weapons": [
+        {
+          "token": "15cmsfh18l30",
+          "unlock": "u_veh_tank_hummel_wp_15cmsfh18l30"
+        },
+        {
+          "token": "88mml60pak43",
+          "unlock": "u_veh_tank_hummel_wp_88mml60pak43"
+        },
+        {
+          "token": "portmg",
+          "unlock": "u_veh_tank_hummel_wp_portmg"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "apshell",
+          "unlock": "u_veh_tank_hummel_eq_apshell"
+        },
+        {
+          "token": "emergencyrepair",
+          "unlock": "u_veh_tank_hummel_eq_emergencyrepair"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_hummel_eq_quickrepair"
+        },
+        {
+          "token": "rollingbarrage",
+          "unlock": "u_veh_tank_hummel_eq_rollingbarrage"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_hummel_eq_smoke"
+        },
+        {
+          "token": "smokeshell",
+          "unlock": "u_veh_tank_hummel_eq_smokeshell"
+        },
+        {
+          "token": "spottingshells",
+          "unlock": "u_veh_tank_hummel_eq_spottingshells"
+        }
+      ],
+      "passives": [
+        {
+          "token": "frontalarmor",
+          "unlock": "u_veh_tank_hummel_pa_frontalarmor"
+        },
+        {
+          "token": "improvedloadingmech",
+          "unlock": "u_veh_tank_hummel_pa_improvedloadingmech"
+        },
+        {
+          "token": "increasedammocap",
+          "unlock": "u_veh_tank_hummel_pa_increasedammocap"
+        },
+        {
+          "token": "reinforcedsuperstructure",
+          "unlock": "u_veh_tank_hummel_pa_reinforcedsuperstructure"
+        }
+      ],
+      "skins": [
+        {
+          "token": "common",
+          "unlock": "u_veh_tank_hummel_ov_common"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_hummel_ov_default"
+        },
+        {
+          "token": "epic",
+          "unlock": "u_veh_tank_hummel_ov_epic"
+        },
+        {
+          "token": "rare",
+          "unlock": "u_veh_tank_hummel_ov_rare"
+        },
+        {
+          "token": "uncommon",
+          "unlock": "u_veh_tank_hummel_ov_uncommon"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "ger/tank/panzer38t",
+      "faction": "ger",
+      "category": "tank",
+      "id": "panzer38t",
+      "weapons": [
+        {
+          "token": "coaxmg",
+          "unlock": "u_veh_tank_panzer38t_wp_coaxmg"
+        },
+        {
+          "token": "kwk38l47",
+          "unlock": "u_veh_tank_panzer38t_wp_kwk38l47"
+        },
+        {
+          "token": "kwk38l55",
+          "unlock": "u_veh_tank_panzer38t_wp_kwk38l55"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "apcrshell",
+          "unlock": "u_veh_tank_panzer38t_eq_apcrshell"
+        },
+        {
+          "token": "deploymines",
+          "unlock": "u_veh_tank_panzer38t_eq_deploymines"
+        },
+        {
+          "token": "emergencyrepair",
+          "unlock": "u_veh_tank_panzer38t_eq_emergencyrepair"
+        },
+        {
+          "token": "flarelauncher",
+          "unlock": "u_veh_tank_panzer38t_eq_flarelauncher"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_panzer38t_eq_quickrepair"
+        },
+        {
+          "token": "sminelauncher",
+          "unlock": "u_veh_tank_panzer38t_eq_sminelauncher"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_panzer38t_eq_smoke"
+        }
+      ],
+      "passives": [
+        {
+          "token": "autoloader",
+          "unlock": "u_veh_tank_panzer38t_pa_autoloader"
+        },
+        {
+          "token": "pineapplewrench",
+          "unlock": "u_veh_tank_panzer38t_pa_pineapplewrench"
+        },
+        {
+          "token": "portgunners",
+          "unlock": "u_veh_tank_panzer38t_pa_portgunners"
+        },
+        {
+          "token": "spottingscope",
+          "unlock": "u_veh_tank_panzer38t_pa_spottingscope"
+        },
+        {
+          "token": "towinghitch",
+          "unlock": "u_veh_tank_panzer38t_pa_towinghitch"
+        },
+        {
+          "token": "zimmeritpaste",
+          "unlock": "u_veh_tank_panzer38t_pa_zimmeritpaste"
+        }
+      ],
+      "skins": [
+        {
+          "token": "common",
+          "unlock": "u_veh_tank_panzer38t_ov_common"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_panzer38t_ov_default"
+        },
+        {
+          "token": "dice",
+          "unlock": "u_veh_tank_panzer38t_ov_dice"
+        },
+        {
+          "token": "epic",
+          "unlock": "u_veh_tank_panzer38t_ov_epic"
+        },
+        {
+          "token": "fall_gelb",
+          "unlock": "u_veh_tank_panzer38t_ov_fall_gelb"
+        },
+        {
+          "token": "gelbbraun",
+          "unlock": "u_veh_tank_panzer38t_ov_gelbbraun"
+        },
+        {
+          "token": "getuncht",
+          "unlock": "u_veh_tank_panzer38t_ov_getuncht"
+        },
+        {
+          "token": "hinterhalt-tarnung",
+          "unlock": "u_veh_tank_panzer38t_ov_hinterhalt-tarnung"
+        },
+        {
+          "token": "jager",
+          "unlock": "u_veh_tank_panzer38t_ov_jager"
+        },
+        {
+          "token": "luttich",
+          "unlock": "u_veh_tank_panzer38t_ov_luttich"
+        },
+        {
+          "token": "rare",
+          "unlock": "u_veh_tank_panzer38t_ov_rare"
+        },
+        {
+          "token": "uncommon",
+          "unlock": "u_veh_tank_panzer38t_ov_uncommon"
+        },
+        {
+          "token": "wellenmuster",
+          "unlock": "u_veh_tank_panzer38t_ov_wellenmuster"
+        },
+        {
+          "token": "wurmmuster",
+          "unlock": "u_veh_tank_panzer38t_ov_wurmmuster"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "ger/tank/panzeriv",
+      "faction": "ger",
+      "category": "tank",
+      "id": "panzeriv",
+      "weapons": [
+        {
+          "token": "coax",
+          "unlock": "u_veh_tank_panzeriv_wp_coax"
+        },
+        {
+          "token": "kwk37l24",
+          "unlock": "u_veh_tank_panzeriv_wp_kwk37l24"
+        },
+        {
+          "token": "pak40l43",
+          "unlock": "u_veh_tank_panzeriv_wp_pak40l43"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "apround",
+          "unlock": "u_veh_tank_panzeriv_eq_apround"
+        },
+        {
+          "token": "case",
+          "unlock": "u_veh_tank_panzeriv_eq_case"
+        },
+        {
+          "token": "flarelauncher",
+          "unlock": "u_veh_tank_panzeriv_eq_flarelauncher"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_panzeriv_eq_quickrepair"
+        },
+        {
+          "token": "smine",
+          "unlock": "u_veh_tank_panzeriv_eq_smine"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_panzeriv_eq_smoke"
+        },
+        {
+          "token": "smokelauncher",
+          "unlock": "u_veh_tank_panzeriv_eq_smokelauncher"
+        },
+        {
+          "token": "trackrepair",
+          "unlock": "u_veh_tank_panzeriv_eq_trackrepair"
+        }
+      ],
+      "passives": [
+        {
+          "token": "792mgfrontport",
+          "unlock": "u_veh_tank_panzeriv_pa_792mgfrontport"
+        },
+        {
+          "token": "armoredskirts",
+          "unlock": "u_veh_tank_panzeriv_pa_armoredskirts"
+        },
+        {
+          "token": "improvedturrettransverse",
+          "unlock": "u_veh_tank_panzeriv_pa_improvedturrettransverse"
+        },
+        {
+          "token": "mg34topgunner",
+          "unlock": "u_veh_tank_panzeriv_pa_mg34topgunner"
+        },
+        {
+          "token": "zimmerit",
+          "unlock": "u_veh_tank_panzeriv_pa_zimmerit"
+        }
+      ],
+      "skins": [
+        {
+          "token": "ambush",
+          "unlock": "u_veh_tank_panzeriv_ov_ambush"
+        },
+        {
+          "token": "ambushyellow",
+          "unlock": "u_veh_tank_panzeriv_ov_ambushyellow"
+        },
+        {
+          "token": "atlanticgrey",
+          "unlock": "u_veh_tank_panzeriv_ov_atlanticgrey"
+        },
+        {
+          "token": "common1",
+          "unlock": "u_veh_tank_panzeriv_ov_common1"
+        },
+        {
+          "token": "deadofnight",
+          "unlock": "u_veh_tank_panzeriv_ov_deadofnight"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_panzeriv_ov_default"
+        },
+        {
+          "token": "hadlow",
+          "unlock": "u_veh_tank_panzeriv_ov_hadlow"
+        },
+        {
+          "token": "lehrgang",
+          "unlock": "u_veh_tank_panzeriv_ov_lehrgang"
+        },
+        {
+          "token": "rhinelandprowler",
+          "unlock": "u_veh_tank_panzeriv_ov_rhinelandprowler"
+        },
+        {
+          "token": "skorpion",
+          "unlock": "u_veh_tank_panzeriv_ov_skorpion"
+        },
+        {
+          "token": "stripegreen",
+          "unlock": "u_veh_tank_panzeriv_ov_stripegreen"
+        },
+        {
+          "token": "wachtamrhein",
+          "unlock": "u_veh_tank_panzeriv_ov_wachtamrhein"
+        },
+        {
+          "token": "whitewash",
+          "unlock": "u_veh_tank_panzeriv_ov_whitewash"
+        },
+        {
+          "token": "worm",
+          "unlock": "u_veh_tank_panzeriv_ov_worm"
+        },
+        {
+          "token": "zitadelle",
+          "unlock": "u_veh_tank_panzeriv_ov_zitadelle"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "ger/tank/puma",
+      "faction": "ger",
+      "category": "tank",
+      "id": "puma",
+      "weapons": [
+        {
+          "token": "20mmk30l55he",
+          "unlock": "u_veh_tank_puma_wp_20mmk30l55he"
+        },
+        {
+          "token": "20mmk30l55smokeburst",
+          "unlock": "u_veh_tank_puma_wp_20mmk30l55smokeburst"
+        },
+        {
+          "token": "50mmk39l60at",
+          "unlock": "u_veh_tank_puma_wp_50mmk39l60at"
+        },
+        {
+          "token": "50mmk39l60he",
+          "unlock": "u_veh_tank_puma_wp_50mmk39l60he"
+        },
+        {
+          "token": "75mmk37l27at",
+          "unlock": "u_veh_tank_puma_wp_75mmk37l27at"
+        },
+        {
+          "token": "75mmk37l27he",
+          "unlock": "u_veh_tank_puma_wp_75mmk37l27he"
+        },
+        {
+          "token": "coaxmg",
+          "unlock": "u_veh_tank_puma_wp_coaxmg"
+        },
+        {
+          "token": "openmg",
+          "unlock": "u_veh_tank_puma_wp_openmg"
+        },
+        {
+          "token": "portmg",
+          "unlock": "u_veh_tank_puma_wp_portmg"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "deploymines",
+          "unlock": "u_veh_tank_puma_eq_deploymines"
+        },
+        {
+          "token": "fieldrepair",
+          "unlock": "u_veh_tank_puma_eq_fieldrepair"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_puma_eq_quickrepair"
+        },
+        {
+          "token": "smokelauncher",
+          "unlock": "u_veh_tank_puma_eq_smokelauncher"
+        },
+        {
+          "token": "smokescreen",
+          "unlock": "u_veh_tank_puma_eq_smokescreen"
+        }
+      ],
+      "passives": [
+        {
+          "token": "engineupgrade",
+          "unlock": "u_veh_tank_puma_pa_engineupgrade"
+        },
+        {
+          "token": "improvedselfrepair",
+          "unlock": "u_veh_tank_puma_pa_improvedselfrepair"
+        },
+        {
+          "token": "improvedturrettraverse",
+          "unlock": "u_veh_tank_puma_pa_improvedturrettraverse"
+        },
+        {
+          "token": "increasedammocap",
+          "unlock": "u_veh_tank_puma_pa_increasedammocap"
+        },
+        {
+          "token": "reinforcedturretring",
+          "unlock": "u_veh_tank_puma_pa_reinforcedturretring"
+        },
+        {
+          "token": "reinforcedwheels",
+          "unlock": "u_veh_tank_puma_pa_reinforcedwheels"
+        },
+        {
+          "token": "reloadefficiency",
+          "unlock": "u_veh_tank_puma_pa_reloadefficiency"
+        },
+        {
+          "token": "shieldedengine",
+          "unlock": "u_veh_tank_puma_pa_shieldedengine"
+        },
+        {
+          "token": "spottingscope",
+          "unlock": "u_veh_tank_puma_pa_spottingscope"
+        },
+        {
+          "token": "towinghitch",
+          "unlock": "u_veh_tank_puma_pa_towinghitch"
+        },
+        {
+          "token": "zoomoptics",
+          "unlock": "u_veh_tank_puma_pa_zoomoptics"
+        }
+      ],
+      "skins": [],
+      "turrets": [
+        {
+          "token": "turrethla38",
+          "unlock": "u_veh_tank_puma_ms_turrethla38"
+        },
+        {
+          "token": "turretvk1602",
+          "unlock": "u_veh_tank_puma_ms_turretvk1602"
+        }
+      ]
+    },
+    {
+      "key": "ger/tank/sturmgeschutziv",
+      "faction": "ger",
+      "category": "tank",
+      "id": "sturmgeschutziv",
+      "weapons": [
+        {
+          "token": "75mm37l24",
+          "unlock": "u_veh_tank_sturmgeschutziv_wp_75mm37l24"
+        },
+        {
+          "token": "75mm40l48",
+          "unlock": "u_veh_tank_sturmgeschutziv_wp_75mm40l48"
+        },
+        {
+          "token": "portmg",
+          "unlock": "u_veh_tank_sturmgeschutziv_wp_portmg"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "apround",
+          "unlock": "u_veh_tank_sturmgeschutziv_eq_apround"
+        },
+        {
+          "token": "caseround",
+          "unlock": "u_veh_tank_sturmgeschutziv_eq_caseround"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_sturmgeschutziv_eq_quickrepair"
+        },
+        {
+          "token": "sminelauncher",
+          "unlock": "u_veh_tank_sturmgeschutziv_eq_sminelauncher"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_sturmgeschutziv_eq_smoke"
+        },
+        {
+          "token": "smokelauncher",
+          "unlock": "u_veh_tank_sturmgeschutziv_eq_smokelauncher"
+        },
+        {
+          "token": "trackrepair",
+          "unlock": "u_veh_tank_sturmgeschutziv_eq_trackrepair"
+        }
+      ],
+      "passives": [
+        {
+          "token": "engineupgrade",
+          "unlock": "u_veh_tank_sturmgeschutziv_pa_engineupgrade"
+        },
+        {
+          "token": "improvedrof",
+          "unlock": "u_veh_tank_sturmgeschutziv_pa_improvedrof"
+        },
+        {
+          "token": "towinghitch",
+          "unlock": "u_veh_tank_sturmgeschutziv_pa_towinghitch"
+        },
+        {
+          "token": "trackskirt",
+          "unlock": "u_veh_tank_sturmgeschutziv_pa_trackskirt"
+        },
+        {
+          "token": "zimmerit",
+          "unlock": "u_veh_tank_sturmgeschutziv_pa_zimmerit"
+        }
+      ],
+      "skins": [
+        {
+          "token": "ambush",
+          "unlock": "u_veh_tank_sturmgeschutziv_ov_ambush"
+        },
+        {
+          "token": "ambushyellow",
+          "unlock": "u_veh_tank_sturmgeschutziv_ov_ambushyellow"
+        },
+        {
+          "token": "atlanticgrey",
+          "unlock": "u_veh_tank_sturmgeschutziv_ov_atlanticgrey"
+        },
+        {
+          "token": "common",
+          "unlock": "u_veh_tank_sturmgeschutziv_ov_common"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_sturmgeschutziv_ov_default"
+        },
+        {
+          "token": "greenstripe",
+          "unlock": "u_veh_tank_sturmgeschutziv_ov_greenstripe"
+        },
+        {
+          "token": "hadlow",
+          "unlock": "u_veh_tank_sturmgeschutziv_ov_hadlow"
+        },
+        {
+          "token": "lehrgang",
+          "unlock": "u_veh_tank_sturmgeschutziv_ov_lehrgang"
+        },
+        {
+          "token": "skorpion",
+          "unlock": "u_veh_tank_sturmgeschutziv_ov_skorpion"
+        },
+        {
+          "token": "wachtamrhein",
+          "unlock": "u_veh_tank_sturmgeschutziv_ov_wachtamrhein"
+        },
+        {
+          "token": "whitewash",
+          "unlock": "u_veh_tank_sturmgeschutziv_ov_whitewash"
+        },
+        {
+          "token": "worm",
+          "unlock": "u_veh_tank_sturmgeschutziv_ov_worm"
+        },
+        {
+          "token": "zitadelle",
+          "unlock": "u_veh_tank_sturmgeschutziv_ov_zitadelle"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "ger/tank/sturmtiger",
+      "faction": "ger",
+      "category": "tank",
+      "id": "sturmtiger",
+      "weapons": [
+        {
+          "token": "380mmrocketmortar",
+          "unlock": "u_veh_tank_sturmtiger_wp_380mmrocketmortar"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "flarelauncher",
+          "unlock": "u_veh_tank_sturmtiger_eq_flarelauncher"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_sturmtiger_eq_quickrepair"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_sturmtiger_eq_smoke"
+        }
+      ],
+      "passives": [
+        {
+          "token": "frontleftportgunner",
+          "unlock": "u_veh_tank_sturmtiger_pa_frontleftportgunner"
+        },
+        {
+          "token": "frontrightportgunner",
+          "unlock": "u_veh_tank_sturmtiger_pa_frontrightportgunner"
+        },
+        {
+          "token": "topgrenadegunner",
+          "unlock": "u_veh_tank_sturmtiger_pa_topgrenadegunner"
+        },
+        {
+          "token": "towinghitch",
+          "unlock": "u_veh_tank_sturmtiger_pa_towinghitch"
+        },
+        {
+          "token": "zimmerit",
+          "unlock": "u_veh_tank_sturmtiger_pa_zimmerit"
+        }
+      ],
+      "skins": [],
+      "turrets": []
+    },
+    {
+      "key": "ger/tank/tigeri",
+      "faction": "ger",
+      "category": "tank",
+      "id": "tigeri",
+      "weapons": [
+        {
+          "token": "88mmkwk36",
+          "unlock": "u_veh_tank_tigeri_wp_88mmkwk36"
+        },
+        {
+          "token": "coaxmg",
+          "unlock": "u_veh_tank_tigeri_wp_coaxmg"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "apcrshell",
+          "unlock": "u_veh_tank_tigeri_eq_apcrshell"
+        },
+        {
+          "token": "heatshell",
+          "unlock": "u_veh_tank_tigeri_eq_heatshell"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_tigeri_eq_quickrepair"
+        },
+        {
+          "token": "sminelauncher",
+          "unlock": "u_veh_tank_tigeri_eq_sminelauncher"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_tigeri_eq_smoke"
+        },
+        {
+          "token": "smokelauncher",
+          "unlock": "u_veh_tank_tigeri_eq_smokelauncher"
+        },
+        {
+          "token": "trackrepair",
+          "unlock": "u_veh_tank_tigeri_eq_trackrepair"
+        }
+      ],
+      "passives": [
+        {
+          "token": "improvedturrettransverse",
+          "unlock": "u_veh_tank_tigeri_pa_improvedturrettransverse"
+        },
+        {
+          "token": "increasedammocap",
+          "unlock": "u_veh_tank_tigeri_pa_increasedammocap"
+        },
+        {
+          "token": "passiverepairupgrade",
+          "unlock": "u_veh_tank_tigeri_pa_passiverepairupgrade"
+        },
+        {
+          "token": "portgunner",
+          "unlock": "u_veh_tank_tigeri_pa_portgunner"
+        },
+        {
+          "token": "reinforcedturretring",
+          "unlock": "u_veh_tank_tigeri_pa_reinforcedturretring"
+        },
+        {
+          "token": "topgunner",
+          "unlock": "u_veh_tank_tigeri_pa_topgunner"
+        },
+        {
+          "token": "towinghitch",
+          "unlock": "u_veh_tank_tigeri_pa_towinghitch"
+        },
+        {
+          "token": "zimmeritpaste",
+          "unlock": "u_veh_tank_tigeri_pa_zimmeritpaste"
+        }
+      ],
+      "skins": [
+        {
+          "token": "anzio",
+          "unlock": "u_veh_tank_tigeri_ov_anzio"
+        },
+        {
+          "token": "captain_hadlow",
+          "unlock": "u_veh_tank_tigeri_ov_captain_hadlow"
+        },
+        {
+          "token": "chevron",
+          "unlock": "u_veh_tank_tigeri_ov_chevron"
+        },
+        {
+          "token": "chevron2",
+          "unlock": "u_veh_tank_tigeri_ov_chevron2"
+        },
+        {
+          "token": "common1",
+          "unlock": "u_veh_tank_tigeri_ov_common1"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_tigeri_ov_default"
+        },
+        {
+          "token": "desertmottled",
+          "unlock": "u_veh_tank_tigeri_ov_desertmottled"
+        },
+        {
+          "token": "desertstripe",
+          "unlock": "u_veh_tank_tigeri_ov_desertstripe"
+        },
+        {
+          "token": "deserttwotone",
+          "unlock": "u_veh_tank_tigeri_ov_deserttwotone"
+        },
+        {
+          "token": "earlymodel",
+          "unlock": "u_veh_tank_tigeri_ov_earlymodel"
+        },
+        {
+          "token": "epic1",
+          "unlock": "u_veh_tank_tigeri_ov_epic1"
+        },
+        {
+          "token": "grenadier",
+          "unlock": "u_veh_tank_tigeri_ov_grenadier"
+        },
+        {
+          "token": "rare1",
+          "unlock": "u_veh_tank_tigeri_ov_rare1"
+        },
+        {
+          "token": "stripes",
+          "unlock": "u_veh_tank_tigeri_ov_stripes"
+        },
+        {
+          "token": "tlt",
+          "unlock": "u_veh_tank_tigeri_ov_tlt"
+        },
+        {
+          "token": "uncommon1",
+          "unlock": "u_veh_tank_tigeri_ov_uncommon1"
+        },
+        {
+          "token": "wintermottled",
+          "unlock": "u_veh_tank_tigeri_ov_wintermottled"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "ger/tank/wirbelwind",
+      "faction": "ger",
+      "category": "tank",
+      "id": "wirbelwind",
+      "weapons": [
+        {
+          "token": "37mmflak43l89",
+          "unlock": "u_veh_tank_wirbelwind_wp_37mmflak43l89"
+        },
+        {
+          "token": "4x20mmflak38",
+          "unlock": "u_veh_tank_wirbelwind_wp_4x20mmflak38"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "airburstsmokeshell",
+          "unlock": "u_veh_tank_wirbelwind_eq_airburstsmokeshell"
+        },
+        {
+          "token": "flamingonionshells",
+          "unlock": "u_veh_tank_wirbelwind_eq_flamingonionshells"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_wirbelwind_eq_quickrepair"
+        },
+        {
+          "token": "sminelauncher",
+          "unlock": "u_veh_tank_wirbelwind_eq_sminelauncher"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_wirbelwind_eq_smoke"
+        },
+        {
+          "token": "smokelauncher",
+          "unlock": "u_veh_tank_wirbelwind_eq_smokelauncher"
+        },
+        {
+          "token": "trackrepair",
+          "unlock": "u_veh_tank_wirbelwind_eq_trackrepair"
+        }
+      ],
+      "passives": [
+        {
+          "token": "airradarpackage",
+          "unlock": "u_veh_tank_wirbelwind_pa_airradarpackage"
+        },
+        {
+          "token": "improvedturrettransverse",
+          "unlock": "u_veh_tank_wirbelwind_pa_improvedturrettransverse"
+        },
+        {
+          "token": "improvedzoomoptics",
+          "unlock": "u_veh_tank_wirbelwind_pa_improvedzoomoptics"
+        },
+        {
+          "token": "zimmerit",
+          "unlock": "u_veh_tank_wirbelwind_pa_zimmerit"
+        }
+      ],
+      "skins": [
+        {
+          "token": "ambush",
+          "unlock": "u_veh_tank_wirbelwind_ov_ambush"
+        },
+        {
+          "token": "ambushyellow",
+          "unlock": "u_veh_tank_wirbelwind_ov_ambushyellow"
+        },
+        {
+          "token": "atlanticgrey",
+          "unlock": "u_veh_tank_wirbelwind_ov_atlanticgrey"
+        },
+        {
+          "token": "common",
+          "unlock": "u_veh_tank_wirbelwind_ov_common"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_wirbelwind_ov_default"
+        },
+        {
+          "token": "greenstripe",
+          "unlock": "u_veh_tank_wirbelwind_ov_greenstripe"
+        },
+        {
+          "token": "hadlow",
+          "unlock": "u_veh_tank_wirbelwind_ov_hadlow"
+        },
+        {
+          "token": "lehrgang",
+          "unlock": "u_veh_tank_wirbelwind_ov_lehrgang"
+        },
+        {
+          "token": "skorpion",
+          "unlock": "u_veh_tank_wirbelwind_ov_skorpion"
+        },
+        {
+          "token": "wachtamrhein",
+          "unlock": "u_veh_tank_wirbelwind_ov_wachtamrhein"
+        },
+        {
+          "token": "whitewash",
+          "unlock": "u_veh_tank_wirbelwind_ov_whitewash"
+        },
+        {
+          "token": "worm",
+          "unlock": "u_veh_tank_wirbelwind_ov_worm"
+        },
+        {
+          "token": "zitadelle",
+          "unlock": "u_veh_tank_wirbelwind_ov_zitadelle"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "jpn/aircraft/zero",
+      "faction": "jpn",
+      "category": "aircraft",
+      "id": "zero",
+      "weapons": [
+        {
+          "token": "2x20mm",
+          "unlock": "mu_veh_plane_zero_wp_2x20mm"
+        },
+        {
+          "token": "2x20mm_he",
+          "unlock": "mu_veh_plane_zero_wp_2x20mm_he"
+        },
+        {
+          "token": "2xrocketsbig",
+          "unlock": "mu_veh_plane_zero_wp_2xrocketsbig"
+        },
+        {
+          "token": "4x20mm",
+          "unlock": "mu_veh_plane_zero_wp_4x20mm"
+        },
+        {
+          "token": "4x20mm_he",
+          "unlock": "mu_veh_plane_zero_wp_4x20mm_he"
+        },
+        {
+          "token": "4xrocketssmall",
+          "unlock": "mu_veh_plane_zero_wp_4xrocketssmall"
+        },
+        {
+          "token": "8xrocketssmall",
+          "unlock": "mu_veh_plane_zero_wp_8xrocketssmall"
+        },
+        {
+          "token": "angled20mm",
+          "unlock": "mu_veh_plane_zero_wp_angled20mm"
+        },
+        {
+          "token": "bombs250kg",
+          "unlock": "mu_veh_plane_zero_wp_bombs250kg"
+        },
+        {
+          "token": "bombs500kg",
+          "unlock": "mu_veh_plane_zero_wp_bombs500kg"
+        },
+        {
+          "token": "bombs60kg",
+          "unlock": "mu_veh_plane_zero_wp_bombs60kg"
+        },
+        {
+          "token": "bombsincendiary",
+          "unlock": "mu_veh_plane_zero_wp_bombsincendiary"
+        },
+        {
+          "token": "boost",
+          "unlock": "mu_veh_plane_zero_wp_boost"
+        },
+        {
+          "token": "2xlmg",
+          "unlock": "u_veh_plane_zero_wp_2xlmg"
+        },
+        {
+          "token": "4xhmg",
+          "unlock": "u_veh_plane_zero_wp_4xhmg"
+        },
+        {
+          "token": "4xlmg",
+          "unlock": "u_veh_plane_zero_wp_4xlmg"
+        },
+        {
+          "token": "6xhmg",
+          "unlock": "u_veh_plane_zero_wp_6xhmg"
+        },
+        {
+          "token": "6xlmg",
+          "unlock": "u_veh_plane_zero_wp_6xlmg"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "fieldrepair",
+          "unlock": "u_veh_plane_zero_eq1_fieldrepair"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_plane_zero_eq1_quickrepair"
+        },
+        {
+          "token": "smokescreen",
+          "unlock": "u_veh_plane_zero_eq1_smokescreen"
+        },
+        {
+          "token": "spawnbeacon",
+          "unlock": "u_veh_plane_zero_eq1_spawnbeacon"
+        },
+        {
+          "token": "atmines",
+          "unlock": "u_veh_plane_zero_eq3_atmines"
+        },
+        {
+          "token": "spottingcamera",
+          "unlock": "u_veh_plane_zero_eq3_spottingcamera"
+        },
+        {
+          "token": "spottingflares",
+          "unlock": "u_veh_plane_zero_eq3_spottingflares"
+        },
+        {
+          "token": "supplydrop",
+          "unlock": "u_veh_plane_zero_eq3_supplydrop"
+        }
+      ],
+      "passives": [
+        {
+          "token": "ammo",
+          "unlock": "u_veh_plane_zero_p_ammo"
+        },
+        {
+          "token": "armour",
+          "unlock": "u_veh_plane_zero_p_armour"
+        },
+        {
+          "token": "clippedwings",
+          "unlock": "u_veh_plane_zero_p_clippedwings"
+        },
+        {
+          "token": "enginepower",
+          "unlock": "u_veh_plane_zero_p_enginepower"
+        },
+        {
+          "token": "fastresupply",
+          "unlock": "u_veh_plane_zero_p_fastresupply"
+        },
+        {
+          "token": "heatsink",
+          "unlock": "u_veh_plane_zero_p_heatsink"
+        },
+        {
+          "token": "radar",
+          "unlock": "u_veh_plane_zero_p_radar"
+        },
+        {
+          "token": "reinforcedwings",
+          "unlock": "u_veh_plane_zero_p_reinforcedwings"
+        },
+        {
+          "token": "spottingscope",
+          "unlock": "u_veh_plane_zero_p_spottingscope"
+        },
+        {
+          "token": "variableprop",
+          "unlock": "u_veh_plane_zero_p_variableprop"
+        }
+      ],
+      "skins": [
+        {
+          "token": "v1_army",
+          "unlock": "u_veh_airplane_zero_ov_v1_army"
+        },
+        {
+          "token": "v1_atlas",
+          "unlock": "u_veh_airplane_zero_ov_v1_atlas"
+        },
+        {
+          "token": "v1_faded",
+          "unlock": "u_veh_airplane_zero_ov_v1_faded"
+        },
+        {
+          "token": "v1_heintony",
+          "unlock": "u_veh_airplane_zero_ov_v1_heintony"
+        },
+        {
+          "token": "v1_higurashi",
+          "unlock": "u_veh_airplane_zero_ov_v1_higurashi"
+        },
+        {
+          "token": "v1_mottledwhite",
+          "unlock": "u_veh_airplane_zero_ov_v1_mottledwhite"
+        },
+        {
+          "token": "v1_mottley",
+          "unlock": "u_veh_airplane_zero_ov_v1_mottley"
+        },
+        {
+          "token": "v1_pacifictiger",
+          "unlock": "u_veh_airplane_zero_ov_v1_pacifictiger"
+        },
+        {
+          "token": "v1_rabaul",
+          "unlock": "u_veh_airplane_zero_ov_v1_rabaul"
+        },
+        {
+          "token": "v1_reppu",
+          "unlock": "u_veh_airplane_zero_ov_v1_reppu"
+        },
+        {
+          "token": "v1_saipan",
+          "unlock": "u_veh_airplane_zero_ov_v1_saipan"
+        },
+        {
+          "token": "v1_scarred",
+          "unlock": "u_veh_airplane_zero_ov_v1_scarred"
+        },
+        {
+          "token": "v1_stratus",
+          "unlock": "u_veh_airplane_zero_ov_v1_stratus"
+        },
+        {
+          "token": "v1_trainer",
+          "unlock": "u_veh_airplane_zero_ov_v1_trainer"
+        },
+        {
+          "token": "v1_violetlightning",
+          "unlock": "u_veh_airplane_zero_ov_v1_violetlightning"
+        },
+        {
+          "token": "v1_worn",
+          "unlock": "u_veh_airplane_zero_ov_v1_worn"
+        },
+        {
+          "token": "v2_clouded",
+          "unlock": "u_veh_airplane_zero_ov_v2_clouded"
+        },
+        {
+          "token": "v2_dako",
+          "unlock": "u_veh_airplane_zero_ov_v2_dako"
+        },
+        {
+          "token": "v2_experimental",
+          "unlock": "u_veh_airplane_zero_ov_v2_experimental"
+        },
+        {
+          "token": "v2_greencrackle",
+          "unlock": "u_veh_airplane_zero_ov_v2_greencrackle"
+        },
+        {
+          "token": "v2_hayatefrank",
+          "unlock": "u_veh_airplane_zero_ov_v2_hayatefrank"
+        },
+        {
+          "token": "v2_kara",
+          "unlock": "u_veh_airplane_zero_ov_v2_kara"
+        },
+        {
+          "token": "v2_kokusentai",
+          "unlock": "u_veh_airplane_zero_ov_v2_kokusentai"
+        },
+        {
+          "token": "v2_marianasaipan",
+          "unlock": "u_veh_airplane_zero_ov_v2_marianasaipan"
+        },
+        {
+          "token": "v2_mottledgreen",
+          "unlock": "u_veh_airplane_zero_ov_v2_mottledgreen"
+        },
+        {
+          "token": "v2_offshore",
+          "unlock": "u_veh_airplane_zero_ov_v2_offshore"
+        },
+        {
+          "token": "v2_primal",
+          "unlock": "u_veh_airplane_zero_ov_v2_primal"
+        },
+        {
+          "token": "v2_teisatsu",
+          "unlock": "u_veh_airplane_zero_ov_v2_teisatsu"
+        },
+        {
+          "token": "v2_tokage",
+          "unlock": "u_veh_airplane_zero_ov_v2_tokage"
+        },
+        {
+          "token": "v2_traced",
+          "unlock": "u_veh_airplane_zero_ov_v2_traced"
+        },
+        {
+          "token": "v2_wildanimal",
+          "unlock": "u_veh_airplane_zero_ov_v2_wildanimal"
+        },
+        {
+          "token": "v2_yokoyama",
+          "unlock": "u_veh_airplane_zero_ov_v2_yokoyama"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "jpn/tank/chi-ha_hachi",
+      "faction": "jpn",
+      "category": "tank",
+      "id": "chi-ha_hachi",
+      "weapons": [
+        {
+          "token": "47mmhe",
+          "unlock": "u_veh_tank_chi-ha_hachi_wp_47mmhe"
+        },
+        {
+          "token": "coaxmg",
+          "unlock": "u_veh_tank_chi-ha_hachi_wp_coaxmg"
+        },
+        {
+          "token": "openmg",
+          "unlock": "u_veh_tank_chi-ha_hachi_wp_openmg"
+        },
+        {
+          "token": "portmg",
+          "unlock": "u_veh_tank_chi-ha_hachi_wp_portmg"
+        },
+        {
+          "token": "rockets",
+          "unlock": "u_veh_tank_chi-ha_hachi_wp_rockets"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_chi-ha_hachi_eq_quickrepair"
+        }
+      ],
+      "passives": [
+        {
+          "token": "towhitch",
+          "unlock": "u_veh_tank_chi-ha_hachi_pa_towhitch"
+        }
+      ],
+      "skins": [],
+      "turrets": []
+    },
+    {
+      "key": "jpn/tank/chi-nu",
+      "faction": "jpn",
+      "category": "tank",
+      "id": "chi-nu",
+      "weapons": [
+        {
+          "token": "120mmhe",
+          "unlock": "u_veh_tank_chi-nu_wp_120mmhe"
+        },
+        {
+          "token": "57mmat",
+          "unlock": "u_veh_tank_chi-nu_wp_57mmat"
+        },
+        {
+          "token": "57mmhe",
+          "unlock": "u_veh_tank_chi-nu_wp_57mmhe"
+        },
+        {
+          "token": "75mmtype3",
+          "unlock": "u_veh_tank_chi-nu_wp_75mmtype3"
+        },
+        {
+          "token": "75mmtype5",
+          "unlock": "u_veh_tank_chi-nu_wp_75mmtype5"
+        },
+        {
+          "token": "coaxmg",
+          "unlock": "u_veh_tank_chi-nu_wp_coaxmg"
+        },
+        {
+          "token": "openmg",
+          "unlock": "u_veh_tank_chi-nu_wp_openmg"
+        },
+        {
+          "token": "portmg",
+          "unlock": "u_veh_tank_chi-nu_wp_portmg"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "fieldrepair",
+          "unlock": "u_veh_tank_chi-nu_eq_fieldrepair"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_chi-nu_eq_quickrepair"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_chi-nu_eq_smoke"
+        },
+        {
+          "token": "smokescreen",
+          "unlock": "u_veh_tank_chi-nu_eq_smokescreen"
+        }
+      ],
+      "passives": [
+        {
+          "token": "37mmhullgunner",
+          "unlock": "u_veh_tank_chi-nu_pa_37mmhullgunner"
+        },
+        {
+          "token": "engineupgrade",
+          "unlock": "u_veh_tank_chi-nu_pa_engineupgrade"
+        },
+        {
+          "token": "improvedselfrepair",
+          "unlock": "u_veh_tank_chi-nu_pa_improvedselfrepair"
+        },
+        {
+          "token": "improvedturrettraverse",
+          "unlock": "u_veh_tank_chi-nu_pa_improvedturrettraverse"
+        },
+        {
+          "token": "increasedammocap",
+          "unlock": "u_veh_tank_chi-nu_pa_increasedammocap"
+        },
+        {
+          "token": "reinforcedturretring",
+          "unlock": "u_veh_tank_chi-nu_pa_reinforcedturretring"
+        },
+        {
+          "token": "reloadefficiency",
+          "unlock": "u_veh_tank_chi-nu_pa_reloadefficiency"
+        },
+        {
+          "token": "shieldedengine",
+          "unlock": "u_veh_tank_chi-nu_pa_shieldedengine"
+        },
+        {
+          "token": "spottingscope",
+          "unlock": "u_veh_tank_chi-nu_pa_spottingscope"
+        },
+        {
+          "token": "towhitch",
+          "unlock": "u_veh_tank_chi-nu_pa_towhitch"
+        },
+        {
+          "token": "upgradedtrack",
+          "unlock": "u_veh_tank_chi-nu_pa_upgradedtrack"
+        },
+        {
+          "token": "zoomoptics",
+          "unlock": "u_veh_tank_chi-nu_pa_zoomoptics"
+        }
+      ],
+      "skins": [
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_type97_ov_default"
+        },
+        {
+          "token": "khaki-iro",
+          "unlock": "u_veh_tank_type97_ov_khaki-iro"
+        },
+        {
+          "token": "regulation",
+          "unlock": "u_veh_tank_type97_ov_regulation"
+        },
+        {
+          "token": "splinter",
+          "unlock": "u_veh_tank_type97_ov_splinter"
+        },
+        {
+          "token": "stratified",
+          "unlock": "u_veh_tank_type97_ov_stratified"
+        }
+      ],
+      "turrets": [
+        {
+          "token": "chassichiha",
+          "unlock": "u_veh_tank_chi-nu_ms_chassichiha"
+        },
+        {
+          "token": "chassichinu",
+          "unlock": "u_veh_tank_chi-nu_ms_chassichinu"
+        },
+        {
+          "token": "turretchiha",
+          "unlock": "u_veh_tank_chi-nu_ms_turretchiha"
+        },
+        {
+          "token": "turretchihakai",
+          "unlock": "u_veh_tank_chi-nu_ms_turretchihakai"
+        },
+        {
+          "token": "turretchinu",
+          "unlock": "u_veh_tank_chi-nu_ms_turretchinu"
+        }
+      ]
+    },
+    {
+      "key": "jpn/tank/ka-mi",
+      "faction": "jpn",
+      "category": "tank",
+      "id": "ka-mi",
+      "weapons": [
+        {
+          "token": "120mmhe",
+          "unlock": "u_veh_tank_ka-mi_wp_120mmhe"
+        },
+        {
+          "token": "13mmmultiaa",
+          "unlock": "u_veh_tank_ka-mi_wp_13mmmultiaa"
+        },
+        {
+          "token": "13mmmultiat",
+          "unlock": "u_veh_tank_ka-mi_wp_13mmmultiat"
+        },
+        {
+          "token": "37mmat",
+          "unlock": "u_veh_tank_ka-mi_wp_37mmat"
+        },
+        {
+          "token": "37mmhe",
+          "unlock": "u_veh_tank_ka-mi_wp_37mmhe"
+        },
+        {
+          "token": "75mmhe",
+          "unlock": "u_veh_tank_ka-mi_wp_75mmhe"
+        },
+        {
+          "token": "coaxflamethrower",
+          "unlock": "u_veh_tank_ka-mi_wp_coaxflamethrower"
+        },
+        {
+          "token": "coaxmg",
+          "unlock": "u_veh_tank_ka-mi_wp_coaxmg"
+        },
+        {
+          "token": "openmg",
+          "unlock": "u_veh_tank_ka-mi_wp_openmg"
+        },
+        {
+          "token": "portmg",
+          "unlock": "u_veh_tank_ka-mi_wp_portmg"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "fieldrepair",
+          "unlock": "u_veh_tank_ka-mi_eq_fieldrepair"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_ka-mi_eq_quickrepair"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_ka-mi_eq_smoke"
+        },
+        {
+          "token": "smokescreen",
+          "unlock": "u_veh_tank_ka-mi_eq_smokescreen"
+        }
+      ],
+      "passives": [
+        {
+          "token": "engineupgrade",
+          "unlock": "u_veh_tank_ka-mi_pa_engineupgrade"
+        },
+        {
+          "token": "improvedselfrepair",
+          "unlock": "u_veh_tank_ka-mi_pa_improvedselfrepair"
+        },
+        {
+          "token": "improvedturrettraverse",
+          "unlock": "u_veh_tank_ka-mi_pa_improvedturrettraverse"
+        },
+        {
+          "token": "increasedammocap",
+          "unlock": "u_veh_tank_ka-mi_pa_increasedammocap"
+        },
+        {
+          "token": "reinforcedturretring",
+          "unlock": "u_veh_tank_ka-mi_pa_reinforcedturretring"
+        },
+        {
+          "token": "reloadefficiency",
+          "unlock": "u_veh_tank_ka-mi_pa_reloadefficiency"
+        },
+        {
+          "token": "shieldedengine",
+          "unlock": "u_veh_tank_ka-mi_pa_shieldedengine"
+        },
+        {
+          "token": "spottingscope",
+          "unlock": "u_veh_tank_ka-mi_pa_spottingscope"
+        },
+        {
+          "token": "upgradedtrack",
+          "unlock": "u_veh_tank_ka-mi_pa_upgradedtrack"
+        },
+        {
+          "token": "zoomoptics",
+          "unlock": "u_veh_tank_ka-mi_pa_zoomoptics"
+        }
+      ],
+      "skins": [
+        {
+          "token": "ambush",
+          "unlock": "u_veh_tank_ka-mi_ov_ambush"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_ka-mi_ov_default"
+        },
+        {
+          "token": "disruptgray",
+          "unlock": "u_veh_tank_ka-mi_ov_disruptgray"
+        },
+        {
+          "token": "gunship",
+          "unlock": "u_veh_tank_ka-mi_ov_gunship"
+        },
+        {
+          "token": "regulation",
+          "unlock": "u_veh_tank_ka-mi_ov_regulation"
+        },
+        {
+          "token": "tarawa",
+          "unlock": "u_veh_tank_ka-mi_ov_tarawa"
+        }
+      ],
+      "turrets": [
+        {
+          "token": "turretaa",
+          "unlock": "u_veh_tank_ka-mi_ms_turretaa"
+        },
+        {
+          "token": "turretstandard",
+          "unlock": "u_veh_tank_ka-mi_ms_turretstandard"
+        }
+      ]
+    },
+    {
+      "key": "us/aircraft/a20",
+      "faction": "us",
+      "category": "aircraft",
+      "id": "a20",
+      "weapons": [
+        {
+          "token": "2x20mm",
+          "unlock": "mu_veh_plane_a20_wp_2x20mm"
+        },
+        {
+          "token": "2x20mm_ap",
+          "unlock": "mu_veh_plane_a20_wp_2x20mm_ap"
+        },
+        {
+          "token": "2xlmg_r",
+          "unlock": "mu_veh_plane_a20_wp_2xlmg_r"
+        },
+        {
+          "token": "4x20mm",
+          "unlock": "mu_veh_plane_a20_wp_4x20mm"
+        },
+        {
+          "token": "4x20mm_he",
+          "unlock": "mu_veh_plane_a20_wp_4x20mm_he"
+        },
+        {
+          "token": "boost",
+          "unlock": "mu_veh_plane_a20_wp_boost"
+        },
+        {
+          "token": "4xhmg",
+          "unlock": "u_veh_plane_a20_wp_4xhmg"
+        },
+        {
+          "token": "4xlmg",
+          "unlock": "u_veh_plane_a20_wp_4xlmg"
+        },
+        {
+          "token": "6xhmg",
+          "unlock": "u_veh_plane_a20_wp_6xhmg"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "bombs2x1000lb",
+          "unlock": "mu_veh_plane_a20_eq2_bombs2x1000lb"
+        },
+        {
+          "token": "bombs2xglide",
+          "unlock": "mu_veh_plane_a20_eq2_bombs2xglide"
+        },
+        {
+          "token": "bombs4x250lb",
+          "unlock": "mu_veh_plane_a20_eq2_bombs4x250lb"
+        },
+        {
+          "token": "bombs4x500lb",
+          "unlock": "mu_veh_plane_a20_eq2_bombs4x500lb"
+        },
+        {
+          "token": "rockets6x50",
+          "unlock": "mu_veh_plane_a20_eq2_rockets6x50"
+        },
+        {
+          "token": "rocketsm10",
+          "unlock": "mu_veh_plane_a20_eq2_rocketsm10"
+        },
+        {
+          "token": "fieldrepair",
+          "unlock": "u_veh_plane_a20_eq1_fieldrepair"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_plane_a20_eq1_quickrepair"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_plane_a20_eq1_smoke"
+        },
+        {
+          "token": "spottingflares",
+          "unlock": "u_veh_plane_a20_eq1_spottingflares"
+        },
+        {
+          "token": "incendiarybombs",
+          "unlock": "u_veh_plane_a20_eq3_incendiarybombs"
+        },
+        {
+          "token": "parabombs",
+          "unlock": "u_veh_plane_a20_eq3_parabombs"
+        },
+        {
+          "token": "spawnbeacon",
+          "unlock": "u_veh_plane_a20_eq3_spawnbeacon"
+        },
+        {
+          "token": "supplydrop",
+          "unlock": "u_veh_plane_a20_eq3_supplydrop"
+        }
+      ],
+      "passives": [
+        {
+          "token": "altitude",
+          "unlock": "u_veh_plane_a20_p_altitude"
+        },
+        {
+          "token": "ammo",
+          "unlock": "u_veh_plane_a20_p_ammo"
+        },
+        {
+          "token": "armour",
+          "unlock": "u_veh_plane_a20_p_armour"
+        },
+        {
+          "token": "enginepower",
+          "unlock": "u_veh_plane_a20_p_enginepower"
+        },
+        {
+          "token": "fastresupply",
+          "unlock": "u_veh_plane_a20_p_fastresupply"
+        },
+        {
+          "token": "heatsink",
+          "unlock": "u_veh_plane_a20_p_heatsink"
+        },
+        {
+          "token": "lightweight",
+          "unlock": "u_veh_plane_a20_p_lightweight"
+        },
+        {
+          "token": "radar",
+          "unlock": "u_veh_plane_a20_p_radar"
+        },
+        {
+          "token": "reinforcedwings",
+          "unlock": "u_veh_plane_a20_p_reinforcedwings"
+        },
+        {
+          "token": "spottingscope",
+          "unlock": "u_veh_plane_a20_p_spottingscope"
+        }
+      ],
+      "skins": [
+        {
+          "token": "command",
+          "unlock": "u_veh_airplane_a20_ov_command"
+        },
+        {
+          "token": "corsica",
+          "unlock": "u_veh_airplane_a20_ov_corsica"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_airplane_a20_ov_default"
+        },
+        {
+          "token": "dice",
+          "unlock": "u_veh_airplane_a20_ov_dice"
+        },
+        {
+          "token": "disc",
+          "unlock": "u_veh_airplane_a20_ov_disc"
+        },
+        {
+          "token": "nighthawk",
+          "unlock": "u_veh_airplane_a20_ov_nighthawk"
+        },
+        {
+          "token": "orange",
+          "unlock": "u_veh_airplane_a20_ov_orange"
+        },
+        {
+          "token": "shadow",
+          "unlock": "u_veh_airplane_a20_ov_shadow"
+        },
+        {
+          "token": "stripe",
+          "unlock": "u_veh_airplane_a20_ov_stripe"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "us/aircraft/corsair",
+      "faction": "us",
+      "category": "aircraft",
+      "id": "corsair",
+      "weapons": [
+        {
+          "token": "2x20mm",
+          "unlock": "mu_veh_plane_corsair_wp_2x20mm"
+        },
+        {
+          "token": "2x20mm_he",
+          "unlock": "mu_veh_plane_corsair_wp_2x20mm_he"
+        },
+        {
+          "token": "2xrocketsbig",
+          "unlock": "mu_veh_plane_corsair_wp_2xrocketsbig"
+        },
+        {
+          "token": "4x20mm",
+          "unlock": "mu_veh_plane_corsair_wp_4x20mm"
+        },
+        {
+          "token": "4x20mm_he",
+          "unlock": "mu_veh_plane_corsair_wp_4x20mm_he"
+        },
+        {
+          "token": "4xrocketssmall",
+          "unlock": "mu_veh_plane_corsair_wp_4xrocketssmall"
+        },
+        {
+          "token": "8xrocketssmall",
+          "unlock": "mu_veh_plane_corsair_wp_8xrocketssmall"
+        },
+        {
+          "token": "bombglider",
+          "unlock": "mu_veh_plane_corsair_wp_bombglider"
+        },
+        {
+          "token": "bombs1000lbs",
+          "unlock": "mu_veh_plane_corsair_wp_bombs1000lbs"
+        },
+        {
+          "token": "bombs250lbs",
+          "unlock": "mu_veh_plane_corsair_wp_bombs250lbs"
+        },
+        {
+          "token": "bombs500lbs",
+          "unlock": "mu_veh_plane_corsair_wp_bombs500lbs"
+        },
+        {
+          "token": "bombsincendiary",
+          "unlock": "mu_veh_plane_corsair_wp_bombsincendiary"
+        },
+        {
+          "token": "boost",
+          "unlock": "mu_veh_plane_corsair_wp_boost"
+        },
+        {
+          "token": "2xhmg",
+          "unlock": "u_veh_plane_corsair_wp_2xhmg"
+        },
+        {
+          "token": "2xlmg",
+          "unlock": "u_veh_plane_corsair_wp_2xlmg"
+        },
+        {
+          "token": "4xhmg",
+          "unlock": "u_veh_plane_corsair_wp_4xhmg"
+        },
+        {
+          "token": "4xlmg",
+          "unlock": "u_veh_plane_corsair_wp_4xlmg"
+        },
+        {
+          "token": "6xhmg",
+          "unlock": "u_veh_plane_corsair_wp_6xhmg"
+        },
+        {
+          "token": "6xlmg",
+          "unlock": "u_veh_plane_corsair_wp_6xlmg"
+        },
+        {
+          "token": "atmines",
+          "unlock": "u_veh_plane_corsair_wp_atmines"
+        },
+        {
+          "token": "smokescreen",
+          "unlock": "u_veh_plane_corsair_wp_smokescreen"
+        },
+        {
+          "token": "spottingflares",
+          "unlock": "u_veh_plane_corsair_wp_spottingflares"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "fieldrepair",
+          "unlock": "u_veh_plane_corsair_eq1_fieldrepair"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_plane_corsair_eq1_quickrepair"
+        },
+        {
+          "token": "spawnbeacon",
+          "unlock": "u_veh_plane_corsair_eq1_spawnbeacon"
+        },
+        {
+          "token": "spottingcamera",
+          "unlock": "u_veh_plane_corsair_eq3_spottingcamera"
+        },
+        {
+          "token": "supplydrop",
+          "unlock": "u_veh_plane_corsair_eq3_supplydrop"
+        }
+      ],
+      "passives": [
+        {
+          "token": "counterprop",
+          "unlock": "mu_veh_plane_corsair_p_counterprop"
+        },
+        {
+          "token": "enginepower",
+          "unlock": "mu_veh_plane_corsair_p_enginepower"
+        },
+        {
+          "token": "ammo",
+          "unlock": "u_veh_plane_corsair_p_ammo"
+        },
+        {
+          "token": "armour",
+          "unlock": "u_veh_plane_corsair_p_armour"
+        },
+        {
+          "token": "canopy",
+          "unlock": "u_veh_plane_corsair_p_canopy"
+        },
+        {
+          "token": "clippedwings",
+          "unlock": "u_veh_plane_corsair_p_clippedwings"
+        },
+        {
+          "token": "defaultprop",
+          "unlock": "u_veh_plane_corsair_p_defaultprop"
+        },
+        {
+          "token": "fastresupply",
+          "unlock": "u_veh_plane_corsair_p_fastresupply"
+        },
+        {
+          "token": "heatsink",
+          "unlock": "u_veh_plane_corsair_p_heatsink"
+        },
+        {
+          "token": "radar",
+          "unlock": "u_veh_plane_corsair_p_radar"
+        },
+        {
+          "token": "reinforcedwings",
+          "unlock": "u_veh_plane_corsair_p_reinforcedwings"
+        },
+        {
+          "token": "spottingscope",
+          "unlock": "u_veh_plane_corsair_p_spottingscope"
+        }
+      ],
+      "skins": [
+        {
+          "token": "v1_assembly",
+          "unlock": "u_veh_airplane_corsair_ov_v1_assembly"
+        },
+        {
+          "token": "v1_bikiniatoll",
+          "unlock": "u_veh_airplane_corsair_ov_v1_bikiniatoll"
+        },
+        {
+          "token": "v1_carnival",
+          "unlock": "u_veh_airplane_corsair_ov_v1_carnival"
+        },
+        {
+          "token": "v1_elsalvador",
+          "unlock": "u_veh_airplane_corsair_ov_v1_elsalvador"
+        },
+        {
+          "token": "v1_essex",
+          "unlock": "u_veh_airplane_corsair_ov_v1_essex"
+        },
+        {
+          "token": "v1_navy",
+          "unlock": "u_veh_airplane_corsair_ov_v1_navy"
+        },
+        {
+          "token": "v1_newzealand",
+          "unlock": "u_veh_airplane_corsair_ov_v1_newzealand"
+        },
+        {
+          "token": "v1_nightfighter",
+          "unlock": "u_veh_airplane_corsair_ov_v1_nightfighter"
+        },
+        {
+          "token": "v1_okinawa",
+          "unlock": "u_veh_airplane_corsair_ov_v1_okinawa"
+        },
+        {
+          "token": "v1_patriotic",
+          "unlock": "u_veh_airplane_corsair_ov_v1_patriotic"
+        },
+        {
+          "token": "v1_quantico",
+          "unlock": "u_veh_airplane_corsair_ov_v1_quantico"
+        },
+        {
+          "token": "v1_royalnavy",
+          "unlock": "u_veh_airplane_corsair_ov_v1_royalnavy"
+        },
+        {
+          "token": "v1_warhawk",
+          "unlock": "u_veh_airplane_corsair_ov_v1_warhawk"
+        },
+        {
+          "token": "v1_zigzag",
+          "unlock": "u_veh_airplane_corsair_ov_v1_zigzag"
+        },
+        {
+          "token": "v2_africa",
+          "unlock": "u_veh_airplane_corsair_ov_v2_africa"
+        },
+        {
+          "token": "v2_bushcraft",
+          "unlock": "u_veh_airplane_corsair_ov_v2_bushcraft"
+        },
+        {
+          "token": "v2_dazzle",
+          "unlock": "u_veh_airplane_corsair_ov_v2_dazzle"
+        },
+        {
+          "token": "v2_drone",
+          "unlock": "u_veh_airplane_corsair_ov_v2_drone"
+        },
+        {
+          "token": "v2_hellcat",
+          "unlock": "u_veh_airplane_corsair_ov_v2_hellcat"
+        },
+        {
+          "token": "v2_islandhopping",
+          "unlock": "u_veh_airplane_corsair_ov_v2_islandhopping"
+        },
+        {
+          "token": "v2_ivory",
+          "unlock": "u_veh_airplane_corsair_ov_v2_ivory"
+        },
+        {
+          "token": "v2_kiwi",
+          "unlock": "u_veh_airplane_corsair_ov_v2_kiwi"
+        },
+        {
+          "token": "v2_navalreserve",
+          "unlock": "u_veh_airplane_corsair_ov_v2_navalreserve"
+        },
+        {
+          "token": "v2_peppermint",
+          "unlock": "u_veh_airplane_corsair_ov_v2_peppermint"
+        },
+        {
+          "token": "v2_prototype",
+          "unlock": "u_veh_airplane_corsair_ov_v2_prototype"
+        },
+        {
+          "token": "v2_serpentine",
+          "unlock": "u_veh_airplane_corsair_ov_v2_serpentine"
+        },
+        {
+          "token": "v2_spectacle",
+          "unlock": "u_veh_airplane_corsair_ov_v2_spectacle"
+        },
+        {
+          "token": "v2_suez",
+          "unlock": "u_veh_airplane_corsair_ov_v2_suez"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "us/aircraft/mustang",
+      "faction": "us",
+      "category": "aircraft",
+      "id": "mustang",
+      "weapons": [
+        {
+          "token": "2x20mm",
+          "unlock": "mu_veh_plane_mustang_wp_2x20mm"
+        },
+        {
+          "token": "2x20mm_he",
+          "unlock": "mu_veh_plane_mustang_wp_2x20mm_he"
+        },
+        {
+          "token": "2xhmg_notracer",
+          "unlock": "mu_veh_plane_mustang_wp_2xhmg_notracer"
+        },
+        {
+          "token": "2xrocketsbig",
+          "unlock": "mu_veh_plane_mustang_wp_2xrocketsbig"
+        },
+        {
+          "token": "4x20mm",
+          "unlock": "mu_veh_plane_mustang_wp_4x20mm"
+        },
+        {
+          "token": "4x20mm_he",
+          "unlock": "mu_veh_plane_mustang_wp_4x20mm_he"
+        },
+        {
+          "token": "4xlmg_notracer",
+          "unlock": "mu_veh_plane_mustang_wp_4xlmg_notracer"
+        },
+        {
+          "token": "4xrocketssmall",
+          "unlock": "mu_veh_plane_mustang_wp_4xrocketssmall"
+        },
+        {
+          "token": "8xrocketssmall",
+          "unlock": "mu_veh_plane_mustang_wp_8xrocketssmall"
+        },
+        {
+          "token": "bombs250lbs",
+          "unlock": "mu_veh_plane_mustang_wp_bombs250lbs"
+        },
+        {
+          "token": "bombs500lbs",
+          "unlock": "mu_veh_plane_mustang_wp_bombs500lbs"
+        },
+        {
+          "token": "bombsincendiary",
+          "unlock": "mu_veh_plane_mustang_wp_bombsincendiary"
+        },
+        {
+          "token": "calliopebarrage",
+          "unlock": "mu_veh_plane_mustang_wp_calliopebarrage"
+        },
+        {
+          "token": "2xlmg",
+          "unlock": "u_veh_plane_mustang_wp_2xlmg"
+        },
+        {
+          "token": "4xhmg",
+          "unlock": "u_veh_plane_mustang_wp_4xhmg"
+        },
+        {
+          "token": "4xlmg",
+          "unlock": "u_veh_plane_mustang_wp_4xlmg"
+        },
+        {
+          "token": "6xhmg",
+          "unlock": "u_veh_plane_mustang_wp_6xhmg"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "boost",
+          "unlock": "u_veh_plane_mustang_eq1_boost"
+        },
+        {
+          "token": "fieldrepair",
+          "unlock": "u_veh_plane_mustang_eq1_fieldrepair"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_plane_mustang_eq1_quickrepair"
+        },
+        {
+          "token": "spottingflares",
+          "unlock": "u_veh_plane_mustang_eq1_spottingflares"
+        },
+        {
+          "token": "atmines",
+          "unlock": "u_veh_plane_mustang_eq3_atmines"
+        },
+        {
+          "token": "parabombs",
+          "unlock": "u_veh_plane_mustang_eq3_parabombs"
+        },
+        {
+          "token": "spawnbeacon",
+          "unlock": "u_veh_plane_mustang_eq3_spawnbeacon"
+        },
+        {
+          "token": "supplydrop",
+          "unlock": "u_veh_plane_mustang_eq3_supplydrop"
+        }
+      ],
+      "passives": [
+        {
+          "token": "divebreaks",
+          "unlock": "mu_veh_plane_mustang_p_divebreaks"
+        },
+        {
+          "token": "ammo",
+          "unlock": "u_veh_plane_mustang_p_ammo"
+        },
+        {
+          "token": "armour",
+          "unlock": "u_veh_plane_mustang_p_armour"
+        },
+        {
+          "token": "clippedwings",
+          "unlock": "u_veh_plane_mustang_p_clippedwings"
+        },
+        {
+          "token": "enginepower",
+          "unlock": "u_veh_plane_mustang_p_enginepower"
+        },
+        {
+          "token": "fastresupply",
+          "unlock": "u_veh_plane_mustang_p_fastresupply"
+        },
+        {
+          "token": "heatsink",
+          "unlock": "u_veh_plane_mustang_p_heatsink"
+        },
+        {
+          "token": "highaltitude",
+          "unlock": "u_veh_plane_mustang_p_highaltitude"
+        },
+        {
+          "token": "radar",
+          "unlock": "u_veh_plane_mustang_p_radar"
+        },
+        {
+          "token": "reinforcedwings",
+          "unlock": "u_veh_plane_mustang_p_reinforcedwings"
+        },
+        {
+          "token": "spottingscope",
+          "unlock": "u_veh_plane_mustang_p_spottingscope"
+        }
+      ],
+      "skins": [
+        {
+          "token": "bluenose",
+          "unlock": "u_veh_airplane_mustang_ov_bluenose"
+        },
+        {
+          "token": "checkers",
+          "unlock": "u_veh_airplane_mustang_ov_checkers"
+        },
+        {
+          "token": "checkersyellow",
+          "unlock": "u_veh_airplane_mustang_ov_checkersyellow"
+        },
+        {
+          "token": "checnose",
+          "unlock": "u_veh_airplane_mustang_ov_checnose"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_airplane_mustang_ov_default"
+        },
+        {
+          "token": "dice",
+          "unlock": "u_veh_airplane_mustang_ov_dice"
+        },
+        {
+          "token": "judge",
+          "unlock": "u_veh_airplane_mustang_ov_judge"
+        },
+        {
+          "token": "nile",
+          "unlock": "u_veh_airplane_mustang_ov_nile"
+        },
+        {
+          "token": "p51k",
+          "unlock": "u_veh_airplane_mustang_ov_p51k"
+        },
+        {
+          "token": "pukeko",
+          "unlock": "u_veh_airplane_mustang_ov_pukeko"
+        },
+        {
+          "token": "racer",
+          "unlock": "u_veh_airplane_mustang_ov_racer"
+        },
+        {
+          "token": "red",
+          "unlock": "u_veh_airplane_mustang_ov_red"
+        },
+        {
+          "token": "warweary",
+          "unlock": "u_veh_airplane_mustang_ov_warweary"
+        }
+      ],
+      "turrets": []
+    },
+    {
+      "key": "us/tank/greyhound",
+      "faction": "us",
+      "category": "tank",
+      "id": "greyhound",
+      "weapons": [
+        {
+          "token": "37mmat",
+          "unlock": "u_veh_tank_greyhound_wp_37mmat"
+        },
+        {
+          "token": "37mmhe",
+          "unlock": "u_veh_tank_greyhound_wp_37mmhe"
+        },
+        {
+          "token": "50calmultiaa",
+          "unlock": "u_veh_tank_greyhound_wp_50calmultiaa"
+        },
+        {
+          "token": "50calmultiat",
+          "unlock": "u_veh_tank_greyhound_wp_50calmultiat"
+        },
+        {
+          "token": "75mmm2howitzerhe",
+          "unlock": "u_veh_tank_greyhound_wp_75mmm2howitzerhe"
+        },
+        {
+          "token": "75mmm2incendiarysmoke",
+          "unlock": "u_veh_tank_greyhound_wp_75mmm2incendiarysmoke"
+        },
+        {
+          "token": "coaxmg",
+          "unlock": "u_veh_tank_greyhound_wp_coaxmg"
+        },
+        {
+          "token": "openmg",
+          "unlock": "u_veh_tank_greyhound_wp_openmg"
+        },
+        {
+          "token": "portmg",
+          "unlock": "u_veh_tank_greyhound_wp_portmg"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "deploymines",
+          "unlock": "u_veh_tank_greyhound_eq_deploymines"
+        },
+        {
+          "token": "fieldrepair",
+          "unlock": "u_veh_tank_greyhound_eq_fieldrepair"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_greyhound_eq_quickrepair"
+        },
+        {
+          "token": "smokelauncher",
+          "unlock": "u_veh_tank_greyhound_eq_smokelauncher"
+        },
+        {
+          "token": "smokescreen",
+          "unlock": "u_veh_tank_greyhound_eq_smokescreen"
+        }
+      ],
+      "passives": [
+        {
+          "token": "engineupgrade",
+          "unlock": "u_veh_tank_greyhound_pa_engineupgrade"
+        },
+        {
+          "token": "improvedselfrepair",
+          "unlock": "u_veh_tank_greyhound_pa_improvedselfrepair"
+        },
+        {
+          "token": "improvedturrettraverse",
+          "unlock": "u_veh_tank_greyhound_pa_improvedturrettraverse"
+        },
+        {
+          "token": "increasedammocap",
+          "unlock": "u_veh_tank_greyhound_pa_increasedammocap"
+        },
+        {
+          "token": "radar",
+          "unlock": "u_veh_tank_greyhound_pa_radar"
+        },
+        {
+          "token": "reinforcedturretring",
+          "unlock": "u_veh_tank_greyhound_pa_reinforcedturretring"
+        },
+        {
+          "token": "reinforcedwheels",
+          "unlock": "u_veh_tank_greyhound_pa_reinforcedwheels"
+        },
+        {
+          "token": "reloadefficiency",
+          "unlock": "u_veh_tank_greyhound_pa_reloadefficiency"
+        },
+        {
+          "token": "shieldedengine",
+          "unlock": "u_veh_tank_greyhound_pa_shieldedengine"
+        },
+        {
+          "token": "spottingscope",
+          "unlock": "u_veh_tank_greyhound_pa_spottingscope"
+        },
+        {
+          "token": "zoomoptics",
+          "unlock": "u_veh_tank_greyhound_pa_zoomoptics"
+        }
+      ],
+      "skins": [],
+      "turrets": [
+        {
+          "token": "turretaa",
+          "unlock": "u_veh_tank_greyhound_ms_turretaa"
+        },
+        {
+          "token": "turretm6",
+          "unlock": "u_veh_tank_greyhound_ms_turretm6"
+        }
+      ]
+    },
+    {
+      "key": "us/tank/lvt",
+      "faction": "us",
+      "category": "tank",
+      "id": "lvt",
+      "weapons": [
+        {
+          "token": "37mmat",
+          "unlock": "u_veh_tank_lvt_wp_37mmat"
+        },
+        {
+          "token": "37mmhe",
+          "unlock": "u_veh_tank_lvt_wp_37mmhe"
+        },
+        {
+          "token": "50calmultiaa",
+          "unlock": "u_veh_tank_lvt_wp_50calmultiaa"
+        },
+        {
+          "token": "50calmultiat",
+          "unlock": "u_veh_tank_lvt_wp_50calmultiat"
+        },
+        {
+          "token": "75mmhe",
+          "unlock": "u_veh_tank_lvt_wp_75mmhe"
+        },
+        {
+          "token": "75mmhowitzerhe",
+          "unlock": "u_veh_tank_lvt_wp_75mmhowitzerhe"
+        },
+        {
+          "token": "coaxmg",
+          "unlock": "u_veh_tank_lvt_wp_coaxmg"
+        },
+        {
+          "token": "openmg",
+          "unlock": "u_veh_tank_lvt_wp_openmg"
+        },
+        {
+          "token": "portmg",
+          "unlock": "u_veh_tank_lvt_wp_portmg"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "fieldrepair",
+          "unlock": "u_veh_tank_lvt_eq_fieldrepair"
+        },
+        {
+          "token": "incendiarylauncher",
+          "unlock": "u_veh_tank_lvt_eq_incendiarylauncher"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_lvt_eq_quickrepair"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_lvt_eq_smoke"
+        },
+        {
+          "token": "smokescreen",
+          "unlock": "u_veh_tank_lvt_eq_smokescreen"
+        }
+      ],
+      "passives": [
+        {
+          "token": "flamethrowerhullgunner",
+          "unlock": "u_veh_tank_lvt_pa_flamethrowerhullgunner"
+        },
+        {
+          "token": "improvedselfrepair",
+          "unlock": "u_veh_tank_lvt_pa_improvedselfrepair"
+        },
+        {
+          "token": "improvedturrettraverse",
+          "unlock": "u_veh_tank_lvt_pa_improvedturrettraverse"
+        },
+        {
+          "token": "increasedammocap",
+          "unlock": "u_veh_tank_lvt_pa_increasedammocap"
+        },
+        {
+          "token": "reinforcedturretring",
+          "unlock": "u_veh_tank_lvt_pa_reinforcedturretring"
+        },
+        {
+          "token": "reloadefficiency",
+          "unlock": "u_veh_tank_lvt_pa_reloadefficiency"
+        },
+        {
+          "token": "shieldedengine",
+          "unlock": "u_veh_tank_lvt_pa_shieldedengine"
+        },
+        {
+          "token": "spottingscope",
+          "unlock": "u_veh_tank_lvt_pa_spottingscope"
+        },
+        {
+          "token": "upgradedtrack",
+          "unlock": "u_veh_tank_lvt_pa_upgradedtrack"
+        },
+        {
+          "token": "zoomoptics",
+          "unlock": "u_veh_tank_lvt_pa_zoomoptics"
+        }
+      ],
+      "skins": [
+        {
+          "token": "coastal",
+          "unlock": "u_veh_tank_lvt_ov_coastal"
+        },
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_lvt_ov_default"
+        },
+        {
+          "token": "junglecat",
+          "unlock": "u_veh_tank_lvt_ov_junglecat"
+        },
+        {
+          "token": "olivedrab",
+          "unlock": "u_veh_tank_lvt_ov_olivedrab"
+        },
+        {
+          "token": "tinian",
+          "unlock": "u_veh_tank_lvt_ov_tinian"
+        }
+      ],
+      "turrets": [
+        {
+          "token": "turretaa",
+          "unlock": "u_veh_tank_lvt_ms_turretaa"
+        },
+        {
+          "token": "turretm24",
+          "unlock": "u_veh_tank_lvt_ms_turretm24"
+        },
+        {
+          "token": "turretm3",
+          "unlock": "u_veh_tank_lvt_ms_turretm3"
+        },
+        {
+          "token": "turretm8",
+          "unlock": "u_veh_tank_lvt_ms_turretm8"
+        }
+      ]
+    },
+    {
+      "key": "us/tank/sherman",
+      "faction": "us",
+      "category": "tank",
+      "id": "sherman",
+      "weapons": [
+        {
+          "token": "105mmm4he",
+          "unlock": "u_veh_tank_sherman_wp_105mmm4he"
+        },
+        {
+          "token": "75mmm3he",
+          "unlock": "u_veh_tank_sherman_wp_75mmm3he"
+        },
+        {
+          "token": "75mmm3incendiarysmoke",
+          "unlock": "u_veh_tank_sherman_wp_75mmm3incendiarysmoke"
+        },
+        {
+          "token": "76mmm1a1he",
+          "unlock": "u_veh_tank_sherman_wp_76mmm1a1he"
+        },
+        {
+          "token": "76mmm1a1heat",
+          "unlock": "u_veh_tank_sherman_wp_76mmm1a1heat"
+        },
+        {
+          "token": "coaxflamethrower",
+          "unlock": "u_veh_tank_sherman_wp_coaxflamethrower"
+        },
+        {
+          "token": "coaxmg",
+          "unlock": "u_veh_tank_sherman_wp_coaxmg"
+        },
+        {
+          "token": "openmg",
+          "unlock": "u_veh_tank_sherman_wp_openmg"
+        },
+        {
+          "token": "portmg",
+          "unlock": "u_veh_tank_sherman_wp_portmg"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "fieldrepair",
+          "unlock": "u_veh_tank_sherman_eq_fieldrepair"
+        },
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_sherman_eq_quickrepair"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_sherman_eq_smoke"
+        },
+        {
+          "token": "smokelauncher",
+          "unlock": "u_veh_tank_sherman_eq_smokelauncher"
+        },
+        {
+          "token": "smokescreen",
+          "unlock": "u_veh_tank_sherman_eq_smokescreen"
+        }
+      ],
+      "passives": [
+        {
+          "token": "engineupgrade",
+          "unlock": "u_veh_tank_sherman_pa_engineupgrade"
+        },
+        {
+          "token": "improvedselfrepair",
+          "unlock": "u_veh_tank_sherman_pa_improvedselfrepair"
+        },
+        {
+          "token": "improvedturrettraverse",
+          "unlock": "u_veh_tank_sherman_pa_improvedturrettraverse"
+        },
+        {
+          "token": "increasedammocap",
+          "unlock": "u_veh_tank_sherman_pa_increasedammocap"
+        },
+        {
+          "token": "reinforcedturretring",
+          "unlock": "u_veh_tank_sherman_pa_reinforcedturretring"
+        },
+        {
+          "token": "reloadefficiency",
+          "unlock": "u_veh_tank_sherman_pa_reloadefficiency"
+        },
+        {
+          "token": "shieldedengine",
+          "unlock": "u_veh_tank_sherman_pa_shieldedengine"
+        },
+        {
+          "token": "towhitch",
+          "unlock": "u_veh_tank_sherman_pa_towhitch"
+        },
+        {
+          "token": "upgradedtrack",
+          "unlock": "u_veh_tank_sherman_pa_upgradedtrack"
+        },
+        {
+          "token": "zoomoptics",
+          "unlock": "u_veh_tank_sherman_pa_zoomoptics"
+        }
+      ],
+      "skins": [
+        {
+          "token": "default",
+          "unlock": "u_veh_tank_sherman_ov_default"
+        },
+        {
+          "token": "elalamein",
+          "unlock": "u_veh_tank_sherman_ov_elalamein"
+        },
+        {
+          "token": "holiday",
+          "unlock": "u_veh_tank_sherman_ov_holiday"
+        },
+        {
+          "token": "husky",
+          "unlock": "u_veh_tank_sherman_ov_husky"
+        },
+        {
+          "token": "iwojima",
+          "unlock": "u_veh_tank_sherman_ov_iwojima"
+        },
+        {
+          "token": "tigerfront",
+          "unlock": "u_veh_tank_sherman_ov_tigerfront"
+        }
+      ],
+      "turrets": [
+        {
+          "token": "turrett23",
+          "unlock": "u_veh_tank_sherman_ms_turrett23"
+        },
+        {
+          "token": "turrett6",
+          "unlock": "u_veh_tank_sherman_ms_turrett6"
+        }
+      ]
+    },
+    {
+      "key": "us/tank/sherman_calliope",
+      "faction": "us",
+      "category": "tank",
+      "id": "sherman_calliope",
+      "weapons": [
+        {
+          "token": "75mmm3_at",
+          "unlock": "u_veh_tank_sherman_calliope_wp_75mmm3_at"
+        },
+        {
+          "token": "coaxmg",
+          "unlock": "u_veh_tank_sherman_calliope_wp_coaxmg"
+        },
+        {
+          "token": "openmg",
+          "unlock": "u_veh_tank_sherman_calliope_wp_openmg"
+        },
+        {
+          "token": "portmg",
+          "unlock": "u_veh_tank_sherman_calliope_wp_portmg"
+        },
+        {
+          "token": "rockets",
+          "unlock": "u_veh_tank_sherman_calliope_wp_rockets"
+        }
+      ],
+      "equipment": [
+        {
+          "token": "quickrepair",
+          "unlock": "u_veh_tank_sherman_calliope_eq_quickrepair"
+        },
+        {
+          "token": "smoke",
+          "unlock": "u_veh_tank_sherman_calliope_eq_smoke"
+        }
+      ],
+      "passives": [
+        {
+          "token": "towhitch",
+          "unlock": "u_veh_tank_sherman_calliope_pa_towhitch"
+        }
+      ],
+      "skins": [],
+      "turrets": []
+    }
+  ]
+}
