@@ -6,6 +6,8 @@
 
 面向《战地风云 5》（Battlefield V）本地离线人机（**Project TONGA + Tonga-Bots**）的一体化桌面「离线连队」工作台与服务端插件。无需连接 EA 连队服务器，即可在本地持久化配置**步兵武器/瞄具/专长树/皮肤/角色换装**、**35 辆载具 6 槽位互斥改装与 17 辆主战坦克车体/炮塔装饰**、**局内免重启实时伤害热调（含战地 1 致死距离区间）**、**一键编译 Frosty `.fbmod`** 以及**战地 5 原生风格本地精通度**。
 
+> **人机模组致谢**　[Tonga-Bots](https://github.com/MarneBF/Tonga-Bots) 由 [xOnlyFadi](https://github.com/xOnlyFadi) 创建并主导开发，[dm_tomhe（DmTomHL）](https://github.com/DmTomHL) 参与开发。本项目提供单独加载的配装插件 `Tonga-Loadout` 和桌面工具。需要机器人对战时，请另行安装上游人机插件。
+
 ---
 
 > ### ⚠️ 开源协议、非商用倡议与反倒卖声明（请务必阅读）
@@ -15,7 +17,8 @@
 >    **非商用与反倒卖是作者倡议，不附加许可限制。GPLv3 允许收费再分发，分发者须遵守许可证。**
 > 3. **离线合规与版权声明**：
 >    - 本项目**仅适用于本地离线 TONGA 服务器**，绝不提供任何绕过 EA Anti-Cheat（EAAC）或连接 EA 官方多人服务器的功能，请勿在启用任何 Mod/插件的情况下登录 EA 官方联机服；
->    - 本仓库**不包含任何 EA / DICE 版权游戏二进制、贴图或图标文件**，也不捆绑 `Tonga.dll`、`Tonga-Bots` 或 `FrostyModManager`；所有 UI 预览图与元数据均通过本仓库自带的只读脚本由玩家从**自己合法拥有的正版 BFV 客户端**本地提取生成。
+>    - 仓库随附界面截图和部分装备、外观及载具标识映射表。图标库和运行时数据库由安装脚本从玩家本机的正版游戏生成。游戏本体、TONGA、Tonga-Bots 与 Frosty Mod Manager 均需另行获取。
+>    - 本项目未得到 EA 的认可，也与 EA 或其许可方无任何附属关系。
 
 ---
 
@@ -62,7 +65,8 @@
 ### 前置条件 / Prerequisites
 1. Windows 10 / 11 + 正版《战地风云 5》（Steam / EA App）；
 2. Python 3.10+（无任何第三方 pip 依赖，纯标准库）；
-3. 已安装 **Project TONGA** 离线工具与 **FrostyModManager**（且已用 Frosty 打开过一次 BFV，生成 `FrostyModManager\Caches\bfv.cache`）。
+3. 已安装 [Project TONGA](https://marne.io/) 离线工具与 [Frosty Mod Manager](https://github.com/CadeEvs/FrostyToolsuite)（且已用 Frosty 打开过一次 BFV，生成 `FrostyModManager\Caches\bfv.cache`）。
+4. 如需人机对战，请按 [Tonga-Bots 安装说明](https://github.com/MarneBF/Tonga-Bots#install) 单独安装并启用它。安装向导只部署本项目的 `Tonga-Loadout`。
 
 ### 3 步部署 / Installation
 
@@ -115,5 +119,12 @@ BFV-Offline-Company/
 
 ## 🤝 致谢与许可 / Credits & License
 
-- 感谢 **Project TONGA**、**Tonga-Bots** 与 **Frosty Toolsuite** 社区为《战地风云 5》离线人机生态提供底层支持。
-- 本项目源代码采用 **[GNU General Public License v3.0](LICENSE)** 协议开源，再次重申：**免费开源，强烈反对倒卖与违规闭源分发**。
+| 项目 | 作者及贡献 |
+| --- | --- |
+| [Tonga-Bots](https://github.com/MarneBF/Tonga-Bots#credits) | [xOnlyFadi](https://github.com/xOnlyFadi) 创建并主导开发人机插件。[dm_tomhe（DmTomHL）](https://github.com/DmTomHL) 参与改进重生、寻路、掩体搜索、坦克及固定火炮的炮手行为。 |
+| [TONGA](https://marne.io/) | [MARNE Project](https://github.com/MarneBF) 提供《战地风云 5》社区服务器平台和插件运行环境。 |
+| [Frosty Toolsuite](https://github.com/CadeEvs/FrostyToolsuite) | 感谢 Frosty 开发团队提供模组制作与加载工具。本项目的提取和编译脚本调用玩家本机安装的 Frosty SDK。 |
+
+`Tonga-Loadout` 与 `Tonga-Bots` 分别由 TONGA 加载。本项目不分发或覆盖人机插件，聊天指令仅处理 `!gun`、`!veh` 和 `!dmg`，保留 `!bots` 给人机插件。
+
+[GNU GPL v3.0](LICENSE) 适用于本项目的原创代码。第三方工具、插件、游戏内容和商标的权利归各自权利人所有。使用 TONGA 时请遵守 [MARNE 使用条款](https://marne.io/terms/)。**本项目免费提供，强烈反对倒卖与违规闭源分发。**

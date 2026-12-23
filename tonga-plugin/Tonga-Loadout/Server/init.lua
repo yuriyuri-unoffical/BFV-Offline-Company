@@ -1,4 +1,7 @@
--- Tonga-Loadout v0.3.0: Offline Company backend for TONGA local servers.
+-- Tonga-Loadout: Offline Company backend for TONGA local servers.
+-- Companion bot plugin: MarneBF/Tonga-Bots (https://github.com/MarneBF/Tonga-Bots).
+-- Tonga-Bots creator and lead developer: xOnlyFadi. Contributor: dm_tomhe (DmTomHL).
+-- Platform: MARNE Project / TONGA. See the repository README for credits.
 -- Features:
 --   1. Per-faction/kit persistent weapon, optic/sight, weapon skin, character & per-slot clothing presets (data/preset.txt)
 --   2. Hot-reload of data/preset.txt (ready for external Offline Company GUI panel)
@@ -8,9 +11,6 @@
 
 local Catalog = require("Catalog")
 
-local PREFIX = "!gun"
-local VEH_PREFIX = "!veh"
-local DMG_PREFIX = "!dmg"
 local PRESET_FILE = "preset.txt"
 local SYNC_TRIGGER_FILE = "sync_trigger.txt"
 local SYNC_LOG_FILE = "sync_log.txt"
@@ -24,8 +24,25 @@ local DUMP_FILE = "dump.txt"
 local SIGHTS_FILE = "sights.txt"
 local OUTFITS_FILE = "outfits.txt"
 
-local TANKER_KITS = { "Gameplay/Kits/GERTanker", "Gameplay/Kits/UKTanker", "Gameplay/Kits/JPNTanker", "Gameplay/Kits/USPacificTanker" }
-local PILOT_KITS = { "Gameplay/Kits/GERPilot", "Gameplay/Kits/UKPilot", "Gameplay/Kits/JPNPilot", "Gameplay/Kits/USPacificPilot" }
+-- Look up only the crew role being requested. Keep the faction fallback
+-- order stable when the level exposes more than one crew kit.
+local CREW_NATIONS = { "GER", "UK", "JPN", "USPacific" }
+
+local function selectCrewKit(player, bundle)
+    local role = bundle:lower():find("airplane", 1, true) and "Pilot" or "Tanker"
+    for _, nation in ipairs(CREW_NATIONS) do
+        local path = "Gameplay/Kits/" .. nation .. role
+        local ok, accepted = pcall(function()
+            local asset = ResourceManager:SearchForDataContainer(path)
+            if not asset then return false end
+            local kit = VeniceSoldierCustomizationAsset(asset)
+            -- Some TONGA builds return nil on success. Only false rejects a kit.
+            return player:SelectUnlockAssets(kit, {}, {}) ~= false
+        end)
+        if ok and accepted then return true end
+    end
+    return false
+end
 
 local SLOT_ENUM = {
     [0] = WeaponSlot.WeaponSlot_0,
@@ -48,14 +65,31 @@ local SIGHT_ALIASES = {
     ["aa"] = { "aperture", "diopter", "aa_sight" },
 }
 
-local ALL_KIT_NAMES = {}
-for _, side in ipairs({ { "Allied", "_US" }, { "Axis", "_JPN" } }) do
-    for _, cls in ipairs({ "Assault", "Medic", "Support", "Recon" }) do
-        for _, variant in ipairs({ "", side[2], "_Dakar", "_CombatRole2", "_CombatRole2" .. side[2] }) do
-            table.insert(ALL_KIT_NAMES, "Gameplay/Kits/CombatRoles/" .. side[1] .. cls .. "_Base" .. variant)
-        end
+-- Catalog order is visible to the desktop client. Each role family
+-- has two base kits, one Dakar kit and two secondary combat roles.
+local function buildCatalogPaths()
+    local paths = {}
+    local function addFamily(stem, pacific)
+        local base = "Gameplay/Kits/CombatRoles/" .. stem .. "_Base"
+        local secondary = base .. "_CombatRole2"
+        paths[#paths + 1] = base
+        paths[#paths + 1] = base .. pacific
+        paths[#paths + 1] = base .. "_Dakar"
+        paths[#paths + 1] = secondary
+        paths[#paths + 1] = secondary .. pacific
     end
+    addFamily("AlliedAssault", "_US")
+    addFamily("AlliedMedic", "_US")
+    addFamily("AlliedSupport", "_US")
+    addFamily("AlliedRecon", "_US")
+    addFamily("AxisAssault", "_JPN")
+    addFamily("AxisMedic", "_JPN")
+    addFamily("AxisSupport", "_JPN")
+    addFamily("AxisRecon", "_JPN")
+    return paths
 end
+
+local catalogPaths = buildCatalogPaths()
 
 -- presets[playerName][kitKey] = { weapons = { [slot] = assetName }, sight = rel, skin = skinKey, char = idx, outfits = { [meshSlotIdx] = itemIdx } }
 local presets = {}
@@ -1085,7 +1119,7 @@ local function exportCompanyCatalog(triggerPlayer)
     local totalChars = 0
     local totalOutfits = 0
 
-    for _, fullKitName in ipairs(ALL_KIT_NAMES) do
+    for _, fullKitName in ipairs(catalogPaths) do
         local container = nil
         pcall(function()
             container = ResourceManager:SearchForDataContainer(fullKitName)
@@ -2083,25 +2117,7 @@ local function startVehicleDeploy(player, vehQuery, explicitTokens)
     end
 
     local chosen = spawners[1]
-    local isPlane = chosen.bundle:lower():find("airplane", 1, true) ~= nil
-    local crewList = isPlane and PILOT_KITS or TANKER_KITS
-    local crewOk = false
-    for _, kname in ipairs(crewList) do
-        local c = nil
-        pcall(function()
-            c = ResourceManager:SearchForDataContainer(kname)
-        end)
-        if c then
-            local okS, acc = pcall(function()
-                return player:SelectUnlockAssets(VeniceSoldierCustomizationAsset(c), {}, {})
-            end)
-            if okS and acc ~= false then
-                crewOk = true
-                break
-            end
-        end
-    end
-    if not crewOk then
+    if not selectCrewKit(player, chosen.bundle) then
         reply(player, "切换车长/飞行员兵种失败，无法出击载具")
         return false
     end
@@ -2232,66 +2248,79 @@ Events:Subscribe("Player:Killed", function(victim, killer, weapon, roadKill, hea
     end
 end)
 
-Events:Subscribe("Player:Chat", function(player, channel, text)
-    if not text then
-        return nil
-    end
-    local cmd, word, args = text:match("^%s*(%S+)%s*(%S*)%s*(.-)%s*$")
-    if not cmd then
-        return nil
-    end
-    local cl = cmd:lower()
-    if cl == VEH_PREFIX then
-        local q = (word or "") .. ((args and args ~= "") and (" " .. args) or "")
-        local ok, err = pcall(function()
-            startVehicleDeploy(player, q, nil)
-        end)
-        if not ok then
-            reply(player, "载具出击出错: " .. tostring(err))
-        end
-        return false
-    end
-    if cl == DMG_PREFIX then
-        local sub = (word or ""):lower()
-        if sub == "on" then
+-- Split once per command level. Keep the spelling and internal spacing
+-- of arguments (including localized equipment names) intact.
+local function splitCommand(input)
+    local first, last = input:find("%S+")
+    if not first then return "", "" end
+    local tail = input:sub(last + 1):gsub("^%s+", ""):gsub("%s+$", "")
+    return input:sub(first, last), tail
+end
+
+local function handleDamageChat(player, input)
+    local action, args = splitCommand(input)
+    local sub = action:lower()
+    if sub == "on" then
+        damageRules.enabled = true
+        saveDamageRulesFlagOnly()
+        reply(player, string.format("伤害热调已开启（范围:%s · 全局×%.2f · 受击×%.2f · 大类%d/单枪%d）",
+            damageRules.scope, damageRules.globalMult, damageRules.incomingMult, countTable(damageRules.cats), countTable(damageRules.weps)))
+    elseif sub == "off" then
+        damageRules.enabled = false
+        saveDamageRulesFlagOnly()
+        reply(player, "伤害热调已关闭（已恢复原版伤害）")
+    elseif sub == "mult" then
+        local mv = tonumber(args)
+        if mv and mv >= 0.05 and mv <= 50.0 then
             damageRules.enabled = true
+            damageRules.globalMult = mv
             saveDamageRulesFlagOnly()
-            reply(player, string.format("伤害热调已开启（范围:%s · 全局×%.2f · 受击×%.2f · 大类%d/单枪%d）",
-                damageRules.scope, damageRules.globalMult, damageRules.incomingMult, countTable(damageRules.cats), countTable(damageRules.weps)))
-        elseif sub == "off" then
-            damageRules.enabled = false
-            saveDamageRulesFlagOnly()
-            reply(player, "伤害热调已关闭（已恢复原版伤害）")
-        elseif sub == "mult" then
-            local mv = tonumber(args)
-            if mv and mv >= 0.05 and mv <= 50.0 then
-                damageRules.enabled = true
-                damageRules.globalMult = mv
-                saveDamageRulesFlagOnly()
-                reply(player, string.format("全局伤害倍率已热改为 ×%.2f（实时生效）", mv))
-            else
-                reply(player, "用法: !dmg mult <倍率，如 1.5>")
-            end
+            reply(player, string.format("全局伤害倍率已热改为 ×%.2f（实时生效）", mv))
         else
-            reply(player, string.format("伤害热调[%s] 范围:%s 全局×%.2f 受击×%.2f 大类:%d 单枪:%d（用法: !dmg on | off | mult 1.5）",
-                damageRules.enabled and "开启" or "关闭", damageRules.scope, damageRules.globalMult, damageRules.incomingMult,
-                countTable(damageRules.cats), countTable(damageRules.weps)))
+            reply(player, "用法: !dmg mult <倍率，如 1.5>")
         end
-        return false
+    else
+        reply(player, string.format("伤害热调[%s] 范围:%s 全局×%.2f 受击×%.2f 大类:%d 单枪:%d（用法: !dmg on | off | mult 1.5）",
+            damageRules.enabled and "开启" or "关闭", damageRules.scope, damageRules.globalMult, damageRules.incomingMult,
+            countTable(damageRules.cats), countTable(damageRules.weps)))
     end
-    if cl ~= PREFIX then
-        return nil
-    end
-    word = (word or ""):lower()
-    local handler = commands[word] or commands.help
-    local ok, err = pcall(function()
-        handler(player, args or "")
-    end)
+end
+
+local function handleGunChat(player, input)
+    local action, args = splitCommand(input)
+    local run = commands[action:lower()]
+    if type(run) ~= "function" then run = commands.help end
+    run(player, args)
+end
+
+local function handleVehicleChat(player, input)
+    local vehicle, suffix = splitCommand(input)
+    if suffix ~= "" then vehicle = vehicle .. " " .. suffix end
+    startVehicleDeploy(player, vehicle, nil)
+end
+
+local chatRoutes = {
+    ["!veh"] = handleVehicleChat,
+    ["!gun"] = handleGunChat,
+    ["!dmg"] = handleDamageChat,
+}
+
+local function onCompanyChat(player, _, text)
+    if type(text) ~= "string" or not text:find("^%s*!") then return nil end
+    local prefix, input = splitCommand(text)
+    prefix = prefix:lower()
+    local route = chatRoutes[prefix]
+    if not route then return nil end
+    local ok, err = pcall(route, player, input)
     if not ok then
-        reply(player, "执行出错: " .. tostring(err))
+        local label = prefix == "!veh" and "载具出击出错: " or "执行出错: "
+        reply(player, label .. tostring(err))
     end
+    -- Consume only commands owned by this plugin.
     return false
-end)
+end
+
+Events:Subscribe("Player:Chat", onCompanyChat)
 
 Events:Subscribe("UpdateManager:Update", function(deltaTime, pass)
     if pass ~= UpdatePass.UpdatePass_PreSim then

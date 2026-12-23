@@ -1,6 +1,7 @@
 # 更新日志 / Changelog
 
 ## v2.7 (2026-12-23)
+- **兼容性与致谢**：重写车组兵种选择、步兵目录生成和聊天命令分发，保留原有查询顺序与指令。补充 Tonga-Bots 原作者 xOnlyFadi 和贡献者 dm_tomhe（DmTomHL）的署名及上游链接。
 - **自动编译 Frosty Mod v5 (`.fbmod`)**：新增 `scripts/build_custom_fbmod.ps1` 与「📦 模组编译 (.fbmod)」页签，直接利用本机 `FrostySdk.dll` 将载具涂装、17 辆主战坦克车体/炮塔装饰（`VehicleDefinition` + `VisualParts`）与可选底层载具炮弹/步兵弹道倍率打包为标准 `.fbmod` 并自动接入 Frosty 模组包。
 - **内置 Frosty 模组管理开关**：自动读取 `%LOCALAPPDATA%\Frosty\manager_config.json`，支持一键启停已装 `.fbmod` 与冲突提醒。
 - **开源发布重构**：全面去除个人硬编码路径，新增 `scripts/_CommonPaths.ps1`、`config.example.json` 与 `Setup-FirstRun.ps1` 一键初始化向导。
